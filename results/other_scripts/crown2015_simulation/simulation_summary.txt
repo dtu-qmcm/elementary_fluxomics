@@ -1,0 +1,29 @@
+Crown et al. 2015 E. coli COMPLETE-MFA Simulation Summary
+======================================================================
+
+SETUP DATE: 2025-11-23
+
+NETWORK MODEL:
+  File: reactions.tsv
+  Reactions: 71
+  Format: TSV with atom transition mappings
+
+FLUX VALUES:
+  File: fluxes_1_2_Glc.toml
+  Source: Table S4, [1,2-13C]Glc fit
+  Values: 71 fluxes
+  Units: mmol/gDCW/h (normalized to glucose uptake = 100)
+
+TRACER EXPERIMENTS:
+  [1-13C]Glc          : 100000
+  [1,2-13C]Glc        : 110000
+  [2,3-13C]Glc        : 011000
+  [4,5,6-13C]Glc      : 000111
+  [2,3,4,5,6-13C]Glc  : 011111
+  [U-13C]Glc          : 111111
+
+REFERENCE:
+  Crown SB, Long CP, Antoniewicz MR.
+  Integrated 13C-metabolic flux analysis of 14 parallel labeling
+  experiments in Escherichia coli.
+  Metab Eng. 2015;28:151-8. PMID: 25596508

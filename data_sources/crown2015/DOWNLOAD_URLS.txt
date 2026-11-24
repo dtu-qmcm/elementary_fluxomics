@@ -1,0 +1,64 @@
+# Crown et al. 2015 E. coli Supplementary Materials - Download URLs
+
+## Paper Information
+DOI: 10.1016/j.ymben.2015.01.001
+PMID: 25596508
+PMC: PMC5845449
+
+## Direct Download URLs (require manual browser access due to reCAPTCHA)
+
+Paper page:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC5845449/
+
+Supplement 1 (Excel, 92.6 KB):
+https://pmc.ncbi.nlm.nih.gov/articles/instance/5845449/bin/NIHMS940978-supplement-Supplement_1.xlsx
+
+Supplement 2 (Excel, 26.2 KB):
+https://pmc.ncbi.nlm.nih.gov/articles/instance/5845449/bin/NIHMS940978-supplement-Supplement_2.xlsx
+
+Supplement 3 (Word, 20.7 KB):
+https://pmc.ncbi.nlm.nih.gov/articles/instance/5845449/bin/NIHMS940978-supplement-Supplement_3.docx
+
+Supplement 4 (Word, 24.7 KB):
+https://pmc.ncbi.nlm.nih.gov/articles/instance/5845449/bin/NIHMS940978-supplement-Supplement_4.docx
+
+## FreeFlux E. coli Model (successfully downloaded)
+
+GitHub repository:
+https://github.com/Chaowu88/freeflux/tree/main/models/ecoli/experimental_data
+
+Reactions file:
+https://raw.githubusercontent.com/Chaowu88/freeflux/main/models/ecoli/experimental_data/reactions.xlsx
+
+Measured MDVs:
+https://raw.githubusercontent.com/Chaowu88/freeflux/main/models/ecoli/experimental_data/measured_MDVs.xlsx
+
+Measured fluxes:
+https://raw.githubusercontent.com/Chaowu88/freeflux/main/models/ecoli/experimental_data/measured_fluxes.xlsx
+
+## Alternative Sources
+
+ScienceDirect (may require institutional access):
+https://www.sciencedirect.com/science/article/abs/pii/S1096717615000038
+
+PubMed:
+https://pubmed.ncbi.nlm.nih.gov/25596508/
+
+## Manual Download Instructions
+
+1. Open the PMC paper page in your web browser:
+   https://pmc.ncbi.nlm.nih.gov/articles/PMC5845449/
+
+2. Scroll down to find the "Supplementary Material" section
+
+3. Click on each supplement link to download:
+   - Click "Supplement 1" link
+   - Save as: supplement1.xlsx
+   - Repeat for supplements 2, 3, and 4
+
+4. Place downloaded files in:
+   /Users/nicow/papers/elementary_fluxomics/data_sources/crown2015/
+
+5. Verify files:
+   file supplement*.xlsx supplement*.docx
+   (should show "Microsoft Excel 2007+" and "Microsoft Word 2007+")
