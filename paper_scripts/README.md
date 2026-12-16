@@ -17,12 +17,14 @@ simulation) and `enzyme_utils.py` (ordered-mechanism ODE and Wegscheider constra
 | `mcmc_11_params/`: MCMC fits of all 11 rate parameters | `enzyme_simulation.py`, `enzyme_simulation_instationary.py`, `enzyme_simulation_no_labeling.py`, then `plot_parameter_comparison.py` | `mcmc_11_params/enzyme_simulation*/`, `figures/parameter_comparison.*` |
 | `parameter_identifiability/`: Fisher information identifiability analysis | `fisher_information.py` | `parameter_identifiability/fisher_information/`, `figures/fim_*.pdf` |
 | `standard_ne_fit/`: aggregated vs mechanistic fits for the standard near-equilibrium condition | `gibbs_high_oxppp_fit_ne.py` (imports its setup from `gibbs_high_oxppp_comparison_ne.py`) | `standard_ne_fit/gibbs_standard_fit_ne/` (`gibbs_high_oxppp_ne/` is the comparison script's own output) |
+| `park2019_fit/`: fits of the Park et al. (2019) [1,2-¹³C₂]/[5-²H₁]glucose data (11 conditions) with a lumped and an elementary FBA (FBA1/FBA2), both with TKT/TAL half reactions; ΔG with 95% profile-likelihood intervals | `fit_park2019.py` (uses `park_model.py`), then `plot_park2019.py`. Data and networks come from `data_sources/park2019/` | `park2019_fit/<variant>/<condition>/`, `dG_summary.csv`, `ssr_summary.csv`, `model_comparison.csv`, `figures/` (`figures/conditions/<condition>.png`: one reference-vs-mechanistic figure per condition) |
 
 ```bash
 uv run python paper_scripts/gibbs_landscape/gibbs_landscape_2d.py --mode ne
 uv run python paper_scripts/gibbs_landscape/plot_landscape_combined.py
 uv run python paper_scripts/confidence_contours/gibbs_confidence_contours.py --plot-only
 uv run python paper_scripts/standard_ne_fit/gibbs_high_oxppp_fit_ne.py --plot-only
+uv run python paper_scripts/park2019_fit/plot_park2019.py
 ```
 
 Scripts in different sets import each other by adding the other folder to `sys.path`,

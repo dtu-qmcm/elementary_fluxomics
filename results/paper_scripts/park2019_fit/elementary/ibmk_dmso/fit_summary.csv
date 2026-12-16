@@ -1,0 +1,2 @@
+condition,variant,SSR,n_meas,n_mid,n_flux,n_params,dof,chi2_lo,chi2_hi,accepted,best_start,n_starts,n_feasible,n_within_1,n_floored_sd,solvent_2H,max_violation,leak_PGI,leak_RPI
+ibmk_dmso,elementary,41.897554001491415,46,38,8,42,4,0.48441855708793014,11.143286781877796,False,-100,101,101,60,15,0.0018991625772063407,1.1368683772161603e-13,1.0,0.0007912337390591167

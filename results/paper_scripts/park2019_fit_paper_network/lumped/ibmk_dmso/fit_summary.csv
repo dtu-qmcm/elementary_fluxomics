@@ -1,0 +1,2 @@
+condition,variant,SSR,n_meas,n_mid,n_flux,n_params,dof,chi2_lo,chi2_hi,accepted,best_start,n_starts,n_feasible,n_within_1,n_floored_sd,solvent_2H,max_violation
+ibmk_dmso,lumped,66.50357909996555,46,38,8,37,9,2.7003894999803584,19.02276779864163,False,47,100,100,62,15,6.879466896231251e-05,5.005075333678298e-14

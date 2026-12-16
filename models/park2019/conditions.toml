@@ -1,0 +1,134 @@
+# Park et al. 2019 conditions. Written by data_sources/park2019/parse_park2019.py.
+# Fluxes are normalised to glucose uptake = 1; glucose_uptake is the rate quoted
+# in the main text (empty if not given).
+[ecoli_nh4]
+label = "E. coli N-replete (NH4Cl)"
+organism = "Escherichia coli NCM3722"
+network = "ecoli"
+xlsx = "data_sources/park2019/raw/GibbsIT/ecoli_nupshift/ec_ccm.xlsx"
+mat = "data_sources/park2019/raw/GibbsIT/ecoli_nupshift/ec_nh4.mat"
+ci_mat = ""
+ci_slot = 0
+si_tables = [ 1, 2, 3,]
+si_column = 0
+glucose_uptake_mmol_gCDW_h = ""
+
+[ecoli_arg]
+label = "E. coli N-limited (arginine)"
+organism = "Escherichia coli NCM3722"
+network = "ecoli"
+xlsx = "data_sources/park2019/raw/GibbsIT/ecoli_nupshift/ec_ccm_arg.xlsx"
+mat = "data_sources/park2019/raw/GibbsIT/ecoli_nupshift/ec_arg.mat"
+ci_mat = "data_sources/park2019/raw/GibbsIT/ecoli_nupshift/nupshift.mat"
+ci_slot = 1
+si_tables = [ 1, 2, 3,]
+si_column = 1
+glucose_uptake_mmol_gCDW_h = 7.29
+
+[ecoli_nup]
+label = "E. coli N-upshift (5 min)"
+organism = "Escherichia coli NCM3722"
+network = "ecoli"
+xlsx = "data_sources/park2019/raw/GibbsIT/ecoli_nupshift/ec_ccm_nup.xlsx"
+mat = "data_sources/park2019/raw/GibbsIT/ecoli_nupshift/ec_nup.mat"
+ci_mat = "data_sources/park2019/raw/GibbsIT/ecoli_nupshift/nupshift.mat"
+ci_slot = 2
+si_tables = [ 1, 2, 3,]
+si_column = 2
+glucose_uptake_mmol_gCDW_h = 11.7
+
+[ecoli_plim]
+label = "E. coli P-limited"
+organism = "Escherichia coli RL3000"
+network = "ecoli"
+xlsx = "data_sources/park2019/raw/GibbsIT/ecoli_pupshift/ec_ccm_plim.xlsx"
+mat = "data_sources/park2019/raw/GibbsIT/ecoli_pupshift/ec_plim.mat"
+ci_mat = "data_sources/park2019/raw/GibbsIT/ecoli_pupshift/pupshift.mat"
+ci_slot = 1
+si_tables = [ 4, 5, 6,]
+si_column = 0
+glucose_uptake_mmol_gCDW_h = 3.0
+
+[ecoli_pup]
+label = "E. coli P-upshift (5 min)"
+organism = "Escherichia coli RL3000"
+network = "ecoli"
+xlsx = "data_sources/park2019/raw/GibbsIT/ecoli_pupshift/ec_ccm_pup.xlsx"
+mat = "data_sources/park2019/raw/GibbsIT/ecoli_pupshift/ec_pup.mat"
+ci_mat = "data_sources/park2019/raw/GibbsIT/ecoli_pupshift/pupshift.mat"
+ci_slot = 2
+si_tables = [ 4, 5, 6,]
+si_column = 1
+glucose_uptake_mmol_gCDW_h = 12.0
+
+[ecoli_anaer]
+label = "E. coli anaerobic"
+organism = "Escherichia coli NCM3722"
+network = "ecoli"
+xlsx = "data_sources/park2019/raw/GibbsIT/ecoli_oupshift/ec_ccm_olim.xlsx"
+mat = "data_sources/park2019/raw/GibbsIT/ecoli_oupshift/ec_olim.mat"
+ci_mat = "data_sources/park2019/raw/GibbsIT/ecoli_oupshift/oupshift.mat"
+ci_slot = 1
+si_tables = [ 4, 5, 6,]
+si_column = 2
+glucose_uptake_mmol_gCDW_h = 20.0
+
+[ecoli_oup]
+label = "E. coli O2-upshift (5 min)"
+organism = "Escherichia coli NCM3722"
+network = "ecoli"
+xlsx = "data_sources/park2019/raw/GibbsIT/ecoli_oupshift/ec_ccm_oup.xlsx"
+mat = "data_sources/park2019/raw/GibbsIT/ecoli_oupshift/ec_oup.mat"
+ci_mat = "data_sources/park2019/raw/GibbsIT/ecoli_oupshift/oupshift.mat"
+ci_slot = 2
+si_tables = [ 4, 5, 6,]
+si_column = 3
+glucose_uptake_mmol_gCDW_h = 13.0
+
+[ibmk_dmso]
+label = "iBMK cells, DMSO (untreated)"
+organism = "Mus musculus iBMK (Bax-/-Bak-/-)"
+network = "ibmk"
+xlsx = "data_sources/park2019/raw/GibbsIT/oligomycin/ibmk_dmso.xlsx"
+mat = "data_sources/park2019/raw/GibbsIT/oligomycin/ccm_dmso.mat"
+ci_mat = "data_sources/park2019/raw/GibbsIT/oligomycin/oligomycin.mat"
+ci_slot = 1
+si_tables = [ 7, 8, 9,]
+si_column = 0
+glucose_uptake_mmol_gCDW_h = ""
+
+[ibmk_olig]
+label = "iBMK cells, oligomycin (30 min)"
+organism = "Mus musculus iBMK (Bax-/-Bak-/-)"
+network = "ibmk"
+xlsx = "data_sources/park2019/raw/GibbsIT/oligomycin/ibmk_olig.xlsx"
+mat = "data_sources/park2019/raw/GibbsIT/oligomycin/ccm_olig.mat"
+ci_mat = "data_sources/park2019/raw/GibbsIT/oligomycin/oligomycin.mat"
+ci_slot = 2
+si_tables = [ 7, 8, 9,]
+si_column = 1
+glucose_uptake_mmol_gCDW_h = ""
+
+[cacet]
+label = "C. acetobutylicum"
+organism = "Clostridium acetobutylicum ATCC 824"
+network = "clostridia"
+xlsx = "data_sources/park2019/raw/GibbsIT/clostridia/cacet_mea.xlsx"
+mat = "data_sources/park2019/raw/GibbsIT/clostridia/cacet.mat"
+ci_mat = "data_sources/park2019/raw/GibbsIT/clostridia/clostridia.mat"
+ci_slot = 1
+si_tables = [ 10, 11, 12,]
+si_column = 0
+glucose_uptake_mmol_gCDW_h = ""
+
+[ccell]
+label = "C. cellulolyticum"
+organism = "Ruminiclostridium cellulolyticum ATCC 35319"
+network = "clostridia"
+xlsx = "data_sources/park2019/raw/GibbsIT/clostridia/ccell_mea.xlsx"
+mat = "data_sources/park2019/raw/GibbsIT/clostridia/ccell.mat"
+ci_mat = "data_sources/park2019/raw/GibbsIT/clostridia/clostridia.mat"
+ci_slot = 2
+si_tables = [ 10, 11, 12,]
+si_column = 1
+glucose_uptake_mmol_gCDW_h = 1.9

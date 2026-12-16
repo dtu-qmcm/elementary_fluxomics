@@ -1,0 +1,2 @@
+condition,variant,SSR,n_meas,n_mid,n_flux,n_params,dof,chi2_lo,chi2_hi,accepted,best_start,n_starts,n_feasible,n_within_1,n_floored_sd,solvent_2H,max_violation,leak_PGI,leak_RPI
+ecoli_arg,lumped,13.261438227859998,57,49,8,44,13,5.008750511810331,24.735604884931547,True,99,100,100,66,5,0.00013891547000610184,0.0,4.374357873252428e-06,0.001965752591523543

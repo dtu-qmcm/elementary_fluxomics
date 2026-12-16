@@ -11,7 +11,7 @@ This repository contains ¹³C metabolic flux analysis (¹³C-MFA) simulations u
 
 ## Repository Layout
 
-Scripts are split into the seven sets behind the paper (`paper_scripts/`) and everything
+Scripts are split into the eight sets behind the paper (`paper_scripts/`) and everything
 else (`other_scripts/`). Outputs follow the same split: `results/paper_scripts/<set>/` and
 `results/other_scripts/`. Figures a script writes go to a `figures/` subfolder next to its
 results. The top-level `figures/` holds only the hand-assembled (Inkscape) paper figures.
@@ -27,6 +27,7 @@ See `paper_scripts/README.md` for the full map.
 | `mcmc_11_params/` | `enzyme_simulation{,_instationary,_no_labeling}.py` (all 11 rate parameters), `plot_parameter_comparison.py` | `mcmc_11_params/` |
 | `parameter_identifiability/` | `fisher_information.py` | `parameter_identifiability/` |
 | `standard_ne_fit/` | `gibbs_high_oxppp_fit_ne.py`, `gibbs_high_oxppp_comparison_ne.py` (supplies the fit's setup) | `standard_ne_fit/` |
+| `park2019_fit/` | `park_model.py` (shared setup), `fit_park2019.py`, `plot_park2019.py` | `park2019_fit/` |
 
 Scripts import across folders by inserting the folder into `sys.path`
 (e.g. `gibbs_confidence_contours.py` adds `paper_scripts/gibbs_landscape`, and every set
@@ -85,6 +86,9 @@ Contains TOML-based model configurations for glycolysis pathway models:
 
 - **glycolysis_gly3p/**: Non-mechanistic glycolysis model with single FBA reaction
 - **glycolysis_mech_gly3p/**: Mechanistic glycolysis model with decomposed FBA reaction (FBA1 + FBA2)
+- **park2019/**: Park et al. (2019) networks and data (built by `data_sources/park2019/`; see its README):
+  `<network>/reactions_{lumped,elementary}_{C,H}.tsv` for `ecoli`, `ibmk`, `clostridia`,
+  `measurements/<condition>/` (MIDs, measured fluxes, bounds), `published/` (SI tables, `.mat` CIs)
 
 Each model directory contains:
 - `reactions.tsv`: Reaction network with atom mappings (freeflux format)
@@ -288,6 +292,76 @@ longer uses the high-oxPPP map; it imports the rest of its setup (`build_fluxes`
 uv run python paper_scripts/standard_ne_fit/gibbs_high_oxppp_fit_ne.py                  # 5 splits x 500 starts per fit on all CPUs but two (~4.5 h on 22 workers)
 uv run python paper_scripts/standard_ne_fit/gibbs_high_oxppp_fit_ne.py --splits 0.1 0.9  # a subset of splits
 uv run python paper_scripts/standard_ne_fit/gibbs_high_oxppp_fit_ne.py --plot-only       # regenerate plots and heatmaps from the saved CSVs
+```
+
+### Park et al. 2019 Fits (`paper_scripts/park2019_fit/`)
+
+The set fits the real ¹³C/²H data of Park et al. 2019 (Nat Chem Biol 15:1001,
+doi:10.1038/s41589-019-0364-9): 11 conditions (E. coli NH₄/Arg/N-upshift/P-limited/P-upshift/
+anaerobic/O₂-upshift, iBMK DMSO/oligomycin, C. acetobutylicum, C. cellulolyticum), each with
+parallel [1,2-¹³C₂]- and [5-²H₁]glucose experiments.
+
+- **Data pipeline** (`data_sources/park2019/`, run once, each script self-checks):
+  - `download_park2019.py`: the GibbsIT repository and the Nature SI.
+  - `parse_park2019.py`: writes `models/park2019/measurements/`, `published/` and `conditions.toml`.
+  - `build_park_models.py`: writes the reaction files and checks them against the paper's `model.S`.
+  - The README there lists the quirks of the published files.
+- **Two tracer models per condition.** freeflux fits one labelling experiment per model, so
+  `park_model.ParkProblem` prepares a carbon-map model (`reactions_*_C.tsv`, label atom C)
+  and a hydrogen-map model (`_H.tsv`, label atom H), and sums their residuals over one shared
+  flux vector.
+  - Parameters are the paper's: net fluxes of free reactions plus one exchange flux per reversible reaction, with v_f = xch + max(net, 0).
+  - Coordinates differ from the paper's: each free net flux is divided by its largest finite bound, and exchange fluxes are fitted as ln(xch), with a lower bound of 0 raised to `XCH_FLOOR` = 1e-9 (uptake = 1).
+    With linear xch and max(1, bound) net scaling, the SSR curvature reached ~1e9 at small exchange fluxes and narrow drains, and 12% of profile sides failed in SLSQP.
+  - Gradients are exact: freeflux's dMDV/du times Nᵀ dv/dθ.
+- **freeflux patches (important).** freeflux 0.3.7 mishandles a species on both sides of a
+  reaction (solvent `H` in TPI, RPE, EDD; no other model in the repository has one).
+  `park_model` replaces two methods on import, which changes freeflux globally for that process.
+  - `Model._full_net_stoichiometric_matrix` assigns rather than adds, giving +1 instead of 0. The replacement accumulates.
+  - `Model._BFS` (EMU decomposition) takes a reversible reaction as forming a metabolite backward only if the metabolite is not also a product. So it dropped TPI's backward release of GAP's C2-H into the solvent.
+    The solvent ²H came out ~4× too low and ²H was not conserved (0.29 of 1 ²H per glucose left the C. acetobutylicum network at the authors' best fit).
+    The replacement adds both directions. Every fit before 2026-11-27 has this error (²H MIDs off by up to ~3e-3), including `park2019_fit_no_sd_floor/` and `park2019_fit_paper_network/`.
+  - Checks: `test_backward_release_of_species_on_both_sides` (analytic), `test_deuterium_conserved` (real networks); both fail without the patch.
+    At the authors' saved C. acetobutylicum best fit (`cacet.mat`), with their leak fractions, every ¹³C and ²H MID matches their simulation to 1e-10.
+- **Natural abundance is switched off** (`natural_abundance_off()`), because the data are corrected.
+- **Weights are max(replicate SD, 0.004)**, not the paper's percentile-clipped variances
+  (user decision; `MIN_SD` in `parse_park2019.py`).
+  - Pure replicate SDs reach ~1e-8 for near-zero isotopologues and dominate the fits.
+  - That run is kept in `results/paper_scripts/park2019_fit_no_sd_floor/`.
+  - With the paper's own weights, the implementation reproduces the SI's best-fit MIDs and ΔG (checked for E. coli NH₄).
+- **No χ² test for the E. coli P/O-shift conditions.** They have only 30 isotopologues + 8
+  fluxes for 44–45 parameters, so their dof is negative.
+- **Variants.** Both write the paper's TKT1/TKT2/TAL as the five EC2/EC3 half reactions (taking TKT/TAL's exchange bounds), as the repository's glycolysis models do, so they differ only in FBA.
+  - `lumped`: FBA is one reaction.
+  - `elementary`: FBA1/FBA2 through `FBA_dhap`. FBA1 takes FBA's exchange bounds and FBA2 FBA's lower bound.
+    FBA2's upper bound is 1e4 (`STEP_XCH_UB`), not FBA's 10/50, so FBA2 can reach equilibrium. The lumped variant is then the FBA2 → equilibrium limit, and the two fits are nested.
+  - The earlier run with the paper's exact network (TKT/TAL lumped) as the reference, before the pyruvate symmetry was added, is kept in `results/paper_scripts/park2019_fit_paper_network/`. Its lumped fits reproduce the paper's ΔG.
+  - Pyruvate's equivalent methyl hydrogens (FluxML `equiv` on PYK, EDA) are kept. freeflux handles only two-fold equivalents, so each reaction is written as three copies `<id>__eq1..3` with rotated pyruvate H maps. `ParkProblem` merges them into one reaction (`base_reaction`) and maps its fluxes onto them with `copy_matrix`, a third each.
+    At the fitted fluxes this changes MIDs by < 3e-5, since pyruvate's H carry only solvent ²H.
+  - Solvent leaks (FluxML `leak`: PGI exchanges g6p H2, RPI ru5p H1 with the solvent in a fraction L of their flux) are modelled.
+    - Each such reaction is written as `<id>__retain` + `<id>__leak` (H on both sides). `copy_matrix(theta)` gives them 1 − L and L.
+    - ln(L) is a parameter after the exchange fluxes (`leak_fractions`), bounded by the paper's `<id>_leak` exchange bounds (L ≤ 1). It is reported as `leak_PGI`/`leak_RPI` in `fit_summary.csv`.
+    - Glucose H5 reaches those positions only through the solvent (²H ≲ 1/H_EX), so the effect is ≤ ~2.3e-3 on ²H MIDs and L is weakly determined.
+- **Optimiser.** Unscaled SLSQP stalls on SSRs of ~10⁵. Each start therefore runs SLSQP on
+  SSR/SSR_start and restarts from its own solution until the SSR stops improving.
+  - 100 starts per (condition, variant).
+  - Elementary fits have several local optima. Each also gets one start from the lumped best fit (`task_nested`, `ParkProblem.from_lumped`: FBA2 at its exchange cap), so it is never worse than the lumped fit.
+    Without it, E. coli P-limited's 100 random starts ended 0.29 above the lumped SSR. At the cap, the mechanistic SSR is within ~0.03 of the lumped one (C. cellulolyticum, O₂-upshift).
+  - `ssr_summary.csv`/`dG_summary.csv` are rebuilt from every `<variant>/<condition>/` folder on disk, so a run of a subset of pairs updates them. A warning is printed if a pair's profiles are not from its saved fit.
+- **Intervals.** 95% profile likelihood (ΔSSR 3.84) on each ΔG quantity, with the quantity
+  held by an equality constraint scaled by its gradient norm.
+  - Each profile solve starts on the constraint: one exchange flux of the quantity is moved there by a 1-D root find (`on_target`).
+  - A solve that ends slightly outside the net-flux bounds is projected back by an L1 LP (`repair`) and put back on target.
+  - Each side ends as `threshold`, `bound`, `solver` or `limit`. `bound` means the exchange flux of every reaction in the quantity sits at the bound that stops it moving further, so the bound, not the labelling, sets that end (direction-aware `at_bound`).
+    E.g. E. coli GAPD:PGK's upper end is GAPD/PGK xch at the paper's bound of 20.
+  - ΔG = −RT ln(v_f/v_b) at T = 310.15 K, as the paper.
+- **No CLI arguments.** Settings are constants at the top of `fit_park2019.py`
+  (`CONDITIONS`, `MODELS`, `N_STARTS`, `N_WORKERS`, `RUN_PROFILES`, ...).
+
+```bash
+uv run python paper_scripts/park2019_fit/fit_park2019.py   # 11 conditions x 2 variants x 100 starts + profiles, on 12 workers (N_WORKERS)
+uv run python paper_scripts/park2019_fit/plot_park2019.py  # figures and model_comparison.csv (lumped vs elementary: SSR drop, LRT/F tests, BIC, FBA split) from the saved CSVs, figures/model_summary.png (per condition: ΔSSR, Mech. − Agg., and each fit's FBA ΔG interval) and model_summary.csv/.tex (the same plus BIC, Mech. − Agg.; intervals as [lb, ub]), plus one reference-vs-mechanistic figure per condition (figures/conditions/<condition>.png: dG with intervals, FBA profiles, SSR by metabolite, residuals)
+uv run pytest tests/test_park2019.py                       # stoichiometry patch, analytic MIDs, gradients
 ```
 
 ### Confidence Contours (`gibbs_confidence_contours.py`)

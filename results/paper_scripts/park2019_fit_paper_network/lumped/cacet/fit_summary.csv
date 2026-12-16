@@ -1,0 +1,2 @@
+condition,variant,SSR,n_meas,n_mid,n_flux,n_params,dof,chi2_lo,chi2_hi,accepted,best_start,n_starts,n_feasible,n_within_1,n_floored_sd,solvent_2H,max_violation
+cacet,lumped,26.100089045231897,45,38,7,32,13,5.008750511810331,24.735604884931547,False,65,100,100,93,25,0.0004295016851495911,4.492033925385108e-09

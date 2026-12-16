@@ -1,0 +1,69 @@
+table,condition,quantity,reaction_text,dG,se,p_value
+3,ecoli_nh4,PGI:PFK,G6P FBP,-9.11,0.68,
+3,ecoli_arg,PGI:PFK,G6P FBP,-4.45,0.49,
+3,ecoli_nup,PGI:PFK,G6P FBP,-15.15,4.91,0.04
+3,ecoli_nh4,FBA,FBP DHAP + GAP,-2.48,0.08,
+3,ecoli_arg,FBA,FBP DHAP + GAP,-1.41,0.1,
+3,ecoli_nup,FBA,FBP DHAP + GAP,-3.09,0.16,0.0
+3,ecoli_nh4,TPI,DHAP GAP,-0.92,0.02,
+3,ecoli_arg,TPI,DHAP GAP,-0.24,0.02,
+3,ecoli_nup,TPI,DHAP GAP,-0.36,0.06,0.01
+3,ecoli_nh4,GAPD:PGK,GAP 3PG,-4.33,1.94,
+3,ecoli_arg,GAPD:PGK,GAP 3PG,-4.13,1.84,
+3,ecoli_nup,GAPD:PGK,GAP 3PG,-4.61,2.08,0.77
+3,ecoli_nh4,PGM:ENO,3PG PEP,-11.32,2.62,
+3,ecoli_arg,PGM:ENO,3PG PEP,-7.88,3.25,
+3,ecoli_nup,PGM:ENO,3PG PEP,-11.66,4.79,0.2
+3,ecoli_nh4,PGI:ENO,G6P PEP,-27.6,4.51,
+3,ecoli_arg,PGI:ENO,G6P PEP,-14.15,3.32,
+3,ecoli_nup,PGI:ENO,G6P PEP,-27.28,6.04,0.0
+6,ecoli_plim,PGI:PFK,G6P FBP,-15.22,6.62,
+6,ecoli_pup,PGI:PFK,G6P FBP,-14.46,6.47,0.85
+6,ecoli_anaer,PGI:PFK,G6P FBP,-14.92,5.17,
+6,ecoli_oup,PGI:PFK,G6P FBP,-17.43,6.35,0.55
+6,ecoli_plim,FBA,FBP DHAP + GAP,-3.78,0.48,
+6,ecoli_pup,FBA,FBP DHAP + GAP,-8.01,2.62,0.62
+6,ecoli_anaer,FBA,FBP DHAP + GAP,-3.64,0.65,
+6,ecoli_oup,FBA,FBP DHAP + GAP,-4.42,0.62,0.02
+6,ecoli_plim,TPI,DHAP GAP,-0.33,0.06,
+6,ecoli_pup,TPI,DHAP GAP,-0.47,0.07,0.0
+6,ecoli_anaer,TPI,DHAP GAP,-0.63,0.02,
+6,ecoli_oup,TPI,DHAP GAP,-0.93,0.01,0.0
+6,ecoli_plim,GAPD:PGK,GAP 3PG,-12.73,4.52,
+6,ecoli_pup,GAPD:PGK,GAP 3PG,-12.4,5.89,0.81
+6,ecoli_anaer,GAPD:PGK,GAP 3PG,-1.38,0.47,
+6,ecoli_oup,GAPD:PGK,GAP 3PG,-0.59,0.09,0.23
+6,ecoli_plim,PGM:ENO,3PG PEP,-2.12,0.76,
+6,ecoli_pup,PGM:ENO,3PG PEP,-6.67,2.3,0.01
+6,ecoli_anaer,PGM:ENO,3PG PEP,-2.9,0.37,
+6,ecoli_oup,PGM:ENO,3PG PEP,-2.81,0.23,0.53
+6,ecoli_plim,PGI:ENO,G6P PEP,-33.8,7.14,
+6,ecoli_pup,PGI:ENO,G6P PEP,-41.11,8.49,0.85
+6,ecoli_anaer,PGI:ENO,G6P PEP,-21.26,5.29,
+6,ecoli_oup,PGI:ENO,G6P PEP,-26.2,6.41,0.46
+9,ibmk_dmso,PGI:PFK,G6P FBP,-13.48,5.02,
+9,ibmk_olig,PGI:PFK,G6P FBP,-11.97,4.85,0.26
+9,ibmk_dmso,FBA,FBP DHAP + GAP,-5.09,0.13,
+9,ibmk_olig,FBA,FBP DHAP + GAP,-10.82,1.4,0.0
+9,ibmk_dmso,TPI,DHAP GAP,-1.0,0.05,
+9,ibmk_olig,TPI,DHAP GAP,-1.13,0.08,0.01
+9,ibmk_dmso,GAPD:PGK,GAP 3PG,-1.39,0.45,
+9,ibmk_olig,GAPD:PGK,GAP 3PG,-10.03,4.77,0.03
+9,ibmk_dmso,PGM:ENO,3PG PEP,-2.13,0.17,
+9,ibmk_olig,PGM:ENO,3PG PEP,-5.83,1.14,0.0
+9,ibmk_dmso,PGI:ENO,G6P PEP,-22.1,5.0,
+9,ibmk_olig,PGI:ENO,G6P PEP,-34.36,8.3,0.0
+12,cacet,PGI,G6P F6P,-2.79,1.37,
+12,ccell,PGI,G6P F6P,-0.79,0.04,0.01
+12,cacet,PFK,F6P FBP,-12.23,1.16,
+12,ccell,PFK,F6P FBP,-0.92,0.1,0.0
+12,cacet,FBA,FBP DHAP + GAP,-0.64,0.01,
+12,ccell,FBA,FBP DHAP + GAP,-0.87,0.07,0.0
+12,cacet,TPI,DHAP GAP,-0.38,0.01,
+12,ccell,TPI,DHAP GAP,-0.39,0.04,0.18
+12,cacet,GAPD:PGK,GAP 3PG,-14.18,6.33,
+12,ccell,GAPD:PGK,GAP 3PG,-0.12,0.01,0.0
+12,cacet,PGM:ENO,3PG PEP,-3.78,0.49,
+12,ccell,PGM:ENO,3PG PEP,-0.14,0.01,0.0
+12,cacet,PGI:ENO,G6P PEP,-31.7,5.83,
+12,ccell,PGI:ENO,G6P PEP,-3.24,0.15,0.0

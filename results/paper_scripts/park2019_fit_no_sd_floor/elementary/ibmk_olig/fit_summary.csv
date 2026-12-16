@@ -1,0 +1,2 @@
+condition,variant,SSR,n_meas,n_mid,n_flux,n_params,dof,chi2_lo,chi2_hi,accepted,best_start,n_starts,n_feasible,n_within_1,n_floored_sd,solvent_2H,max_violation
+ibmk_olig,elementary,39.99629498307533,46,38,8,40,6,1.237344245791203,14.44937533544792,False,62,100,100,5,0,0.00026794166351662045,0.0

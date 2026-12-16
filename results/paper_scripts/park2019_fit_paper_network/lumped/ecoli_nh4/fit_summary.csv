@@ -1,0 +1,2 @@
+condition,variant,SSR,n_meas,n_mid,n_flux,n_params,dof,chi2_lo,chi2_hi,accepted,best_start,n_starts,n_feasible,n_within_1,n_floored_sd,solvent_2H,max_violation
+ecoli_nh4,lumped,39.13126698162538,66,58,8,40,26,13.843904982007603,41.92317009635392,True,64,100,100,99,23,0.0008261067822638374,1.6653345369377348e-16

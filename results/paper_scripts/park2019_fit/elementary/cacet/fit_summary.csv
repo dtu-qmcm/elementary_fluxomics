@@ -1,0 +1,2 @@
+condition,variant,SSR,n_meas,n_mid,n_flux,n_params,dof,chi2_lo,chi2_hi,accepted,best_start,n_starts,n_feasible,n_within_1,n_floored_sd,solvent_2H,max_violation,leak_PGI,leak_RPI
+cacet,elementary,18.178580522448122,45,38,7,37,8,2.17973074725265,17.534546139484647,False,66,101,101,82,25,0.0009468804493070411,3.5083047578154947e-14,1.0000000000003063e-09,1.0000000000000077e-09

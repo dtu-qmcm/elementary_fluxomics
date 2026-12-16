@@ -1,0 +1,2 @@
+condition,variant,SSR,n_meas,n_mid,n_flux,n_params,dof,chi2_lo,chi2_hi,accepted,best_start,n_starts,n_feasible,n_within_1,n_floored_sd,solvent_2H,max_violation
+ecoli_plim,elementary,14.009137055162862,38,30,8,43,-5,,,False,61,100,100,2,0,2.2484718874387383e-05,1.3911094498553211e-13
