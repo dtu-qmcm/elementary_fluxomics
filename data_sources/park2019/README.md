@@ -37,6 +37,7 @@ error if one of its checks fails.
 ## Raw files (`raw/`, see `SOURCES.md` for URLs, commit and SHA-256)
 
 - `raw/GibbsIT/`: the authors' repository (github.com/jopark/GibbsIT, commit `66d3c56`).
+  It is not committed (see `.gitignore`); `download_park2019.py` fetches it.
   - `*.xlsx`, one per condition:
     - sheets `1_2_13C` and `5D`: replicate MIDs, zero-padded to C+H+1 entries;
     - sheets `net` and `xch`: flux bounds;
