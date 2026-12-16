@@ -1,0 +1,88 @@
+substrate = "Gluc.ext"
+mdv_sd = 0.004
+source = "Crown, Long & Antoniewicz (2015) Metab Eng 28:151, Table 1 and section 2.1"
+note = "purity of the singly labelled tracers (0.99) is assumed"
+
+[tracers.glc_12]
+label = "[1,2]Glc"
+patterns = [ "110000",]
+percentages = [ 0.975,]
+purities = [ 0.995,]
+
+[tracers.glc_23]
+label = "[2,3]Glc"
+patterns = [ "011000",]
+percentages = [ 0.975,]
+purities = [ 0.995,]
+
+[tracers.glc_456]
+label = "[4,5,6]Glc"
+patterns = [ "000111",]
+percentages = [ 0.975,]
+purities = [ 0.999,]
+
+[tracers.glc_23456]
+label = "[2,3,4,5,6]Glc"
+patterns = [ "011111",]
+percentages = [ 0.975,]
+purities = [ 0.985,]
+
+[tracers.glc_1_456_1to1]
+label = "[1] + [4,5,6]Glc (1:1)"
+patterns = [ "100000", "000111",]
+percentages = [ 0.475, 0.5,]
+purities = [ 0.99, 0.999,]
+
+[tracers.glc_1_U_1to1]
+label = "[1] + [U]Glc (1:1)"
+patterns = [ "100000", "111111",]
+percentages = [ 0.475, 0.5,]
+purities = [ 0.99, 0.985,]
+
+[tracers.glc_1_U_4to1]
+label = "[1] + [U]Glc (4:1)"
+patterns = [ "100000", "111111",]
+percentages = [ 0.77, 0.205,]
+purities = [ 0.99, 0.985,]
+
+[tracers.glc_U20]
+label = "20% [U]Glc"
+patterns = [ "111111",]
+percentages = [ 0.205,]
+purities = [ 0.985,]
+
+[tracers.glc_1]
+label = "[1]Glc"
+patterns = [ "100000",]
+percentages = [ 1.0,]
+purities = [ 0.99,]
+
+[tracers.glc_2]
+label = "[2]Glc"
+patterns = [ "010000",]
+percentages = [ 1.0,]
+purities = [ 0.99,]
+
+[tracers.glc_3]
+label = "[3]Glc"
+patterns = [ "001000",]
+percentages = [ 1.0,]
+purities = [ 0.99,]
+
+[tracers.glc_4]
+label = "[4]Glc"
+patterns = [ "000100",]
+percentages = [ 1.0,]
+purities = [ 0.99,]
+
+[tracers.glc_5]
+label = "[5]Glc"
+patterns = [ "000010",]
+percentages = [ 1.0,]
+purities = [ 0.99,]
+
+[tracers.glc_6]
+label = "[6]Glc"
+patterns = [ "000001",]
+percentages = [ 1.0,]
+purities = [ 0.99,]

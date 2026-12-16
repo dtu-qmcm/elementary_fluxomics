@@ -1,72 +1,92 @@
-#reaction_ID	reactant_IDs(atom)	product_IDs(atom)	reversibility
-v1	Gluc.ext (abcdef) + PEP (ghi)	G6P (abcdef) + Pyr (ghi)	0
-v2	G6P (abcdef)	F6P (abcdef)	0
-v3	F6P (abcdef) + ATP	FBP (abcdef)	0
-v4	FBP (abcdef)	DHAP (cba) + GAP (def)	0
-v5	DHAP (abc)	GAP (abc)	0
-v6	GAP (abc)	3PG (abc) + ATP + NADH	0
-v7	3PG (abc)	PEP (abc)	0
-v8	PEP (abc)	Pyr (abc) + ATP	0
-v9	G6P (abcdef)	6PG (abcdef) + NADPH	0
-v10	6PG (abcdef)	Ru5P (bcdef) + CO2 (a) + NADPH	0
-v11	Ru5P (abcde)	X5P (abcde)	0
-v12	Ru5P (abcde)	R5P (abcde)	0
-v13	X5P (abcde)	TK-C2 (ab) + GAP (cde)	0
-v14	F6P (abcdef)	TK-C2 (ab) + E4P (cdef)	0
-v15	S7P (abcdefg)	TK-C2 (ab) + R5P (cdefg)	0
-v16	F6P (abcdef)	TA-C3 (abc) + GAP (def)	0
-v17	S7P (abcdefg)	TA-C3 (abc) + E4P (defg)	0
-v18	6PG (abcdef)	KDPG (abcdef)	0
-v19	KDPG (abcdef)	Pyr (abc) + GAP (def)	0
-v20	Pyr (abc)	AcCoA (bc) + CO2 (a) + NADH	0
-v21	OAC (abcd) + AcCoA (ef)	Cit (dcbfea)	0
-v22	Cit (abcdef)	ICit (abcdef)	0
-v23	ICit (abcdef)	AKG (abcde) + CO2 (f) + NADPH	0
-v24	AKG (abcde)	SucCoA (bcde) + CO2 (a) + NADH	0
-v25	SucCoA (abcd)	Suc (½ abcd + ½ dcba) + ATP	0
-v26	Suc (½ abcd + ½ dcba)	Fum (½ abcd + ½ dcba) + FADH2	0
-v27	Fum (½ abcd + ½ dcba)	Mal (abcd)	0
-v28	Mal (abcd)	OAC (abcd) + NADH	0
-v29	ICit (abcdef)	Glyox (ab) + Suc (½ edcf + ½ fcde)	0
-v30	Glyox (ab) + AcCoA (cd)	Mal (abdc)	0
-v31	Mal (abcd)	Pyr (abc) + CO2 (d) + NADPH	0
-v32	Mal (abcd)	Pyr (abc) + CO2 (d) + NADH	0
-v33	PEP (abc) + CO2 (d)	OAC (abcd)	0
-v34	OAC (abcd) + ATP	PEP (abc) + CO2 (d)	0
-v35	AcCoA (ab)	Ac (ab) + ATP	0
-v36	AKG (abcde) + NADPH + NH3	Glu (abcde)	0
-v37	Glu (abcde) + ATP + NH3	Gln (abcde)	0
-v38	Glu (abcde) + ATP + 2 NADPH	Pro (abcde)	0
-v39	Glu (abcde) + CO2 (f) + Gln (ghijk) + Asp (lmno) + AcCoA (pq) + 5 ATP + NADPH	Arg (abcdef) + AKG (ghijk) + Fum (lmno) + Ac (pq)	0
-v40	OAC (abcd) + Glu (efghi)	Asp (abcd) + AKG (efghi)	0
-v41	Asp (abcd) + 2 ATP + NH3	Asn (abcd)	0
-v42	Pyr (abc) + Glu (defgh)	Ala (abc) + AKG (defgh)	0
-v43	3PG (abc) + Glu (defgh)	Ser (abc) + AKG (defgh) + NADH	0
-v44	Ser (abc)	Gly (ab) + MEETHF (c)	0
-v45	Gly (ab)	CO2 (a) + MEETHF (b) + NADH + NH3	0
-v46	Thr (abcd)	Gly (ab) + AcCoA (cd) + NADH	0
-v47	Ser (abc) + AcCoA (de) + 3 ATP + 4 NADPH + SO4	Cys (abc) + Ac (de)	0
-v48	Asp (abcd) + Pyr (efg) + Glu (hijkl) + SucCoA (mnop) + ATP + 2 NADPH	LL-DAP (½ abcdgfe + ½ efgdcba) + AKG (hijkl) + Suc (½ mnop + ½ ponm)	0
-v49	LL-DAP (½ abcdefg + ½ gfedcba)	Lys (abcdef) + CO2 (g)	0
-v50	Asp (abcd) + 2 ATP + 2 NADPH	Thr (abcd)	0
-v51	Asp (abcd) + METHF (e) + Cys (fgh) + SucCoA (ijkl) + ATP + 2 NADPH	Met (abcde) + Pyr (fgh) + Suc (½ ijkl + ½ lkji) + NH3	0
-v52	Pyr (abc) + Pyr (def) + Glu (ghijk) + NADPH	Val (abcef) + CO2 (d) + AKG (ghijk)	0
-v53	AcCoA (ab) + Pyr (cde) + Pyr (fgh) + Glu (ijklm) + NADPH	Leu (abdghe) + CO2 (c) + CO2 (f) + AKG (ijklm) + NADH	0
-v54	Thr (abcd) + Pyr (efg) + Glu (hijkl) + NADPH	Ile (abfcdg) + CO2 (e) + AKG (hijkl) + NH3	0
-v55	PEP (abc) + PEP (def) + E4P (ghij) + Glu (klmno) + ATP + NADPH	Phe (abcefghij) + CO2 (d) + AKG (klmno)	0
-v56	PEP (abc) + PEP (def) + E4P (ghij) + Glu (klmno) + ATP + NADPH	Tyr (abcefghij) + CO2 (d) + AKG (klmno) + NADH	0
-v57	Ser (abc) + R5P (defgh) + PEP (ijk) + E4P (lmno) + PEP (pqr) + Gln (stuvw) + 3 ATP + NADPH	Trp (abcedklmnoj) + CO2 (i) + GAP (fgh) + Pyr (pqr) + Glu (stuvw)	0
-v58	R5P (abcde) + FTHF (f) + Gln (ghijk) + Asp (lmno) + 5 ATP	His (edcbaf) + AKG (ghijk) + Fum (lmno) + 2 NADH	0
-v59	MEETHF (a) + NADH	METHF (a)	0
-v60	MEETHF (a)	FTHF (a) + NADPH	0
-v61	NADH + ½ O2	2 ATP	0
-v62	FADH2 + ½ O2	1 ATP	0
-v63	NADH	NADPH	0
-v64	ATP	ATP:ext	0
-v65	Ac (ab)	Ac.ext (ab)	0
-v66	CO2 (a)	CO2.ext (a)	0
+#reaction_ID	substrate_IDs(atom)	product_IDs(atom)	reversibility
+#Glycolysis
+v1	Gluc.ext(abcdef)+PEP(ghi)	G6P(abcdef)+Pyr(ghi)	0
+v2	G6P(abcdef)	F6P(abcdef)	1
+v3	F6P(abcdef)+ATP	FBP(abcdef)	0
+v4	FBP(abcdef)	DHAP(cba)+GAP(def)	1
+v5	DHAP(abc)	GAP(abc)	1
+v6	GAP(abc)	PG3(abc)+ATP+NADH	1
+v7	PG3(abc)	PEP(abc)	1
+v8	PEP(abc)	Pyr(abc)+ATP	0
+#Pentose Phosphate Pathway
+v9	G6P(abcdef)	PG6(abcdef)+NADPH	0
+v10	PG6(abcdef)	Ru5P(bcdef)+CO2(a)+NADPH	0
+v11	Ru5P(abcde)	X5P(abcde)	1
+v12	Ru5P(abcde)	R5P(abcde)	1
+v13	X5P(abcde)	TK_C2(ab)+GAP(cde)	1
+v14	F6P(abcdef)	TK_C2(ab)+E4P(cdef)	1
+v15	S7P(abcdefg)	TK_C2(ab)+R5P(cdefg)	1
+v16	F6P(abcdef)	TA_C3(abc)+GAP(def)	1
+v17	S7P(abcdefg)	TA_C3(abc)+E4P(defg)	1
+#Entner-Doudoroff Pathway
+v18	PG6(abcdef)	KDPG(abcdef)	0
+v19	KDPG(abcdef)	Pyr(abc)+GAP(def)	0
+#TCA Cycle
+v20	Pyr(abc)	AcCoA(bc)+CO2(a)+NADH	0
+v21	OAC(abcd)+AcCoA(ef)	Cit(dcbfea)	0
+v22	Cit(abcdef)	ICit(abcdef)	1
+v23	ICit(abcdef)	AKG(abcde)+CO2(f)+NADPH	1
+v24	AKG(abcde)	SucCoA(bcde)+CO2(a)+NADH	0
+v25a	SucCoA(abcd)	Suc(abcd)+ATP	1
+v25b	SucCoA(abcd)	Suc(dcba)+ATP	1
+v26a	Suc(abcd)	Fum(abcd,dcba)+FADH2	1
+v26b	Suc(dcba)	Fum(abcd,dcba)+FADH2	1
+v27	Fum(abcd,dcba)	Mal(abcd)	1
+v28	Mal(abcd)	OAC(abcd)+NADH	1
+#Glyoxylate Shunt
+v29a	ICit(abcdef)	Glyox(ab)+Suc(edcf)	1
+v29b	ICit(abcdef)	Glyox(ab)+Suc(fcde)	1
+v30	Glyox(ab)+AcCoA(cd)	Mal(abdc)	0
+#Amphibolic Reactions
+v31	Mal(abcd)	Pyr(abc)+CO2(d)+NADPH	0
+v32	Mal(abcd)	Pyr(abc)+CO2(d)+NADH	0
+v33	PEP(abc)+CO2(d)	OAC(abcd)	0
+v34	OAC(abcd)+ATP	PEP(abc)+CO2(d)	0
+#Acetic Acid Formation
+v35	AcCoA(ab)	Ac(ab)+ATP	1
+#Amino Acid Biosynthesis
+v36	AKG(abcde)+NADPH+NH3	Glu(abcde)	0
+v37	Glu(abcde)+ATP+NH3	Gln(abcde)	0
+v38	Glu(abcde)+ATP+2NADPH	Pro(abcde)	0
+v39	Glu(abcde)+CO2(f)+Gln(ghijk)+Asp(lmno)+AcCoA(pq)+5ATP+NADPH	Arg(abcdef)+AKG(ghijk)+Fum(lmno)+Ac(pq)	0
+v40	OAC(abcd)+Glu(efghi)	Asp(abcd)+AKG(efghi)	0
+v41	Asp(abcd)+2ATP+NH3	Asn(abcd)	0
+v42	Pyr(abc)+Glu(defgh)	Ala(abc)+AKG(defgh)	0
+v43	PG3(abc)+Glu(defgh)	Ser(abc)+AKG(defgh)+NADH	0
+v44	Ser(abc)	Gly(ab)+MEETHF(c)	1
+v45	Gly(ab)	CO2(a)+MEETHF(b)+NADH+NH3	1
+v46	Thr(abcd)	Gly(ab)+AcCoA(cd)+NADH	0
+v47	Ser(abc)+AcCoA(de)+3ATP+4NADPH+SO4	Cys(abc)+Ac(de)	0
+v48a	Asp(abcd)+Pyr(efg)+Glu(hijkl)+SucCoA(mnop)+ATP+2NADPH	LLDAP(abcdgfe,efgdcba)+AKG(hijkl)+Suc(mnop)	0
+v48b	Asp(abcd)+Pyr(efg)+Glu(hijkl)+SucCoA(mnop)+ATP+2NADPH	LLDAP(abcdgfe,efgdcba)+AKG(hijkl)+Suc(ponm)	0
+v49	LLDAP(abcdefg,gfedcba)	Lys(abcdef)+CO2(g)	0
+v50	Asp(abcd)+2ATP+2NADPH	Thr(abcd)	0
+v51a	Asp(abcd)+METHF(e)+Cys(fgh)+SucCoA(ijkl)+ATP+2NADPH	Met(abcde)+Pyr(fgh)+Suc(ijkl)+NH3	0
+v51b	Asp(abcd)+METHF(e)+Cys(fgh)+SucCoA(ijkl)+ATP+2NADPH	Met(abcde)+Pyr(fgh)+Suc(lkji)+NH3	0
+v52	Pyr(abc)+Pyr(def)+Glu(ghijk)+NADPH	Val(abcef)+CO2(d)+AKG(ghijk)	0
+v53	AcCoA(ab)+Pyr(cde)+Pyr(fgh)+Glu(ijklm)+NADPH	Leu(abdghe)+CO2(c)+CO2(f)+AKG(ijklm)+NADH	0
+v54	Thr(abcd)+Pyr(efg)+Glu(hijkl)+NADPH	Ile(abfcdg)+CO2(e)+AKG(hijkl)+NH3	0
+v55	PEP(abc)+PEP(def)+E4P(ghij)+Glu(klmno)+ATP+NADPH	Phe(abcefghij)+CO2(d)+AKG(klmno)	0
+v56	PEP(abc)+PEP(def)+E4P(ghij)+Glu(klmno)+ATP+NADPH	Tyr(abcefghij)+CO2(d)+AKG(klmno)+NADH	0
+v57	Ser(abc)+R5P(defgh)+PEP(ijk)+E4P(lmno)+PEP(pqr)+Gln(stuvw)+3ATP+NADPH	Trp(abcedklmnoj)+CO2(i)+GAP(fgh)+Pyr(pqr)+Glu(stuvw)	0
+v58	R5P(abcde)+FTHF(f)+Gln(ghijk)+Asp(lmno)+5ATP	His(edcbaf)+AKG(ghijk)+Fum(lmno)+2NADH	0
+#One-Carbon Metabolism
+v59	MEETHF(a)+NADH	METHF(a)	0
+v60	MEETHF(a)	FTHF(a)+NADPH	0
+#Oxidative Phosphorylation
+v61	NADH+0.5O2	2ATP	0
+v62	FADH2+0.5O2	ATP	0
+#Transhydrogenation
+v63	NADH	NADPH	1
+#ATP Hydrolysis
+v64	ATP	ATP.ext	0
+#Transport
+v65	Ac(ab)	Ac.ext(ab)	0
+v66	CO2(a)	CO2.ext(a)	0
 v67	O2.ext	O2	0
 v68	NH3.ext	NH3	0
 v69	SO4.ext	SO4	0
-v70	0.488 Ala + 0.281 Arg + 0.229 Asn + 0.229 Asp + 0.087 Cys + 0.250 Glu + 0.250 Gln + 0.582 Gly + 0.090 His + 0.276 Ile + 0.428 Leu + 0.326 Lys + 0.146 Met + 0.176 Phe + 0.210 Pro + 0.205 Ser + 0.241 Thr + 0.054 Trp + 0.131 Tyr + 0.402 Val + 0.205 G6P + 0.071 F6P + 0.754 R5P + 0.129 GAP + 0.619 3PG + 0.051 PEP + 0.083 Pyr + 2.510 AcCoA + 0.087 AKG + 0.340 OAC + 0.443 MEETHF + 33.247 ATP + 5.363 NADPH	39.68 Biomass + 1.455 NADH	0
-v71	CO2.unlabeled (a) + CO2 (b)	CO2 (a) + CO2.out (b)	0
+#Biomass Formation
+v70	0.488Ala+0.281Arg+0.229Asn+0.229Asp+0.087Cys+0.25Glu+0.25Gln+0.582Gly+0.09His+0.276Ile+0.428Leu+0.326Lys+0.146Met+0.176Phe+0.21Pro+0.205Ser+0.241Thr+0.054Trp+0.131Tyr+0.402Val+0.205G6P+0.071F6P+0.754R5P+0.129GAP+0.619PG3+0.051PEP+0.083Pyr+2.51AcCoA+0.087AKG+0.34OAC+0.443MEETHF+33.247ATP+5.363NADPH	39.68Biomass+1.455NADH	0
+#CO2 Exchange
+v71	CO2.unlabeled(a)	0CO2(a)	0
