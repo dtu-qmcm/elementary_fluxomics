@@ -46,6 +46,7 @@ Generated from Tables S1 and S4 by `data_sources/crown2015/build_crown_model.py`
   - v71, the CO2 dilution `CO2.unlabeled (a) + CO2 (b) → CO2 (a) + CO2.out (b)`, is written `CO2.unlabeled(a) → 0CO2(a)`. freeflux nets a metabolite on both sides to +1; the rewrite keeps every mass balance and the unlabelled CO2 inflow of the EMU balance
   - Succinate's symmetry is written as two half reactions. Each reaction with `Suc (½ x + ½ y)` (v25, v26, v29, v48, v51) becomes `<id>a` with `Suc(x)` and `<id>b` with `Suc(y)`, each carrying half the flux. freeflux's symmetric notation fails for reversed isocitrate lyase (v29), which builds ICit from Glyox + Suc (`KeyError: EMU Suc_3`). freeflux treats a metabolite as symmetric if any reaction writes it so, so all five are split. Fum and LL-DAP keep freeflux's notation; they never react together with another molecule, where the bug arises
 - **fluxes.csv**: per fit (14 single-tracer fits and `complete_mfa`) and reactions.tsv reaction: net and exchange fluxes with 95% CI, and `forward`/`backward` fluxes for freeflux (`<id>_f`/`<id>_b` if `reversible`, else `<id>` = `forward`). A half reaction carries half of every value of its Table S1 reaction (`table_s1_reaction`); sum the halves to get Table S4's values. Exchange fluxes Table S4 reports as `>1000` or `Inf` are stored as 1000 or `inf` with `exch_censored` True; cap them before simulating
+- **reactions_elementary.tsv**: a proposal that writes v23, v31 and v32 as elementary steps of ordered mechanisms (see [Elementary proposal](#elementary-proposal-reactions_elementarytsv))
 - **g_values.csv**: per fit, data set and amino acid: the G-value with 95% CI. To simulate a fragment, mix `G × simulated + (1 − G) × natural MDV`. Table S4 numbers five COMPLETE-MFA data sets differently from the single-tracer fits: its data sets #1–#3 are [4,5,6], [1,2] and [2,3]Glc, and #5/#6 are [1]+[U] (1:1) and [1]+[4,5,6] (1:1). This file uses the corrected order. Two independent checks give it: each experiment's own-fit G-values are closest to that set, and simulating with the COMPLETE-MFA fluxes fits each experiment best with it
 
 Every fit closes all 60 internal mass balances (cofactors included) to within 1.3e-3. Simulating each experiment with its own fit, G-values and `tracers.toml` gives SSRs close to Crown's Table 3 (total 337 vs 251). The COMPLETE-MFA fluxes and G-values give 735 vs 690, and each experiment comes close to its Table 3 contribution. Two inputs explain most of the remaining excess. They were tested with skewed-corrected data (Fernandez 1996) and a simulation without natural isotopes:
@@ -55,6 +56,67 @@ Every fit closes all 60 internal mass balances (cofactors included) to within 1.
   With both, every experiment comes within 0–8 SSR units of its Table 3 value (own fits 284 vs 251, COMPLETE-MFA 746 vs 689). Leaving out near-zero isotopologues, as Crown did, changes almost nothing.
 
 The scaled exchange fluxes quoted in section 3.3 of the paper (e.g. fumarase 98%) disagree with Table S4 for 6 of 9 reactions. Table S4 is used here.
+
+### Elementary proposal (`reactions_elementary.tsv`)
+
+A proposal, not part of Crown's model. It is `reactions.tsv` with isocitrate dehydrogenase (v23) and the two malic enzymes (v31, v32) written as the elementary steps of their ordered mechanisms, through enzyme-bound carbon pools, as FBA1/FBA2 (`FBA_dhap`) are in the glycolysis models and as Crown's own transketolase/transaldolase steps (`TK_C2`, `TA_C3`) are. `build_crown_model.py` writes it from `ELEMENTARY`. It checks that each reaction's steps, run in sequence, give its Table S1 carbon map and stoichiometry, that the COMPLETE-MFA and single-tracer net fluxes balance, and that freeflux reads the same stoichiometry.
+
+A bound pool is written only where a carbon-carrying species leaves while other carbon stays on the enzyme. Binding of NAD(P)⁺, conformational changes and the chemistry between binding and release are lumped into the step around them. The reduced cofactor goes with the step that ends the cycle. Every step carries its reaction's net flux.
+
+| Reaction | Steps | Order (carbon species in **bold**) |
+|---|---|---|
+| v23 isocitrate dehydrogenase | `v23_1` ICit(abcdef) ↔ ICDH_AKG(abcde) + CO2(f)<br>`v23_2` ICDH_AKG(abcde) ↔ AKG(abcde) + NADPH | NADP⁺ and **isocitrate** bind. Oxidation to oxalosuccinate and decarboxylation. **CO₂** leaves, then **2-oxoglutarate**, then NADPH |
+| v31 malic enzyme MaeB (NADP) | `v31_1` Mal(abcd) ↔ MaeB_Pyr(abc) + CO2(d)<br>`v31_2` MaeB_Pyr(abc) ↔ Pyr(abc) + NADPH | NAD(P)⁺ binds, then **malate**. **CO₂** leaves, then **pyruvate**, then NAD(P)H |
+| v32 malic enzyme MaeA (NAD) | `v32_1` Mal(abcd) ↔ MaeA_Pyr(abc) + CO2(d)<br>`v32_2` MaeA_Pyr(abc) ↔ Pyr(abc) + NADH | as v31 |
+
+Extra bound states in series with a single exit each do not change steady-state labelling, so they are left out. They would add pools in an instationary model.
+
+All steps are reversible. Table S1 has v31/v32 irreversible; with no backward flux in `v3x_1` and `v3x_2` at equilibrium, they reduce to Crown's reactions.
+
+Citrate synthase (v21) and 2-oxoglutarate dehydrogenase (v24) stay lumped. Each has an irreversible chemical step (citryl-CoA hydrolysis; decarboxylation on E1), so a bound pool would be labelled like the free pool it exchanges with. Written as steps, their MIDs differ from `reactions.tsv` by ≤ 5e-12 for bound-pool exchanges from 0 to 1e4.
+
+**Effect on steady-state labelling.** `other_scripts/crown2015_elementary_simulation.py` simulates all 14 experiments at the COMPLETE-MFA fluxes and G-values, for Crown's 14 fragments (910 isotopologues). One reaction at a time gets an overall ΔG and a share of it on the first, CO₂-releasing step; every other flux is Crown's. The differences are summed as Δχ² = Σ(ΔMID / 0.004)², without refitting. Results are in `results/other_scripts/crown2015_elementary/`.
+- **Without refitting, Δχ² overstates what a fit would see.** ICDH at the ends of Crown's 95% interval (−2.61 and −0.10 kJ/mol) gives Δχ² 6.1 and 9.7 here, although refitting puts both at the 95% limit.
+- **ICDH: the labelling sees only the decarboxylation step.**
+  - At fixed `v23_1` fluxes, the exchange of `v23_2` changes no MID (≤ 7e-12). Every carbon of 2-oxoglutarate comes from ICDH (Glu, Gln, Pro and the transaminases return the same atoms), so bound and free 2-oxoglutarate are labelled alike.
+  - The MIDs therefore depend on ΔG(`v23_1`) alone. Crown's −1.16 kJ/mol is the ΔG of the decarboxylation step. The overall ΔG can be anything more negative, with the rest on 2-oxoglutarate release.
+  - With ΔG(`v23_1`) anywhere from 0 to −2.61 kJ/mol, Δχ² against Crown's fit stays ≤ 12. The largest change is 4.3e-3, in Asp418 M+3 under [4,5,6]Glc.
+  - The split would show in instationary labelling, or with a second source of 2-oxoglutarate carbon, such as glutamate uptake.
+- **Malic enzyme: large effects, from reversibility and from the split.** Both v31 and v32 get the same ΔG; v32 carries 5.10 of their 5.31 net flux.
+  - Lumped and reversible (pyruvate release at equilibrium) against Crown's irreversible reactions: Δχ² 0.2, 11, 218, 935 and 2610 at ΔG −10, −5, −2, −1 and −0.5 kJ/mol.
+  - The split adds to this. The decarboxylation can run backward while pyruvate release stays nearly one-way. The bound pyruvate then comes from malate, so the reverse step exchanges malate C4 with CO₂ without bringing in free pyruvate. Δχ² against the lumped reaction at the same overall ΔG:
+
+    | ΔG (kJ/mol) | 25% on `v3x_1` | 50% | 75% |
+    |---|---|---|---|
+    | −10 | 54 | 3.6 | 0.2 |
+    | −5 | 260 | 29 | 3.0 |
+    | −2 | 1029 | 161 | 20 |
+    | −1 | 1937 | 377 | 53 |
+    | −0.5 | 2563 | 626 | 99 |
+
+  - With the decarboxylation at equilibrium, Δχ² is 7e3–2e4 whatever the overall ΔG.
+  - The largest changes are in Asp390 (C2–4) and Asp418 (C1–4), via oxaloacetate. They reach 0.1 with the decarboxylation at equilibrium.
+
+**Fits** (`other_scripts/crown2015_fit.py`, results in `results/other_scripts/crown2015_fit/`). Both networks are fitted to all 14 experiments at once, as Crown's COMPLETE-MFA. Glucose uptake is fixed at 100 and acetate measured at 70 ± 5. There is one G-value per amino acid and experiment, and all 910 isotopologues are fitted. Each network had 20 random starts. The lumped fit also started from Crown's fluxes, and the elementary fit from the lumped best fit. No confidence intervals were computed.
+- Best SSR: lumped 670.1, elementary 619.4. Three starts of each reached the best SSR. Both pass the χ² test (95% upper bounds 815 and 810).
+- The elementary network has 5 more parameters (the exchange fluxes of `v23_2` and the four malic-enzyme steps). Likelihood-ratio test: ΔSSR 50.7, p = 1e-9. AIC falls from 1016 to 975 and BIC from 1849 to 1832.
+- The improvement comes from moving the CO₂ exchange from ICDH to malic enzyme:
+  - **ICDH:** the lumped fit has ICDH at −0.95 kJ/mol. In the elementary fit, its decarboxylation `v23_1` is irreversible (exchange at the 1e-6 floor).
+  - **MaeA:** its decarboxylation `v32_1` runs near equilibrium (−0.46 kJ/mol, exchange 8.3 at a net flux of 1.6), while pyruvate release `v32_2` is irreversible (−19 kJ/mol). Malate C4 then exchanges with CO₂ without free pyruvate returning, which a lumped reaction cannot do.
+  - **Where the fit improves:** mostly Asp418 (ΔSSR −36) and Ala260 (−11), and the [2,3]-, [5]- and [6]-glucose experiments. The Val fragments and the [1]+[U] (1:1) and 20% [U] experiments fit slightly worse.
+- Net fluxes shift too: the glyoxylate shunt (v29/v30) goes from 2.3 to 0, and ICDH/AKGD go up by 3.5–3.8.
+- Not separated here: how much of the gain needs the split, and how much only needs a reversible malic enzyme. Crown's v31/v32 are irreversible in the lumped fit.
+
+**Sources for the mechanisms.**
+- **Isocitrate dehydrogenase.**
+  - E. coli substrate binding is NADP⁺ first, compulsory order (Nimmo 1986, [doi:10.1042/bj2340317](https://doi.org/10.1042/bj2340317)), or steady-state random (Dean & Koshland 1993, [doi:10.1021/bi00087a007](https://doi.org/10.1021/bi00087a007)). Neither changes the carbon pools.
+  - Product release is CO₂, 2-oxoglutarate, then NADPH. This was shown for M. tuberculosis ICDH-1, which cites the E. coli enzyme in support of CO₂ leaving first (Quartararo et al. 2013, [doi:10.1021/bi400037w](https://doi.org/10.1021/bi400037w)).
+- **Malic enzyme.** The ordered Bi-Ter mechanism (NADP⁺, then malate; CO₂, pyruvate, then NADPH) is shown in:
+  - pigeon liver (Schimerlik & Cleland 1977, [doi:10.1021/bi00623a001](https://doi.org/10.1021/bi00623a001), [doi:10.1021/bi00623a003](https://doi.org/10.1021/bi00623a003));
+  - human cytosolic enzyme (Chang et al. 1992, [doi:10.1016/0003-9861(92)90599-r](https://doi.org/10.1016/0003-9861(92)90599-r));
+  - maize (Spampinato & Andreo 1995, [doi:10.1007/BF00029456](https://doi.org/10.1007/BF00029456)).
+
+  The order for E. coli MaeA and MaeB is **assumed** from these. Bologna et al. 2007 ([doi:10.1128/JB.00428-07](https://doi.org/10.1128/JB.00428-07)) characterise both isoforms but give no kinetic mechanism. Chang et al. note that the mitochondrial enzymes follow a different mechanism.
 
 ### Measurements Directory
 

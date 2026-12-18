@@ -20,6 +20,10 @@ Outputs, in models/ecoli_crown2015/:
   g_values.csv    per (fit, data set, amino acid): G-value with 95% CI, the fraction of
                   the amino acid made from labelled glucose (the rest is unlabelled
                   biomass from the inoculum)
+  reactions_elementary.tsv
+                  proposal: reactions.tsv with isocitrate dehydrogenase (v23) and the two
+                  malic enzymes (v31, v32) written as the elementary steps of their
+                  ordered mechanisms, through enzyme-bound carbon pools (see ELEMENTARY)
 
 Metabolites are renamed where freeflux's parser would misread them: a leading digit is
 taken as a stoichiometric coefficient (3PG -> 3 x PG) and names may only hold word
@@ -89,6 +93,28 @@ PAPER_SSR = {"glc_12": 11, "glc_23": 8, "glc_456": 32, "glc_23456": 31,
              "glc_1_456_1to1": 11, "glc_1_U_1to1": 10, "glc_1_U_4to1": 33, "glc_U20": 54,
              "glc_1": 6, "glc_2": 8, "glc_3": 5, "glc_4": 15, "glc_5": 14, "glc_6": 13,
              COMPLETE_MFA: 690}
+# Proposal: ordered mechanisms as elementary steps through enzyme-bound carbon pools, like
+# FBA1/FBA2 (FBA_dhap) and Crown's own TK_C2/TA_C3. A bound pool is written only where a
+# carbon-carrying species binds or leaves while other carbon stays on the enzyme. Cofactor
+# binding (NAD(P)+, CoA: no tracked carbon) and the chemistry in between are lumped into the
+# step; the reduced cofactor goes with the step that ends the cycle. Per lumped reaction:
+# (step id, substrates, products, reversible), in Table S1 notation. Sources in the README.
+ELEMENTARY = {
+    # Citrate synthase (v21) and 2-oxoglutarate dehydrogenase (v24) stay lumped: each has an
+    # irreversible chemical step, so their bound pools cannot change steady-state labelling.
+    # Isocitrate dehydrogenase: NADP+ and isocitrate bind (NADP+ first, or random); oxidation
+    # to oxalosuccinate and decarboxylation; CO2 leaves first, then 2-oxoglutarate, then NADPH.
+    "v23": [("v23_1", "ICit (abcdef)", "ICDH_AKG (abcde) + CO2 (f)", True),
+            ("v23_2", "ICDH_AKG (abcde)", "AKG (abcde) + NADPH", True)],
+    # Malic enzymes, MaeB (NADP, v31) and MaeA (NAD, v32): NAD(P)+ binds first, then malate;
+    # CO2 leaves first, then pyruvate, then NAD(P)H. Both steps reversible, although Table S1
+    # has v31/v32 irreversible: the lumped reaction is the limit with no backward v3x_1.
+    "v31": [("v31_1", "Mal (abcd)", "MaeB_Pyr (abc) + CO2 (d)", True),
+            ("v31_2", "MaeB_Pyr (abc)", "Pyr (abc) + NADPH", True)],
+    "v32": [("v32_1", "Mal (abcd)", "MaeA_Pyr (abc) + CO2 (d)", True),
+            ("v32_2", "MaeA_Pyr (abc)", "Pyr (abc) + NADH", True)],
+}
+BOUND_POOLS = {"ICDH_AKG", "MaeB_Pyr", "MaeA_Pyr"}
 BALANCE_TOL = 0.02  # Table S4 gives ~6 significant figures
 NAME_RE = re.compile(r"^[A-Za-z_][.\w]*$")  # what freeflux's reaction regex can read
 TERM_RE = re.compile(r"^(?:(½|\d+(?:\.\d+)?)\s+)?([^\s(]+)\s*(?:\(([a-z,]+)\))?$")
@@ -200,6 +226,55 @@ def split_fluxes(fluxes, origin):
                           key=lambda s: s.map(order if s.name == "fit" else position))
     first = ["fit", "reaction", "table_s1_reaction"]
     return out[first + [c for c in out.columns if c not in first]].reset_index(drop=True)
+
+
+def split_elementary(reactions):
+    """Replace each ELEMENTARY reaction by its steps; return them and step -> reaction."""
+    out, origin = [], {}
+    for rxn_id, section, rev, subs, pros in reactions:
+        if rxn_id not in ELEMENTARY:
+            out.append((rxn_id, section, rev, subs, pros))
+            origin[rxn_id] = rxn_id
+            continue
+        for step_id, left, right, step_rev in ELEMENTARY[rxn_id]:
+            out.append((step_id, section, step_rev, parse_side(left), parse_side(right)))
+            origin[step_id] = rxn_id
+    if missing := set(ELEMENTARY) - set(origin.values()):
+        raise ValueError(f"ELEMENTARY reactions not in the network: {sorted(missing)}")
+    return out, origin
+
+
+def carbon_map(subs, pros):
+    """Product carbon (metabolite, position) -> reactant carbon it comes from."""
+    source = {a: (name, i) for _, name, atoms in subs if atoms for i, a in enumerate(atoms[0])}
+    return {(name, i): source[a]
+            for _, name, atoms in pros if atoms for i, a in enumerate(atoms[0])}
+
+
+def check_compositions(lumped, steps, S_lumped, S_steps):
+    """Each reaction's steps, run in sequence, must give its carbon map and stoichiometry."""
+    lumped = {r[0]: r for r in lumped}
+    steps = {r[0]: r for r in steps}
+    for rxn_id, group in ELEMENTARY.items():
+        _, _, _, subs, pros = lumped[rxn_id]
+        if any(atoms and len(atoms) > 1 for _, _, atoms in subs + pros):
+            raise ValueError(f"{rxn_id}: symmetric metabolites are not supported here")
+        produced = {}
+        for step_id, *_ in group:
+            produced.update(carbon_map(steps[step_id][3], steps[step_id][4]))
+
+        def resolve(atom):
+            while atom[0] in BOUND_POOLS:
+                atom = produced[atom]
+            return atom
+
+        composed = {a: resolve(src) for a, src in produced.items() if a[0] not in BOUND_POOLS}
+        if composed != carbon_map(subs, pros):
+            raise ValueError(f"{rxn_id}: composed carbon map differs from Table S1")
+        net = S_steps[[s for s, *_ in group]].sum(axis=1)
+        diff = net - S_lumped[rxn_id].reindex(net.index, fill_value=0.0)
+        if (diff.abs() > 1e-12).any():
+            raise ValueError(f"{rxn_id}: steps do not sum to its stoichiometry: {diff[diff != 0]}")
 
 
 def check_atoms(reactions):
@@ -443,6 +518,21 @@ def main():
     fluxes.to_csv(MODEL_DIR / "fluxes.csv", index=False)
     g.to_csv(MODEL_DIR / "g_values.csv", index=False)
 
+    steps, step_origin = split_elementary(halves)
+    check_atoms(steps)
+    S_steps, balanced_steps = stoichiometry(steps)
+    if set(balanced_steps) != set(balanced_half) | BOUND_POOLS:
+        raise ValueError("the elementary steps change the balanced metabolites: "
+                         f"{sorted(set(balanced_steps) ^ (set(balanced_half) | BOUND_POOLS))}")
+    check_compositions(halves, steps, S_half, S_steps)
+    # In steady state every step of a reaction carries its net flux.
+    step_net = pd.DataFrame({"reaction": list(step_origin), "source": list(step_origin.values())}
+                            ).merge(fluxes[["fit", "reaction", "net"]].rename(
+                                columns={"reaction": "source"}), on="source")
+    worst_steps = check_balance(S_steps, balanced_steps, step_net)
+    write_reactions(steps, MODEL_DIR / "reactions_elementary.tsv")
+    check_freeflux(MODEL_DIR / "reactions_elementary.tsv", S_steps)
+
     split = sorted({o for h, o in origin.items() if h != o}, key=lambda r: int(r[1:]))
     print(f"Network: {len(reactions)} Table S1 reactions ({sum(r[2] for r in reactions)} "
           f"reversible) -> {len(halves)} in freeflux ({sum(r[2] for r in halves)} reversible); "
@@ -455,7 +545,12 @@ def main():
     for fit, (res, met) in worst.items():
         print(f"  {fit:16s} {res:.2e} ({met})")
     print(f"G-values: {len(g)} rows, {g[g.fit == COMPLETE_MFA].shape[0]} in COMPLETE-MFA")
-    print(f"Wrote {MODEL_DIR.relative_to(PROJECT_DIR)}/reactions.tsv, fluxes.csv, g_values.csv")
+    print(f"Elementary proposal: {', '.join(ELEMENTARY)} -> {len(steps)} reactions "
+          f"({sum(r[2] for r in steps)} reversible), bound pools {sorted(BOUND_POOLS)}; "
+          f"carbon maps and stoichiometry compose to Table S1; largest |S v| "
+          f"{max(w[0] for w in worst_steps.values()):.2e}")
+    print(f"Wrote {MODEL_DIR.relative_to(PROJECT_DIR)}/reactions.tsv, reactions_elementary.tsv, "
+          "fluxes.csv, g_values.csv")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2 @@
+model,SSR,n_meas,n_mid,n_flux,n_free_net,n_xch,n_g,n_params,dof,chi2_lo,chi2_hi,accepted,best_start,best_origin,n_starts,n_feasible,n_within_1,max_violation
+lumped,670.1436274860152,911,910,1,10,23,140,173,738,664.6124732796395,815.1753995579699,True,14,random,21,21,12,0.0
