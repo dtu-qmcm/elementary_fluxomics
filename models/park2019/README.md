@@ -87,3 +87,26 @@ checks the matrix against the paper's.
 
 `conditions.toml` lists each condition's label, organism, network, source files, SI tables,
 and the glucose uptake rate quoted in the paper (mmol/gCDW/h, where given).
+
+## INCA 2.5 models: `inca/`
+
+`other_scripts/park2019_to_inca.py` writes one INCA model per condition and variant, with the
+set-up of `paper_scripts/park2019_fit` (data, SDs, measured fluxes and bounds come from
+`park_model.ParkProblem`). `other_scripts/park2019_inca_fit.m` fits them, and
+`other_scripts/park2019_inca_compare.py` compares the fits with the freeflux ones. Results
+are in `results/other_scripts/park2019_inca/`.
+
+- **Files:**
+  - `park2019_<condition>_<variant>.m`: the model, with its fluxes at the freeflux best fit.
+  - `_fluxes.csv`: every INCA flux, with the reaction it belongs to, its role, bounds and freeflux value.
+  - `_starts.csv`: 100 random starting flux vectors.
+  - `.mat`: the model, for the GUI (written by the fit).
+- **One network for both tracers.** Each species' atom map is its carbons (upper case), then its hydrogens (lower case). Experiment `C13` measures the carbon positions, `H2` the hydrogen ones. Simulation uses pure tracers and no natural abundance.
+- **Equivalent methyl hydrogens.** The `__eq` copies are one reaction, and pyruvate's methyl hydrogens are an INCA equivalent-atom group.
+- **Solvent leaks.** Each leak becomes four irreversible reactions (`<id>_retain_f/_b`, `<id>_leak_f/_b`). Their forward and backward totals go through the sinks `<id>_fwd_out`/`<id>_bwd_out`, which carry the reaction's exchange bounds.
+  - Unlike freeflux, the leak fraction is fitted per direction: one more parameter per leak.
+- **Bounds.** INCA bounds forward and backward fluxes, not net and exchange fluxes.
+  - Upper exchange bound: it goes on the backward flux where the freeflux best fit has net ≥ 0, else on the forward flux. Within that sign the bounds equal the paper's. Across it they are tighter, so the feasible set is part of the paper's and holds the freeflux best fit.
+  - Net bounds of reversible reactions (PFK, EDD, GND, SBPASE): a dummy species with a bounded sink (plus a fixed source when the lower bound is negative).
+- **Check.** At the freeflux best fit, INCA's MIDs equal freeflux's (checked to 3e-12 for E. coli NH₄; `comparison.csv` holds `max_sim_diff` for every model).
+- **Scaling factors.** INCA always fits one scaling factor per MID. Its SSR is therefore lower than freeflux's, and `SSR_unscaled` is the same fit with every scaling factor set to 1.
