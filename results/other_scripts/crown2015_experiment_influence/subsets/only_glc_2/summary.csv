@@ -1,0 +1,3 @@
+subset,kind,experiment_changed,model,SSR,SSR_verified,consistent,n_meas,n_params,dof,chi2_hi,accepted,best_origin,final_improved,n_starts,n_within_1
+only_glc_2,only,glc_2,lumped,6.49040340859205,6.49040340859091,1,66,57,9,19.0227677986416,1,random,0,13,13
+only_glc_2,only,glc_2,elementary,6.45501317203728,6.45501317204763,1,66,63,3,9.34840360449614,1,random,0,14,13

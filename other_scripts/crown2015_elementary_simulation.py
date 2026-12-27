@@ -7,7 +7,9 @@ Simulates models/ecoli_crown2015/reactions_elementary.tsv (v23, v31, v32 as two 
 chemistry with CO2 release, then release of the keto acid and reduced cofactor) and
 reactions.tsv at the COMPLETE-MFA fluxes, for all 14 tracer experiments and Crown's 14 measured
 fragments. Predicted measurements use the COMPLETE-MFA G-values, so a difference in a fragment
-is G x the difference in its simulated MDV. Every flux not listed below is Crown's.
+is G x the difference in its simulated MDV. Every flux not listed below is Crown's. The
+network also writes aldolase (v4) as two steps; here its cleavage step v4_1 always carries
+Crown's v4 fluxes and DHAP release (v4_2) sits at equilibrium, which is Crown's lumped v4.
 
 Scenarios: one reaction at a time, with overall dG and the fraction of it on the first step.
 Each step carries the net flux; dG = -RT ln(v_f / v_b) gives its forward and backward fluxes.
@@ -88,13 +90,17 @@ def crown_icdh_dG(fluxes):
 
 
 def elementary_fluxes(fluxes, icdh, me):
-    """Crown's fluxes with v23, v31, v32 as steps. icdh = (dG, fraction); me = (dG, fraction),
-    or None for Crown's irreversible malic enzymes."""
+    """Crown's fluxes with v4, v23, v31, v32 as steps, v4 as Crown's lumped v4.
+    icdh = (dG, fraction); me = (dG, fraction), or None for Crown's irreversible malic
+    enzymes."""
     v = crown_fluxes(fluxes)
     net = fluxes.set_index("reaction").net
-    for r in ["v23"] + ME_REACTIONS:
+    for r in ["v4", "v23"] + ME_REACTIONS:
         for key in (r, f"{r}_f", f"{r}_b"):
             v.pop(key, None)
+    crown_v4 = crown_fluxes(fluxes.query("reaction == 'v4'"))
+    v["v4_1_f"], v["v4_1_b"] = crown_v4["v4_f"], crown_v4["v4_b"]
+    v["v4_2_f"], v["v4_2_b"] = step_fluxes(net.v4, 0.0)
     dG, frac = icdh
     v["v23_1_f"], v["v23_1_b"] = step_fluxes(net.v23, frac * dG)
     v["v23_2_f"], v["v23_2_b"] = step_fluxes(net.v23, (1 - frac) * dG)

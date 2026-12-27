@@ -7,12 +7,12 @@ Crown, Long & Antoniewicz, Metab Eng 28:151 (2015), doi:10.1016/j.ymben.2015.01.
 Networks and data: models/ecoli_crown2015/ (build_crown_model.py, parse_crown_mdvs.py).
 
   lumped      reactions.tsv, Crown's network (Table S1)
-  elementary  reactions_elementary.tsv: isocitrate dehydrogenase (v23) and both malic
-              enzymes (v31, v32) as two steps through an enzyme-bound pool, all reversible
-              (Crown's v31/v32 are irreversible)
+  elementary  reactions_elementary.tsv: fructose-bisphosphate aldolase (v4), isocitrate
+              dehydrogenase (v23) and both malic enzymes (v31, v32) as two steps through an
+              enzyme-bound pool, all reversible (Crown's v31/v32 are irreversible)
 
-The lumped network is a limit of the elementary one: the release steps (v23_2, v3x_2) at
-equilibrium and no reverse decarboxylation of malate (v3x_1). The elementary fit therefore
+The lumped network is a limit of the elementary one: the release steps (v4_2, v23_2, v3x_2)
+at equilibrium and no reverse decarboxylation of malate (v3x_1). The elementary fit therefore
 gets one extra start at the lumped best fit, so it can only do as well or better.
 
 Set-up as Crown's COMPLETE-MFA:
@@ -56,7 +56,8 @@ Outputs, in results/other_scripts/crown2015_fit/:
   <model>/best_theta.csv        the best parameter vector
   comparison.csv                SSR, parameters, dof, chi2 test, AIC, BIC per model, and the
                                 likelihood-ratio test of elementary against lumped
-  dG_comparison.csv             ICDH and malic-enzyme dG (overall and per step) per model
+  dG_comparison.csv             aldolase, ICDH and malic-enzyme dG (overall and per step)
+                                per model
   flux_comparison.csv           net fluxes of Crown's reactions: Crown's COMPLETE-MFA fit and
                                 both best fits
 
@@ -95,7 +96,7 @@ RESULTS_DIR = PROJECT_DIR / "results" / "other_scripts" / "crown2015_fit"
 
 MODELS = {"lumped": "reactions.tsv", "elementary": "reactions_elementary.tsv"}
 CROWN_FIT = "complete_mfa"
-N_STARTS = 20                     # random starts per model
+N_STARTS = 50                     # random starts per model
 N_WORKERS = 12
 RNG_SEED = 2015
 CROWN_START = -1                  # start id of the start at Crown's COMPLETE-MFA fluxes
@@ -120,16 +121,18 @@ CONFIDENCE = 0.95
 
 # dG quantities: name -> [(reaction, sign)], dG = sum(sign * dG_reaction)
 QUANTITIES = {
-    "lumped": {"ICDH": [("v23", 1)]},
-    "elementary": {"ICDH": [("v23_1", 1), ("v23_2", 1)],
+    "lumped": {"FBA": [("v4", 1)], "ICDH": [("v23", 1)]},
+    "elementary": {"FBA": [("v4_1", 1), ("v4_2", 1)],
+                   "FBA_1": [("v4_1", 1)], "FBA_2": [("v4_2", 1)],
+                   "ICDH": [("v23_1", 1), ("v23_2", 1)],
                    "ICDH_1": [("v23_1", 1)], "ICDH_2": [("v23_2", 1)],
                    "MaeB": [("v31_1", 1), ("v31_2", 1)],
                    "MaeB_1": [("v31_1", 1)], "MaeB_2": [("v31_2", 1)],
                    "MaeA": [("v32_1", 1), ("v32_2", 1)],
                    "MaeA_1": [("v32_1", 1)], "MaeA_2": [("v32_2", 1)]},
 }
-STEP_OF = {"v23_1": "v23", "v23_2": "v23", "v31_1": "v31", "v31_2": "v31",
-           "v32_1": "v32", "v32_2": "v32"}   # elementary step -> Table S1 reaction
+STEP_OF = {"v4_1": "v4", "v4_2": "v4", "v23_1": "v23", "v23_2": "v23",
+           "v31_1": "v31", "v31_2": "v31", "v32_1": "v32", "v32_2": "v32"}   # step -> Table S1
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 warnings.filterwarnings("ignore", category=FutureWarning)
@@ -439,15 +442,16 @@ class CrownProblem:
 
     def from_lumped(self, P_lumped, theta_lumped):
         """The lumped best fit on the elementary network: each step carries its reaction's
-        net flux; v23_1 takes v23's exchange flux, the release steps sit at the cap and the
-        malate decarboxylations at the floor."""
+        net flux; v4_1 and v23_1 take their reaction's exchange flux, the release steps sit
+        at the cap and the malate decarboxylations at the floor."""
         net_l, xch_l, _, _ = P_lumped.forward_backward(theta_lumped)
         net_l, xch_l = dict(zip(P_lumped.rxns, net_l)), dict(zip(P_lumped.rxns, xch_l))
         net = np.array([net_l[STEP_OF.get(r, r)] for r in self.rxns])
         if np.abs(self.c + self.K @ net[self.free] - net).max() > 1e-8:
             raise ValueError("the lumped net fluxes are not an elementary steady state")
         xch = {r: xch_l.get(r) for r in self.rxns}
-        xch.update({"v23_1": xch_l["v23"], "v23_2": XCH_CAP * (1 - 1e-9),
+        xch.update({"v4_1": xch_l["v4"], "v4_2": XCH_CAP * (1 - 1e-9),
+                    "v23_1": xch_l["v23"], "v23_2": XCH_CAP * (1 - 1e-9),
                     "v31_1": XCH_FLOOR, "v31_2": XCH_CAP * (1 - 1e-9),
                     "v32_1": XCH_FLOOR, "v32_2": XCH_CAP * (1 - 1e-9)})
         return self.theta_from(net, xch)

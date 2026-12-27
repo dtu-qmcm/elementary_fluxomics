@@ -21,9 +21,10 @@ Outputs, in models/ecoli_crown2015/:
                   the amino acid made from labelled glucose (the rest is unlabelled
                   biomass from the inoculum)
   reactions_elementary.tsv
-                  proposal: reactions.tsv with isocitrate dehydrogenase (v23) and the two
-                  malic enzymes (v31, v32) written as the elementary steps of their
-                  ordered mechanisms, through enzyme-bound carbon pools (see ELEMENTARY)
+                  proposal: reactions.tsv with fructose-bisphosphate aldolase (v4),
+                  isocitrate dehydrogenase (v23) and the two malic enzymes (v31, v32)
+                  written as the elementary steps of their ordered mechanisms, through
+                  enzyme-bound carbon pools (see ELEMENTARY)
 
 Metabolites are renamed where freeflux's parser would misread them: a leading digit is
 taken as a stoichiometric coefficient (3PG -> 3 x PG) and names may only hold word
@@ -100,6 +101,12 @@ PAPER_SSR = {"glc_12": 11, "glc_23": 8, "glc_456": 32, "glc_23456": 31,
 # step; the reduced cofactor goes with the step that ends the cycle. Per lumped reaction:
 # (step id, substrates, products, reversible), in Table S1 notation. Sources in the README.
 ELEMENTARY = {
+    # Fructose-bisphosphate aldolase: FBP binds; cleavage releases GAP while the DHAP half
+    # stays bound (Schiff base in class I, Zn2+-bound enediolate in class II aldolases, such as
+    # E. coli FbaA) and leaves in a second step. As FBA1/FBA2 (FBA_dhap) in the glycolysis
+    # models and FBA_DHAP in the literature networks.
+    "v4": [("v4_1", "FBP (abcdef)", "FBA_DHAP (cba) + GAP (def)", True),
+           ("v4_2", "FBA_DHAP (abc)", "DHAP (abc)", True)],
     # Citrate synthase (v21) and 2-oxoglutarate dehydrogenase (v24) stay lumped: each has an
     # irreversible chemical step, so their bound pools cannot change steady-state labelling.
     # Isocitrate dehydrogenase: NADP+ and isocitrate bind (NADP+ first, or random); oxidation
@@ -114,7 +121,7 @@ ELEMENTARY = {
     "v32": [("v32_1", "Mal (abcd)", "MaeA_Pyr (abc) + CO2 (d)", True),
             ("v32_2", "MaeA_Pyr (abc)", "Pyr (abc) + NADH", True)],
 }
-BOUND_POOLS = {"ICDH_AKG", "MaeB_Pyr", "MaeA_Pyr"}
+BOUND_POOLS = {"FBA_DHAP", "ICDH_AKG", "MaeB_Pyr", "MaeA_Pyr"}
 BALANCE_TOL = 0.02  # Table S4 gives ~6 significant figures
 NAME_RE = re.compile(r"^[A-Za-z_][.\w]*$")  # what freeflux's reaction regex can read
 TERM_RE = re.compile(r"^(?:(½|\d+(?:\.\d+)?)\s+)?([^\s(]+)\s*(?:\(([a-z,]+)\))?$")

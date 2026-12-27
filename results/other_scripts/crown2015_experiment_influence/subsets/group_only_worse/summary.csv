@@ -1,0 +1,3 @@
+subset,kind,experiment_changed,model,SSR,SSR_verified,consistent,n_meas,n_params,dof,chi2_hi,accepted,best_origin,final_improved,n_starts,n_within_1
+group_only_worse,group_only,glc_12+glc_1_U_1to1+glc_U20+glc_1,lumped,123.727790884412,123.727790875779,1,261,129,132,165.695671631743,1,final,1,13,4
+group_only_worse,group_only,glc_12+glc_1_U_1to1+glc_U20+glc_1,elementary,123.391452902716,123.391452902684,1,261,135,126,158.962403751493,1,final,1,14,6

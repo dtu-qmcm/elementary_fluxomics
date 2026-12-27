@@ -1,0 +1,3 @@
+subset,kind,experiment_changed,model,SSR,SSR_verified,consistent,n_meas,n_params,dof,chi2_hi,accepted,best_origin,final_improved,n_starts,n_within_1
+full,full,,lumped,573.241401886672,573.241401886639,1,911,369,542,608.403084766709,1,warm,0,13,8
+full,full,,elementary,523.815729173239,523.815729173255,1,911,375,536,602.04479077093,1,random,0,14,11
