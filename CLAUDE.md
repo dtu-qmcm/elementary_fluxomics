@@ -364,6 +364,46 @@ uv run python paper_scripts/park2019_fit/plot_park2019.py  # figures and model_c
 uv run pytest tests/test_park2019.py                       # stoichiometry patch, analytic MIDs, gradients
 ```
 
+### Literature INCA Refits (`models/literature/`)
+
+Lumped vs mechanistic INCA 2.5 fits of six E. coli studies from `summary_of_papers.csv`:
+Leighty 2012/2013, Gonzalez 2017, Long 2016/2019, and Toya 2010, plus Park 2016 (screened
+later). Toya's data come from Garcia Martin 2015 and Maeda 2016. `data_sources/literature/FEASIBILITY.md`
+says why the other studies cannot be refitted, and `models/literature/README.md` lists every
+assumption.
+
+- **Park 2016** is built from the authors' FluxML and `ecoli_mea.xlsx` (`park2016()` in
+  `build_literature_models.py`) and is the only problem with flux bounds of its own (problem
+  file `bounds`; `literature_to_inca.flux_bounds` turns net bounds and exchange caps into
+  forward/backward bounds). Its MID sd is the authors' max(replicate sd, 0.00599).
+- The mechanistic networks split FBA, ICDH and the malic enzymes into two steps through a
+  bound pool (`FBA_DHAP`, `ICDH_AKG`, `MaeB_Pyr`/`MaeA_Pyr`/`ME_Pyr`). Every step may run
+  backwards, even where the published reaction is irreversible.
+- Raw GC-MS MIDs are fitted with `sim_na` + `sim_more` and TBDMS fragment formulas
+  (`literature_common.FRAGMENTS`), one G-value per metabolite and experiment. MIDs are
+  weighted with each study's own error (`STUDY_MID_SD`: Long 2016 0.3 mol%, Toya its
+  published SDs, the rest 0.4 mol%), with no floor (user decision; unlike Park 2019).
+  Toya's MIDs are corrected and have no G-values.
+- **INCA quirks (important).**
+  - The per-MID scaling factors INCA lists in `f.par` do not always belong to the MID of the
+    same name, so the fit script re-simulates (`simulate(fit2mod(m, f))`) and uses
+    least-squares scaling factors (`SSR_verified`, `mid_fit.csv`).
+  - Restarting `estimate` from `fit2mod(m, f)` can end far above the saved SSR (fresh
+    scaling factors). Final fits are therefore kept only if they improve, and the
+    mechanistic model gets three nested starts (release exchange 1e2, 1e3, 1e4).
+  - INCA's `fit_reinit` draws fluxes over the whole bounds (up to 1e5), and most such starts
+    fail. Half of the 50 starts therefore perturb the published fit instead.
+  - The nested functions skip `mod2stoich`, whose LSQLIN stops early at exchange fluxes of
+    1e4.
+
+```bash
+uv run python data_sources/literature/download_supplements.py      # Elsevier + PMC open-access supplements
+uv run python data_sources/literature/build_literature_models.py   # models/literature/<study>/<fit>.json
+uv run python other_scripts/literature_to_inca.py                  # models/literature/<study>/inca/*.m + inca_problems.csv
+matlab -batch "addpath('other_scripts'); literature_inca_fit"  # results/other_scripts/literature_inca/ (12 workers; skips saved fits per variant unless REFIT)
+uv run python other_scripts/literature_inca_compare.py             # model_comparison.csv, dG_comparison.csv, flux_comparison{,_summary}.csv (fitted vs published net fluxes and 95% intervals), figures/model_comparison.png, figures/flux_comparison.png
+```
+
 ### Confidence Contours (`gibbs_confidence_contours.py`)
 
 Instead of a brute-force grid (`gibbs_landscape_2d.py`, which it does **not** replace), this traces the likelihood-ratio confidence boundary directly. From the known true point it casts rays at `N_ANGLES` angles and, per significance level `alpha`, solves for the distance `d` where the LR statistic crosses `chi2.ppf(1 - alpha, df=2)` using `optimistix.Bisection` (the freeflux objective is wrapped in `jax.pure_callback`).

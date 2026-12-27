@@ -1,0 +1,2697 @@
+{
+ "study": "long2019",
+ "fit": "tpia",
+ "title": "Long & Antoniewicz 2019, tpiA",
+ "mid_sd": 0.004,
+ "mid_sd_source": "0.4 mol%: the methods are closed access; the lab's convention (Crown 2015, Gonzalez 2017, citing Antoniewicz et al. 2007)",
+ "xch_cap": 100000.0,
+ "networks": {
+  "lumped": [
+   {
+    "id": "v1",
+    "equation": "Gluc.ext (abcdef) + PEP (ghi) -> G6P (abcdef) + Pyr (ghi)",
+    "reversible": false
+   },
+   {
+    "id": "v2",
+    "equation": "G6P (abcdef) <-> F6P (abcdef)",
+    "reversible": true
+   },
+   {
+    "id": "v3",
+    "equation": "F6P (abcdef) + ATP -> FBP (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "v4",
+    "equation": "FBP (abcdef) -> F6P (abcdef) + Pi",
+    "reversible": false
+   },
+   {
+    "id": "v5",
+    "equation": "FBP (abcdef) <-> DHAP (cba) + GAP (def)",
+    "reversible": true
+   },
+   {
+    "id": "v6",
+    "equation": "DHAP (abc) <-> GAP (abc)",
+    "reversible": true
+   },
+   {
+    "id": "v7",
+    "equation": "GAP (abc) <-> PG3 (abc) + ATP + NADH",
+    "reversible": true
+   },
+   {
+    "id": "v8",
+    "equation": "PG3 (abc) <-> PEP (abc)",
+    "reversible": true
+   },
+   {
+    "id": "v9",
+    "equation": "PEP (abc) <-> Pyr (abc) + ATP",
+    "reversible": true
+   },
+   {
+    "id": "v10",
+    "equation": "G6P (abcdef) -> PG6 (abcdef) + NADPH",
+    "reversible": false
+   },
+   {
+    "id": "v11",
+    "equation": "PG6 (abcdef) -> Ru5P (bcdef) + CO2 (a) + NADPH",
+    "reversible": false
+   },
+   {
+    "id": "v12",
+    "equation": "Ru5P (abcde) <-> X5P (abcde)",
+    "reversible": true
+   },
+   {
+    "id": "v13",
+    "equation": "Ru5P (abcde) <-> R5P (abcde)",
+    "reversible": true
+   },
+   {
+    "id": "v14",
+    "equation": "X5P (abcde) <-> TK_C2 (ab) + GAP (cde)",
+    "reversible": true
+   },
+   {
+    "id": "v15",
+    "equation": "F6P (abcdef) <-> TK_C2 (ab) + E4P (cdef)",
+    "reversible": true
+   },
+   {
+    "id": "v16",
+    "equation": "S7P (abcdefg) <-> TK_C2 (ab) + R5P (cdefg)",
+    "reversible": true
+   },
+   {
+    "id": "v17",
+    "equation": "F6P (abcdef) <-> TA_C3 (abc) + GAP (def)",
+    "reversible": true
+   },
+   {
+    "id": "v18",
+    "equation": "S7P (abcdefg) <-> TA_C3 (abc) + E4P (defg)",
+    "reversible": true
+   },
+   {
+    "id": "v19",
+    "equation": "PG6 (abcdef) -> KDPG (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "v20",
+    "equation": "KDPG (abcdef) -> Pyr (abc) + GAP (def)",
+    "reversible": false
+   },
+   {
+    "id": "v21",
+    "equation": "Pyr (abc) -> AcCoA (bc) + CO2 (a) + NADH",
+    "reversible": false
+   },
+   {
+    "id": "v22",
+    "equation": "OAC (abcd) + AcCoA (ef) -> Cit (dcbfea)",
+    "reversible": false
+   },
+   {
+    "id": "v23",
+    "equation": "Cit (abcdef) <-> ICit (abcdef)",
+    "reversible": true
+   },
+   {
+    "id": "v24",
+    "equation": "ICit (abcdef) -> AKG (abcde) + CO2 (f) + NADPH",
+    "reversible": false
+   },
+   {
+    "id": "v25",
+    "equation": "AKG (abcde) + CO2.int (f) + NADPH -> ICit (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "v26",
+    "equation": "AKG (abcde) -> SucCoA (bcde) + CO2 (a) + NADH",
+    "reversible": false
+   },
+   {
+    "id": "v27",
+    "equation": "SucCoA (bcde) + CO2.int (a) + NADH -> AKG (abcde)",
+    "reversible": false
+   },
+   {
+    "id": "v28",
+    "equation": "SucCoA (abcd) <-> Suc (abcd|dcba) + ATP",
+    "reversible": true
+   },
+   {
+    "id": "v29",
+    "equation": "Suc (abcd|dcba) <-> Fum (abcd|dcba) + FADH2",
+    "reversible": true
+   },
+   {
+    "id": "v30",
+    "equation": "Fum (abcd|dcba) <-> Mal (abcd)",
+    "reversible": true
+   },
+   {
+    "id": "v31",
+    "equation": "Mal (abcd) <-> OAC (abcd) + NADH",
+    "reversible": true
+   },
+   {
+    "id": "v32",
+    "equation": "ICit (abcdef) <-> Glyox (ab) + Suc (edcf|fcde)",
+    "reversible": true
+   },
+   {
+    "id": "v33",
+    "equation": "Glyox (ab) + AcCoA (cd) -> Mal (abdc)",
+    "reversible": false
+   },
+   {
+    "id": "v34",
+    "equation": "Mal (abcd) -> Pyr (abc) + CO2 (d) + NADPH",
+    "reversible": false
+   },
+   {
+    "id": "v35",
+    "equation": "Mal (abcd) -> Pyr (abc) + CO2 (d) + NADH",
+    "reversible": false
+   },
+   {
+    "id": "v36",
+    "equation": "PEP (abc) + CO2.int (d) -> OAC (abcd)",
+    "reversible": false
+   },
+   {
+    "id": "v37",
+    "equation": "OAC (abcd) + ATP -> PEP (abc) + CO2 (d)",
+    "reversible": false
+   },
+   {
+    "id": "v38",
+    "equation": "AcCoA (ab) <-> Ac (ab) + ATP",
+    "reversible": true
+   },
+   {
+    "id": "v39",
+    "equation": "AKG (abcde) + NADPH + NH3 -> Glu (abcde)",
+    "reversible": false
+   },
+   {
+    "id": "v40",
+    "equation": "Glu (abcde) + ATP + NH3 -> Gln (abcde)",
+    "reversible": false
+   },
+   {
+    "id": "v41",
+    "equation": "Glu (abcde) + ATP + 2 NADPH -> Pro (abcde)",
+    "reversible": false
+   },
+   {
+    "id": "v42",
+    "equation": "Glu (abcde) + CO2 (f) + Gln (ghijk) + Asp (lmno) + AcCoA (pq) + 5 ATP + NADPH -> Arg (abcdef) + AKG (ghijk) + Fum (lmno) + Ac (pq)",
+    "reversible": false
+   },
+   {
+    "id": "v43",
+    "equation": "OAC (abcd) + Glu (efghi) -> Asp (abcd) + AKG (efghi)",
+    "reversible": false
+   },
+   {
+    "id": "v44",
+    "equation": "Asp (abcd) + 2 ATP + NH3 -> Asn (abcd)",
+    "reversible": false
+   },
+   {
+    "id": "v45",
+    "equation": "Pyr (abc) + Glu (defgh) -> Ala (abc) + AKG (defgh)",
+    "reversible": false
+   },
+   {
+    "id": "v46",
+    "equation": "PG3 (abc) + Glu (defgh) -> Ser (abc) + AKG (defgh) + NADH",
+    "reversible": false
+   },
+   {
+    "id": "v47",
+    "equation": "Ser (abc) <-> Gly (ab) + MEETHF (c)",
+    "reversible": true
+   },
+   {
+    "id": "v48",
+    "equation": "Gly (ab) -> CO2 (a) + MEETHF (b) + NADH + NH3",
+    "reversible": false
+   },
+   {
+    "id": "v49",
+    "equation": "CO2.int (a) + MEETHF (b) + NADH + NH3 -> Gly (ab)",
+    "reversible": false
+   },
+   {
+    "id": "v50",
+    "equation": "Thr (abcd) <-> Gly (ab) + AcCoA (cd) + NADH",
+    "reversible": true
+   },
+   {
+    "id": "v51",
+    "equation": "Ser (abc) + AcCoA (de) + 3 ATP + 4 NADPH + SO4 -> Cys (abc) + Ac (de)",
+    "reversible": false
+   },
+   {
+    "id": "v52",
+    "equation": "Asp (abcd) + Pyr (efg) + Glu (hijkl) + SucCoA (mnop) + ATP + 2 NADPH -> LLDAP (abcdgfe|efgdcba) + AKG (hijkl) + Suc (mnop|ponm)",
+    "reversible": false
+   },
+   {
+    "id": "v53",
+    "equation": "LLDAP (abcdefg|gfedcba) -> Lys (abcdef) + CO2 (g)",
+    "reversible": false
+   },
+   {
+    "id": "v54",
+    "equation": "Asp (abcd) + 2 ATP + 2 NADPH -> Thr (abcd)",
+    "reversible": false
+   },
+   {
+    "id": "v55",
+    "equation": "Asp (abcd) + METHF (e) + Cys (fgh) + SucCoA (ijkl) + ATP + 2 NADPH -> Met (abcde) + Pyr (fgh) + Suc (ijkl|lkji) + NH3",
+    "reversible": false
+   },
+   {
+    "id": "v56",
+    "equation": "Pyr (abc) + Pyr (def) + Glu (ghijk) + NADPH -> Val (abcef) + CO2 (d) + AKG (ghijk)",
+    "reversible": false
+   },
+   {
+    "id": "v57",
+    "equation": "AcCoA (ab) + Pyr (cde) + Pyr (fgh) + Glu (ijklm) + NADPH -> Leu (abdghe) + CO2 (c) + CO2 (f) + AKG (ijklm) + NADH",
+    "reversible": false
+   },
+   {
+    "id": "v58",
+    "equation": "Thr (abcd) + Pyr (efg) + Glu (hijkl) + NADPH -> Ile (abfcdg) + CO2 (e) + AKG (hijkl) + NH3",
+    "reversible": false
+   },
+   {
+    "id": "v59",
+    "equation": "PEP (abc) + PEP (def) + E4P (ghij) + Glu (klmno) + ATP + NADPH -> Phe (abcefghij) + CO2 (d) + AKG (klmno)",
+    "reversible": false
+   },
+   {
+    "id": "v60",
+    "equation": "PEP (abc) + PEP (def) + E4P (ghij) + Glu (klmno) + ATP + NADPH -> Tyr (abcefghij) + CO2 (d) + AKG (klmno) + NADH",
+    "reversible": false
+   },
+   {
+    "id": "v61",
+    "equation": "Ser (abc) + R5P (defgh) + PEP (ijk) + E4P (lmno) + PEP (pqr) + Gln (stuvw) + 3 ATP + NADPH -> Trp (abcedklmnoj) + CO2 (i) + GAP (fgh) + Pyr (pqr) + Glu (stuvw)",
+    "reversible": false
+   },
+   {
+    "id": "v62",
+    "equation": "R5P (abcde) + FTHF (f) + Gln (ghijk) + Asp (lmno) + 5 ATP -> His (edcbaf) + AKG (ghijk) + Fum (lmno) + 2 NADH",
+    "reversible": false
+   },
+   {
+    "id": "v63",
+    "equation": "Ser (abc) -> Pyr (abc) + NH3",
+    "reversible": false
+   },
+   {
+    "id": "v64",
+    "equation": "MEETHF (a) + NADH -> METHF (a)",
+    "reversible": false
+   },
+   {
+    "id": "v65",
+    "equation": "MEETHF (a) -> FTHF (a) + NADPH",
+    "reversible": false
+   },
+   {
+    "id": "v66",
+    "equation": "NADH + 0.5 O2 -> 2 ATP",
+    "reversible": false
+   },
+   {
+    "id": "v67",
+    "equation": "FADH2 + 0.5 O2 -> ATP",
+    "reversible": false
+   },
+   {
+    "id": "v68",
+    "equation": "NADH <-> NADPH",
+    "reversible": true
+   },
+   {
+    "id": "v69",
+    "equation": "ATP -> ATP.ext",
+    "reversible": false
+   },
+   {
+    "id": "v70",
+    "equation": "Ac (ab) -> Ac.ext (ab)",
+    "reversible": false
+   },
+   {
+    "id": "v71",
+    "equation": "CO2 (a) -> CO2.ext (a)",
+    "reversible": false
+   },
+   {
+    "id": "v72",
+    "equation": "O2.ext -> O2",
+    "reversible": false
+   },
+   {
+    "id": "v73",
+    "equation": "NH3.ext -> NH3",
+    "reversible": false
+   },
+   {
+    "id": "v74",
+    "equation": "SO4.ext -> SO4",
+    "reversible": false
+   },
+   {
+    "id": "v75",
+    "equation": "0.48281 Ala + 0.278011 Arg + 0.237582 Asn + 0.237582 Asp + 0.0860747 Cys + 0.28666 Glu + 0.28666 Gln + 0.44833 Gly + 0.0814983 His + 0.213227 Ile + 0.37635 Leu + 0.273571 Lys + 0.109674 Met + 0.152128 Phe + 0.177269 Pro + 0.237955 Ser + 0.249823 Thr + 0.0534257 Trp + 0.138802 Tyr + 0.308218 Val + 0.354527 G6P + 0.0709 F6P + 0.602892 R5P + 0.0895312 GAP + 0.49154 PG3 + 0.0511 PEP + 0.0828 Pyr + 1.85232 AcCoA + 0.0869 AKG + 0.276983 OAC + 31.2511 ATP + 4.10668 NADPH + 0.354709 MEETHF -> 35.9423 Biomass + 1.15156 NADH",
+    "reversible": false
+   },
+   {
+    "id": "v80",
+    "equation": "DHAP (abc) -> Mglx (abc)",
+    "reversible": false
+   },
+   {
+    "id": "v81",
+    "equation": "Mglx (abc) -> Lact (abc)",
+    "reversible": false
+   },
+   {
+    "id": "v82",
+    "equation": "Lact (abc) <-> Pyr (abc)",
+    "reversible": true
+   },
+   {
+    "id": "co2_glc12",
+    "equation": "CO2.glc12 (a) -> CO2.int (a)",
+    "reversible": false
+   },
+   {
+    "id": "co2_glc16",
+    "equation": "CO2.glc16 (a) -> CO2.int (a)",
+    "reversible": false
+   },
+   {
+    "id": "co2_unl",
+    "equation": "CO2.unlabeled (a) -> CO2.int (a)",
+    "reversible": false
+   }
+  ],
+  "mechanistic": [
+   {
+    "id": "v1",
+    "equation": "Gluc.ext (abcdef) + PEP (ghi) -> G6P (abcdef) + Pyr (ghi)",
+    "reversible": false
+   },
+   {
+    "id": "v2",
+    "equation": "G6P (abcdef) <-> F6P (abcdef)",
+    "reversible": true
+   },
+   {
+    "id": "v3",
+    "equation": "F6P (abcdef) + ATP -> FBP (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "v4",
+    "equation": "FBP (abcdef) -> F6P (abcdef) + Pi",
+    "reversible": false
+   },
+   {
+    "id": "v5_1",
+    "equation": "FBP (abcdef) <-> FBA_DHAP (cba) + GAP (def)",
+    "reversible": true
+   },
+   {
+    "id": "v5_2",
+    "equation": "FBA_DHAP (abc) <-> DHAP (abc)",
+    "reversible": true
+   },
+   {
+    "id": "v6",
+    "equation": "DHAP (abc) <-> GAP (abc)",
+    "reversible": true
+   },
+   {
+    "id": "v7",
+    "equation": "GAP (abc) <-> PG3 (abc) + ATP + NADH",
+    "reversible": true
+   },
+   {
+    "id": "v8",
+    "equation": "PG3 (abc) <-> PEP (abc)",
+    "reversible": true
+   },
+   {
+    "id": "v9",
+    "equation": "PEP (abc) <-> Pyr (abc) + ATP",
+    "reversible": true
+   },
+   {
+    "id": "v10",
+    "equation": "G6P (abcdef) -> PG6 (abcdef) + NADPH",
+    "reversible": false
+   },
+   {
+    "id": "v11",
+    "equation": "PG6 (abcdef) -> Ru5P (bcdef) + CO2 (a) + NADPH",
+    "reversible": false
+   },
+   {
+    "id": "v12",
+    "equation": "Ru5P (abcde) <-> X5P (abcde)",
+    "reversible": true
+   },
+   {
+    "id": "v13",
+    "equation": "Ru5P (abcde) <-> R5P (abcde)",
+    "reversible": true
+   },
+   {
+    "id": "v14",
+    "equation": "X5P (abcde) <-> TK_C2 (ab) + GAP (cde)",
+    "reversible": true
+   },
+   {
+    "id": "v15",
+    "equation": "F6P (abcdef) <-> TK_C2 (ab) + E4P (cdef)",
+    "reversible": true
+   },
+   {
+    "id": "v16",
+    "equation": "S7P (abcdefg) <-> TK_C2 (ab) + R5P (cdefg)",
+    "reversible": true
+   },
+   {
+    "id": "v17",
+    "equation": "F6P (abcdef) <-> TA_C3 (abc) + GAP (def)",
+    "reversible": true
+   },
+   {
+    "id": "v18",
+    "equation": "S7P (abcdefg) <-> TA_C3 (abc) + E4P (defg)",
+    "reversible": true
+   },
+   {
+    "id": "v19",
+    "equation": "PG6 (abcdef) -> KDPG (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "v20",
+    "equation": "KDPG (abcdef) -> Pyr (abc) + GAP (def)",
+    "reversible": false
+   },
+   {
+    "id": "v21",
+    "equation": "Pyr (abc) -> AcCoA (bc) + CO2 (a) + NADH",
+    "reversible": false
+   },
+   {
+    "id": "v22",
+    "equation": "OAC (abcd) + AcCoA (ef) -> Cit (dcbfea)",
+    "reversible": false
+   },
+   {
+    "id": "v23",
+    "equation": "Cit (abcdef) <-> ICit (abcdef)",
+    "reversible": true
+   },
+   {
+    "id": "v24_1",
+    "equation": "ICit (abcdef) -> ICDH_AKG (abcde) + CO2 (f)",
+    "reversible": false
+   },
+   {
+    "id": "v24_1b",
+    "equation": "ICDH_AKG (abcde) + CO2.int (f) -> ICit (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "v24_2",
+    "equation": "ICDH_AKG (abcde) <-> AKG (abcde) + NADPH",
+    "reversible": true
+   },
+   {
+    "id": "v26",
+    "equation": "AKG (abcde) -> SucCoA (bcde) + CO2 (a) + NADH",
+    "reversible": false
+   },
+   {
+    "id": "v27",
+    "equation": "SucCoA (bcde) + CO2.int (a) + NADH -> AKG (abcde)",
+    "reversible": false
+   },
+   {
+    "id": "v28",
+    "equation": "SucCoA (abcd) <-> Suc (abcd|dcba) + ATP",
+    "reversible": true
+   },
+   {
+    "id": "v29",
+    "equation": "Suc (abcd|dcba) <-> Fum (abcd|dcba) + FADH2",
+    "reversible": true
+   },
+   {
+    "id": "v30",
+    "equation": "Fum (abcd|dcba) <-> Mal (abcd)",
+    "reversible": true
+   },
+   {
+    "id": "v31",
+    "equation": "Mal (abcd) <-> OAC (abcd) + NADH",
+    "reversible": true
+   },
+   {
+    "id": "v32",
+    "equation": "ICit (abcdef) <-> Glyox (ab) + Suc (edcf|fcde)",
+    "reversible": true
+   },
+   {
+    "id": "v33",
+    "equation": "Glyox (ab) + AcCoA (cd) -> Mal (abdc)",
+    "reversible": false
+   },
+   {
+    "id": "v34_1",
+    "equation": "Mal (abcd) -> MaeB_Pyr (abc) + CO2 (d)",
+    "reversible": false
+   },
+   {
+    "id": "v34_1b",
+    "equation": "MaeB_Pyr (abc) + CO2.int (d) -> Mal (abcd)",
+    "reversible": false
+   },
+   {
+    "id": "v34_2",
+    "equation": "MaeB_Pyr (abc) <-> Pyr (abc) + NADPH",
+    "reversible": true
+   },
+   {
+    "id": "v35_1",
+    "equation": "Mal (abcd) -> MaeA_Pyr (abc) + CO2 (d)",
+    "reversible": false
+   },
+   {
+    "id": "v35_1b",
+    "equation": "MaeA_Pyr (abc) + CO2.int (d) -> Mal (abcd)",
+    "reversible": false
+   },
+   {
+    "id": "v35_2",
+    "equation": "MaeA_Pyr (abc) <-> Pyr (abc) + NADH",
+    "reversible": true
+   },
+   {
+    "id": "v36",
+    "equation": "PEP (abc) + CO2.int (d) -> OAC (abcd)",
+    "reversible": false
+   },
+   {
+    "id": "v37",
+    "equation": "OAC (abcd) + ATP -> PEP (abc) + CO2 (d)",
+    "reversible": false
+   },
+   {
+    "id": "v38",
+    "equation": "AcCoA (ab) <-> Ac (ab) + ATP",
+    "reversible": true
+   },
+   {
+    "id": "v39",
+    "equation": "AKG (abcde) + NADPH + NH3 -> Glu (abcde)",
+    "reversible": false
+   },
+   {
+    "id": "v40",
+    "equation": "Glu (abcde) + ATP + NH3 -> Gln (abcde)",
+    "reversible": false
+   },
+   {
+    "id": "v41",
+    "equation": "Glu (abcde) + ATP + 2 NADPH -> Pro (abcde)",
+    "reversible": false
+   },
+   {
+    "id": "v42",
+    "equation": "Glu (abcde) + CO2 (f) + Gln (ghijk) + Asp (lmno) + AcCoA (pq) + 5 ATP + NADPH -> Arg (abcdef) + AKG (ghijk) + Fum (lmno) + Ac (pq)",
+    "reversible": false
+   },
+   {
+    "id": "v43",
+    "equation": "OAC (abcd) + Glu (efghi) -> Asp (abcd) + AKG (efghi)",
+    "reversible": false
+   },
+   {
+    "id": "v44",
+    "equation": "Asp (abcd) + 2 ATP + NH3 -> Asn (abcd)",
+    "reversible": false
+   },
+   {
+    "id": "v45",
+    "equation": "Pyr (abc) + Glu (defgh) -> Ala (abc) + AKG (defgh)",
+    "reversible": false
+   },
+   {
+    "id": "v46",
+    "equation": "PG3 (abc) + Glu (defgh) -> Ser (abc) + AKG (defgh) + NADH",
+    "reversible": false
+   },
+   {
+    "id": "v47",
+    "equation": "Ser (abc) <-> Gly (ab) + MEETHF (c)",
+    "reversible": true
+   },
+   {
+    "id": "v48",
+    "equation": "Gly (ab) -> CO2 (a) + MEETHF (b) + NADH + NH3",
+    "reversible": false
+   },
+   {
+    "id": "v49",
+    "equation": "CO2.int (a) + MEETHF (b) + NADH + NH3 -> Gly (ab)",
+    "reversible": false
+   },
+   {
+    "id": "v50",
+    "equation": "Thr (abcd) <-> Gly (ab) + AcCoA (cd) + NADH",
+    "reversible": true
+   },
+   {
+    "id": "v51",
+    "equation": "Ser (abc) + AcCoA (de) + 3 ATP + 4 NADPH + SO4 -> Cys (abc) + Ac (de)",
+    "reversible": false
+   },
+   {
+    "id": "v52",
+    "equation": "Asp (abcd) + Pyr (efg) + Glu (hijkl) + SucCoA (mnop) + ATP + 2 NADPH -> LLDAP (abcdgfe|efgdcba) + AKG (hijkl) + Suc (mnop|ponm)",
+    "reversible": false
+   },
+   {
+    "id": "v53",
+    "equation": "LLDAP (abcdefg|gfedcba) -> Lys (abcdef) + CO2 (g)",
+    "reversible": false
+   },
+   {
+    "id": "v54",
+    "equation": "Asp (abcd) + 2 ATP + 2 NADPH -> Thr (abcd)",
+    "reversible": false
+   },
+   {
+    "id": "v55",
+    "equation": "Asp (abcd) + METHF (e) + Cys (fgh) + SucCoA (ijkl) + ATP + 2 NADPH -> Met (abcde) + Pyr (fgh) + Suc (ijkl|lkji) + NH3",
+    "reversible": false
+   },
+   {
+    "id": "v56",
+    "equation": "Pyr (abc) + Pyr (def) + Glu (ghijk) + NADPH -> Val (abcef) + CO2 (d) + AKG (ghijk)",
+    "reversible": false
+   },
+   {
+    "id": "v57",
+    "equation": "AcCoA (ab) + Pyr (cde) + Pyr (fgh) + Glu (ijklm) + NADPH -> Leu (abdghe) + CO2 (c) + CO2 (f) + AKG (ijklm) + NADH",
+    "reversible": false
+   },
+   {
+    "id": "v58",
+    "equation": "Thr (abcd) + Pyr (efg) + Glu (hijkl) + NADPH -> Ile (abfcdg) + CO2 (e) + AKG (hijkl) + NH3",
+    "reversible": false
+   },
+   {
+    "id": "v59",
+    "equation": "PEP (abc) + PEP (def) + E4P (ghij) + Glu (klmno) + ATP + NADPH -> Phe (abcefghij) + CO2 (d) + AKG (klmno)",
+    "reversible": false
+   },
+   {
+    "id": "v60",
+    "equation": "PEP (abc) + PEP (def) + E4P (ghij) + Glu (klmno) + ATP + NADPH -> Tyr (abcefghij) + CO2 (d) + AKG (klmno) + NADH",
+    "reversible": false
+   },
+   {
+    "id": "v61",
+    "equation": "Ser (abc) + R5P (defgh) + PEP (ijk) + E4P (lmno) + PEP (pqr) + Gln (stuvw) + 3 ATP + NADPH -> Trp (abcedklmnoj) + CO2 (i) + GAP (fgh) + Pyr (pqr) + Glu (stuvw)",
+    "reversible": false
+   },
+   {
+    "id": "v62",
+    "equation": "R5P (abcde) + FTHF (f) + Gln (ghijk) + Asp (lmno) + 5 ATP -> His (edcbaf) + AKG (ghijk) + Fum (lmno) + 2 NADH",
+    "reversible": false
+   },
+   {
+    "id": "v63",
+    "equation": "Ser (abc) -> Pyr (abc) + NH3",
+    "reversible": false
+   },
+   {
+    "id": "v64",
+    "equation": "MEETHF (a) + NADH -> METHF (a)",
+    "reversible": false
+   },
+   {
+    "id": "v65",
+    "equation": "MEETHF (a) -> FTHF (a) + NADPH",
+    "reversible": false
+   },
+   {
+    "id": "v66",
+    "equation": "NADH + 0.5 O2 -> 2 ATP",
+    "reversible": false
+   },
+   {
+    "id": "v67",
+    "equation": "FADH2 + 0.5 O2 -> ATP",
+    "reversible": false
+   },
+   {
+    "id": "v68",
+    "equation": "NADH <-> NADPH",
+    "reversible": true
+   },
+   {
+    "id": "v69",
+    "equation": "ATP -> ATP.ext",
+    "reversible": false
+   },
+   {
+    "id": "v70",
+    "equation": "Ac (ab) -> Ac.ext (ab)",
+    "reversible": false
+   },
+   {
+    "id": "v71",
+    "equation": "CO2 (a) -> CO2.ext (a)",
+    "reversible": false
+   },
+   {
+    "id": "v72",
+    "equation": "O2.ext -> O2",
+    "reversible": false
+   },
+   {
+    "id": "v73",
+    "equation": "NH3.ext -> NH3",
+    "reversible": false
+   },
+   {
+    "id": "v74",
+    "equation": "SO4.ext -> SO4",
+    "reversible": false
+   },
+   {
+    "id": "v75",
+    "equation": "0.48281 Ala + 0.278011 Arg + 0.237582 Asn + 0.237582 Asp + 0.0860747 Cys + 0.28666 Glu + 0.28666 Gln + 0.44833 Gly + 0.0814983 His + 0.213227 Ile + 0.37635 Leu + 0.273571 Lys + 0.109674 Met + 0.152128 Phe + 0.177269 Pro + 0.237955 Ser + 0.249823 Thr + 0.0534257 Trp + 0.138802 Tyr + 0.308218 Val + 0.354527 G6P + 0.0709 F6P + 0.602892 R5P + 0.0895312 GAP + 0.49154 PG3 + 0.0511 PEP + 0.0828 Pyr + 1.85232 AcCoA + 0.0869 AKG + 0.276983 OAC + 31.2511 ATP + 4.10668 NADPH + 0.354709 MEETHF -> 35.9423 Biomass + 1.15156 NADH",
+    "reversible": false
+   },
+   {
+    "id": "v80",
+    "equation": "DHAP (abc) -> Mglx (abc)",
+    "reversible": false
+   },
+   {
+    "id": "v81",
+    "equation": "Mglx (abc) -> Lact (abc)",
+    "reversible": false
+   },
+   {
+    "id": "v82",
+    "equation": "Lact (abc) <-> Pyr (abc)",
+    "reversible": true
+   },
+   {
+    "id": "co2_glc12",
+    "equation": "CO2.glc12 (a) -> CO2.int (a)",
+    "reversible": false
+   },
+   {
+    "id": "co2_glc16",
+    "equation": "CO2.glc16 (a) -> CO2.int (a)",
+    "reversible": false
+   },
+   {
+    "id": "co2_unl",
+    "equation": "CO2.unlabeled (a) -> CO2.int (a)",
+    "reversible": false
+   }
+  ]
+ },
+ "nested": {
+  "v5_1.f": {
+   "copy": "v5.f"
+  },
+  "v5_1.b": {
+   "copy": "v5.b"
+  },
+  "v5_2.f": {
+   "release": "f",
+   "net": [
+    [
+     "v5",
+     1.0
+    ]
+   ]
+  },
+  "v5_2.b": {
+   "release": "b",
+   "net": [
+    [
+     "v5",
+     1.0
+    ]
+   ]
+  },
+  "v24_1.f": {
+   "copy": "v24.f"
+  },
+  "v24_1b.f": {
+   "copy": "v25.f"
+  },
+  "v24_2.f": {
+   "release": "f",
+   "net": [
+    [
+     "v24",
+     1.0
+    ],
+    [
+     "v25",
+     -1.0
+    ]
+   ]
+  },
+  "v24_2.b": {
+   "release": "b",
+   "net": [
+    [
+     "v24",
+     1.0
+    ],
+    [
+     "v25",
+     -1.0
+    ]
+   ]
+  },
+  "v34_1.f": {
+   "copy": "v34.f"
+  },
+  "v34_1b.f": {
+   "zero": true
+  },
+  "v34_2.f": {
+   "release": "f",
+   "net": [
+    [
+     "v34",
+     1.0
+    ]
+   ]
+  },
+  "v34_2.b": {
+   "release": "b",
+   "net": [
+    [
+     "v34",
+     1.0
+    ]
+   ]
+  },
+  "v35_1.f": {
+   "copy": "v35.f"
+  },
+  "v35_1b.f": {
+   "zero": true
+  },
+  "v35_2.f": {
+   "release": "f",
+   "net": [
+    [
+     "v35",
+     1.0
+    ]
+   ]
+  },
+  "v35_2.b": {
+   "release": "b",
+   "net": [
+    [
+     "v35",
+     1.0
+    ]
+   ]
+  },
+  "v1.f": {
+   "copy": "v1.f"
+  },
+  "v2.f": {
+   "copy": "v2.f"
+  },
+  "v2.b": {
+   "copy": "v2.b"
+  },
+  "v3.f": {
+   "copy": "v3.f"
+  },
+  "v4.f": {
+   "copy": "v4.f"
+  },
+  "v6.f": {
+   "copy": "v6.f"
+  },
+  "v6.b": {
+   "copy": "v6.b"
+  },
+  "v7.f": {
+   "copy": "v7.f"
+  },
+  "v7.b": {
+   "copy": "v7.b"
+  },
+  "v8.f": {
+   "copy": "v8.f"
+  },
+  "v8.b": {
+   "copy": "v8.b"
+  },
+  "v9.f": {
+   "copy": "v9.f"
+  },
+  "v9.b": {
+   "copy": "v9.b"
+  },
+  "v10.f": {
+   "copy": "v10.f"
+  },
+  "v11.f": {
+   "copy": "v11.f"
+  },
+  "v12.f": {
+   "copy": "v12.f"
+  },
+  "v12.b": {
+   "copy": "v12.b"
+  },
+  "v13.f": {
+   "copy": "v13.f"
+  },
+  "v13.b": {
+   "copy": "v13.b"
+  },
+  "v14.f": {
+   "copy": "v14.f"
+  },
+  "v14.b": {
+   "copy": "v14.b"
+  },
+  "v15.f": {
+   "copy": "v15.f"
+  },
+  "v15.b": {
+   "copy": "v15.b"
+  },
+  "v16.f": {
+   "copy": "v16.f"
+  },
+  "v16.b": {
+   "copy": "v16.b"
+  },
+  "v17.f": {
+   "copy": "v17.f"
+  },
+  "v17.b": {
+   "copy": "v17.b"
+  },
+  "v18.f": {
+   "copy": "v18.f"
+  },
+  "v18.b": {
+   "copy": "v18.b"
+  },
+  "v19.f": {
+   "copy": "v19.f"
+  },
+  "v20.f": {
+   "copy": "v20.f"
+  },
+  "v21.f": {
+   "copy": "v21.f"
+  },
+  "v22.f": {
+   "copy": "v22.f"
+  },
+  "v23.f": {
+   "copy": "v23.f"
+  },
+  "v23.b": {
+   "copy": "v23.b"
+  },
+  "v26.f": {
+   "copy": "v26.f"
+  },
+  "v27.f": {
+   "copy": "v27.f"
+  },
+  "v28.f": {
+   "copy": "v28.f"
+  },
+  "v28.b": {
+   "copy": "v28.b"
+  },
+  "v29.f": {
+   "copy": "v29.f"
+  },
+  "v29.b": {
+   "copy": "v29.b"
+  },
+  "v30.f": {
+   "copy": "v30.f"
+  },
+  "v30.b": {
+   "copy": "v30.b"
+  },
+  "v31.f": {
+   "copy": "v31.f"
+  },
+  "v31.b": {
+   "copy": "v31.b"
+  },
+  "v32.f": {
+   "copy": "v32.f"
+  },
+  "v32.b": {
+   "copy": "v32.b"
+  },
+  "v33.f": {
+   "copy": "v33.f"
+  },
+  "v36.f": {
+   "copy": "v36.f"
+  },
+  "v37.f": {
+   "copy": "v37.f"
+  },
+  "v38.f": {
+   "copy": "v38.f"
+  },
+  "v38.b": {
+   "copy": "v38.b"
+  },
+  "v39.f": {
+   "copy": "v39.f"
+  },
+  "v40.f": {
+   "copy": "v40.f"
+  },
+  "v41.f": {
+   "copy": "v41.f"
+  },
+  "v42.f": {
+   "copy": "v42.f"
+  },
+  "v43.f": {
+   "copy": "v43.f"
+  },
+  "v44.f": {
+   "copy": "v44.f"
+  },
+  "v45.f": {
+   "copy": "v45.f"
+  },
+  "v46.f": {
+   "copy": "v46.f"
+  },
+  "v47.f": {
+   "copy": "v47.f"
+  },
+  "v47.b": {
+   "copy": "v47.b"
+  },
+  "v48.f": {
+   "copy": "v48.f"
+  },
+  "v49.f": {
+   "copy": "v49.f"
+  },
+  "v50.f": {
+   "copy": "v50.f"
+  },
+  "v50.b": {
+   "copy": "v50.b"
+  },
+  "v51.f": {
+   "copy": "v51.f"
+  },
+  "v52.f": {
+   "copy": "v52.f"
+  },
+  "v53.f": {
+   "copy": "v53.f"
+  },
+  "v54.f": {
+   "copy": "v54.f"
+  },
+  "v55.f": {
+   "copy": "v55.f"
+  },
+  "v56.f": {
+   "copy": "v56.f"
+  },
+  "v57.f": {
+   "copy": "v57.f"
+  },
+  "v58.f": {
+   "copy": "v58.f"
+  },
+  "v59.f": {
+   "copy": "v59.f"
+  },
+  "v60.f": {
+   "copy": "v60.f"
+  },
+  "v61.f": {
+   "copy": "v61.f"
+  },
+  "v62.f": {
+   "copy": "v62.f"
+  },
+  "v63.f": {
+   "copy": "v63.f"
+  },
+  "v64.f": {
+   "copy": "v64.f"
+  },
+  "v65.f": {
+   "copy": "v65.f"
+  },
+  "v66.f": {
+   "copy": "v66.f"
+  },
+  "v67.f": {
+   "copy": "v67.f"
+  },
+  "v68.f": {
+   "copy": "v68.f"
+  },
+  "v68.b": {
+   "copy": "v68.b"
+  },
+  "v69.f": {
+   "copy": "v69.f"
+  },
+  "v70.f": {
+   "copy": "v70.f"
+  },
+  "v71.f": {
+   "copy": "v71.f"
+  },
+  "v72.f": {
+   "copy": "v72.f"
+  },
+  "v73.f": {
+   "copy": "v73.f"
+  },
+  "v74.f": {
+   "copy": "v74.f"
+  },
+  "v75.f": {
+   "copy": "v75.f"
+  },
+  "v80.f": {
+   "copy": "v80.f"
+  },
+  "v81.f": {
+   "copy": "v81.f"
+  },
+  "v82.f": {
+   "copy": "v82.f"
+  },
+  "v82.b": {
+   "copy": "v82.b"
+  },
+  "co2_glc12.f": {
+   "copy": "co2_glc12.f"
+  },
+  "co2_glc16.f": {
+   "copy": "co2_glc16.f"
+  },
+  "co2_unl.f": {
+   "copy": "co2_unl.f"
+  }
+ },
+ "decompositions": [
+  {
+   "reaction": "v5",
+   "release": "DHAP",
+   "bound": "FBA_DHAP"
+  },
+  {
+   "reaction": "v24",
+   "backward": "v25",
+   "release": "AKG",
+   "bound": "ICDH_AKG"
+  },
+  {
+   "reaction": "v34",
+   "release": "Pyr",
+   "bound": "MaeB_Pyr"
+  },
+  {
+   "reaction": "v35",
+   "release": "Pyr",
+   "bound": "MaeA_Pyr"
+  }
+ ],
+ "experiments": [
+  {
+   "id": "glc12",
+   "label": "[1,2-13C]glucose (tpiA)",
+   "tracers": [
+    {
+     "id": "glc12",
+     "metabolite": "Gluc.ext",
+     "atoms": [
+      1,
+      2
+     ],
+     "frac": 1.0,
+     "purity": 0.997
+    },
+    {
+     "id": "CO2_glc12",
+     "metabolite": "CO2.glc12",
+     "atoms": [
+      1
+     ],
+     "frac": 1.0,
+     "purity": 1.0
+    }
+   ],
+   "ms": [
+    {
+     "id": "Ala232",
+     "fragment": "Ala232",
+     "metabolite": "Ala",
+     "atoms": [
+      2,
+      3
+     ],
+     "formula": "C10H26ONSi2",
+     "more": "C8H26ONSi2",
+     "mid": [
+      0.351132675566338,
+      0.149535574767787,
+      0.391206695603348,
+      0.0774800387400194,
+      0.0306450153225077
+     ]
+    },
+    {
+     "id": "Ala260",
+     "fragment": "Ala260",
+     "metabolite": "Ala",
+     "atoms": [
+      1,
+      2,
+      3
+     ],
+     "formula": "C11H26O2NSi2",
+     "more": "C8H26O2NSi2",
+     "mid": [
+      0.3427,
+      0.12359999999999999,
+      0.3926,
+      0.1041,
+      0.037000000000000005
+     ]
+    },
+    {
+     "id": "Gly218",
+     "fragment": "Gly218",
+     "metabolite": "Gly",
+     "atoms": [
+      2
+     ],
+     "formula": "C9H24ONSi2",
+     "more": "C8H24ONSi2",
+     "mid": [
+      0.6395770000000001,
+      0.261577,
+      0.08040749999999999,
+      0.0184385
+     ]
+    },
+    {
+     "id": "Gly246",
+     "fragment": "Gly246",
+     "metabolite": "Gly",
+     "atoms": [
+      1,
+      2
+     ],
+     "formula": "C10H24O2NSi2",
+     "more": "C8H24O2NSi2",
+     "mid": [
+      0.615504192247904,
+      0.230061884969058,
+      0.122205438897281,
+      0.025653987173006397,
+      0.006574496712751649
+     ]
+    },
+    {
+     "id": "Val260",
+     "fragment": "Val260",
+     "metabolite": "Val",
+     "atoms": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": "C12H30ONSi2",
+     "more": "C8H30ONSi2",
+     "mid": [
+      0.1612255,
+      0.10318949999999999,
+      0.33705599999999997,
+      0.1427165,
+      0.200526,
+      0.040507999999999995,
+      0.014778500000000002
+     ]
+    },
+    {
+     "id": "Val288",
+     "fragment": "Val288",
+     "metabolite": "Val",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": "C13H30O2NSi2",
+     "more": "C8H30O2NSi2",
+     "mid": [
+      0.1575025,
+      0.09001849999999999,
+      0.3303895,
+      0.1408235,
+      0.205969,
+      0.054085999999999995,
+      0.018092999999999998,
+      0.003118
+     ]
+    },
+    {
+     "id": "Leu274",
+     "fragment": "Leu274",
+     "metabolite": "Leu",
+     "atoms": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "formula": "C13H32ONSi2",
+     "more": "C8H32ONSi2",
+     "mid": [
+      0.0872884563557718,
+      0.128430935784532,
+      0.219208390395805,
+      0.23808938095531001,
+      0.169717915141042,
+      0.12098043950977999,
+      0.0277599861200069,
+      0.00852449573775213
+     ]
+    },
+    {
+     "id": "Ser390",
+     "fragment": "Ser390",
+     "metabolite": "Ser",
+     "atoms": [
+      1,
+      2,
+      3
+     ],
+     "formula": "C17H40O3NSi3",
+     "more": "C14H40O3NSi3",
+     "mid": [
+      0.5185949999999999,
+      0.21432700000000002,
+      0.17638500000000001,
+      0.063197,
+      0.021919,
+      0.0055769999999999995
+     ]
+    },
+    {
+     "id": "Thr376",
+     "fragment": "Thr376",
+     "metabolite": "Thr",
+     "atoms": [
+      2,
+      3,
+      4
+     ],
+     "formula": "C17H42O2NSi3",
+     "more": "C14H42O2NSi3",
+     "mid": [
+      0.204787602393801,
+      0.251087125543563,
+      0.269739134869567,
+      0.18821909410954699,
+      0.0645370322685161,
+      0.0216300108150054
+     ]
+    },
+    {
+     "id": "Thr404",
+     "fragment": "Thr404",
+     "metabolite": "Thr",
+     "atoms": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "formula": "C18H42O3NSi3",
+     "more": "C14H42O3NSi3",
+     "mid": [
+      0.177519411240294,
+      0.174822912588544,
+      0.269409865295067,
+      0.184774907612546,
+      0.134920932539534,
+      0.043397478301260894,
+      0.015154492422753801
+     ]
+    },
+    {
+     "id": "Phe302",
+     "fragment": "Phe302",
+     "metabolite": "Phe",
+     "atoms": [
+      1,
+      2
+     ],
+     "formula": "C14H32O2NSi2",
+     "more": "C12H32O2NSi2",
+     "mid": [
+      0.533813766906884,
+      0.285097642548821,
+      0.144493072246536,
+      0.0365955182977592
+     ]
+    },
+    {
+     "id": "Phe308",
+     "fragment": "Phe308",
+     "metabolite": "Phe",
+     "atoms": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "formula": "C16H30ONSi2",
+     "more": "C8H30ONSi2",
+     "mid": [
+      0.293975059037411,
+      0.211627182559226,
+      0.258448612327081,
+      0.127821308268038,
+      0.072892890660664,
+      0.024771962842055698,
+      0.00775248837126744,
+      0.00216549675175487,
+      0.0005449991825012259
+     ]
+    },
+    {
+     "id": "Phe336",
+     "fragment": "Phe336",
+     "metabolite": "Phe",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "formula": "C17H30O2NSi2",
+     "more": "C8H30O2NSi2",
+     "mid": [
+      0.288002644001322,
+      0.193739096869548,
+      0.251328125664063,
+      0.136200068100034,
+      0.0815260407630204,
+      0.0336040168020084,
+      0.011014505507252801,
+      0.00328250164125082,
+      0.000947500473750237,
+      0.00035550017775008903
+     ]
+    },
+    {
+     "id": "Asp390",
+     "fragment": "Asp390",
+     "metabolite": "Asp",
+     "atoms": [
+      2,
+      3,
+      4
+     ],
+     "formula": "C17H40O3NSi3",
+     "more": "C14H40O3NSi3",
+     "mid": [
+      0.204761102380551,
+      0.250435125217563,
+      0.269226134613067,
+      0.188565094282547,
+      0.0649205324602662,
+      0.022092011046005503
+     ]
+    },
+    {
+     "id": "Asp418",
+     "fragment": "Asp418",
+     "metabolite": "Asp",
+     "atoms": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "formula": "C18H40O4NSi3",
+     "more": "C14H40O4NSi3",
+     "mid": [
+      0.178484178484179,
+      0.17595967595967602,
+      0.268628768628769,
+      0.184447684447684,
+      0.133904133904134,
+      0.0434875434875435,
+      0.0150880150880151
+     ]
+    },
+    {
+     "id": "Glu330",
+     "fragment": "Glu330",
+     "metabolite": "Glu",
+     "atoms": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": "C16H36O2NSi2",
+     "more": "C12H36O2NSi2",
+     "mid": [
+      0.12900156450078198,
+      0.19820459910229998,
+      0.268182634091317,
+      0.224486612243306,
+      0.133641066820533,
+      0.036312018156009096,
+      0.0101715050857525
+     ]
+    },
+    {
+     "id": "Glu432",
+     "fragment": "Glu432",
+     "metabolite": "Glu",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": "C19H42O4NSi3",
+     "more": "C14H42O4NSi3",
+     "mid": [
+      0.0981770490885246,
+      0.13411206705603398,
+      0.232949616474808,
+      0.22039211019605498,
+      0.168146084073042,
+      0.10137755068877499,
+      0.0337680168840084,
+      0.0110775055387528
+     ]
+    },
+    {
+     "id": "Tyr302",
+     "fragment": "Tyr302",
+     "metabolite": "Tyr",
+     "atoms": [
+      1,
+      2
+     ],
+     "formula": "C14H32O2NSi2",
+     "more": "C12H32O2NSi2",
+     "mid": [
+      0.533274,
+      0.2858675,
+      0.144345,
+      0.0365135
+     ]
+    },
+    {
+     "id": "Rib173",
+     "fragment": "Rib173",
+     "metabolite": "R5P",
+     "atoms": [
+      4,
+      5
+     ],
+     "formula": "C8H13O4",
+     "more": "C6H13O4",
+     "mid": [
+      0.86318,
+      0.095585,
+      0.037801999999999995,
+      0.003437
+     ]
+    },
+    {
+     "id": "Rib284",
+     "fragment": "Rib284",
+     "metabolite": "R5P",
+     "atoms": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "formula": "C13H18O6N",
+     "more": "C9H18O6N",
+     "mid": [
+      0.07167,
+      0.57269,
+      0.28593,
+      0.05505,
+      0.012350000000000002,
+      0.0023
+     ]
+    },
+    {
+     "id": "Glc173",
+     "fragment": "Glc173",
+     "metabolite": "G6P",
+     "atoms": [
+      5,
+      6
+     ],
+     "formula": "C8H13O4",
+     "more": "C6H13O4",
+     "mid": [
+      0.8837900000000001,
+      0.090502,
+      0.023849,
+      0.0018549999999999999
+     ]
+    },
+    {
+     "id": "Glc370",
+     "fragment": "Glc370",
+     "metabolite": "G6P",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": "C17H24O8N",
+     "more": "C12H24O8N",
+     "mid": [
+      0.014001,
+      0.037327,
+      0.7579,
+      0.15269,
+      0.031949,
+      0.00538,
+      0.0007539999999999999
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glc16",
+   "label": "[1,6-13C]glucose (tpiA)",
+   "tracers": [
+    {
+     "id": "glc16",
+     "metabolite": "Gluc.ext",
+     "atoms": [
+      1,
+      6
+     ],
+     "frac": 1.0,
+     "purity": 0.992
+    },
+    {
+     "id": "CO2_glc16",
+     "metabolite": "CO2.glc16",
+     "atoms": [
+      1
+     ],
+     "frac": 1.0,
+     "purity": 1.0
+    }
+   ],
+   "ms": [
+    {
+     "id": "Ala232",
+     "fragment": "Ala232",
+     "metabolite": "Ala",
+     "atoms": [
+      2,
+      3
+     ],
+     "formula": "C10H26ONSi2",
+     "more": "C8H26ONSi2",
+     "mid": [
+      0.0419209790395105,
+      0.6584616707691651,
+      0.213786393106803,
+      0.0717259641370179,
+      0.014104992947503501
+     ]
+    },
+    {
+     "id": "Ala260",
+     "fragment": "Ala260",
+     "metabolite": "Ala",
+     "atoms": [
+      1,
+      2,
+      3
+     ],
+     "formula": "C11H26O2NSi2",
+     "more": "C8H26O2NSi2",
+     "mid": [
+      0.038000000000000006,
+      0.6438000000000001,
+      0.20460000000000003,
+      0.09500000000000001,
+      0.018600000000000002
+     ]
+    },
+    {
+     "id": "Gly218",
+     "fragment": "Gly218",
+     "metabolite": "Gly",
+     "atoms": [
+      2
+     ],
+     "formula": "C9H24ONSi2",
+     "more": "C8H24ONSi2",
+     "mid": [
+      0.6571254999999999,
+      0.2472425,
+      0.078461,
+      0.017171000000000002
+     ]
+    },
+    {
+     "id": "Gly246",
+     "fragment": "Gly246",
+     "metabolite": "Gly",
+     "atoms": [
+      1,
+      2
+     ],
+     "formula": "C10H24O2NSi2",
+     "more": "C8H24O2NSi2",
+     "mid": [
+      0.637098181450909,
+      0.228577885711057,
+      0.106864946567527,
+      0.0222479888760056,
+      0.0052109973945013
+     ]
+    },
+    {
+     "id": "Val260",
+     "fragment": "Val260",
+     "metabolite": "Val",
+     "atoms": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": "C12H30ONSi2",
+     "more": "C8H30ONSi2",
+     "mid": [
+      0.005964994035005971,
+      0.0665534334465666,
+      0.5645219354780651,
+      0.25307974692025303,
+      0.0861524138475862,
+      0.020154979845020196,
+      0.00357249642750357
+     ]
+    },
+    {
+     "id": "Val288",
+     "fragment": "Val288",
+     "metabolite": "Val",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": "C13H30O2NSi2",
+     "more": "C8H30O2NSi2",
+     "mid": [
+      0.0056014971992514,
+      0.0621274689362655,
+      0.552863723568138,
+      0.242501878749061,
+      0.103294448352776,
+      0.0267149866425067,
+      0.00587649706175147,
+      0.00101949949025026
+     ]
+    },
+    {
+     "id": "Leu274",
+     "fragment": "Leu274",
+     "metabolite": "Leu",
+     "atoms": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "formula": "C13H32ONSi2",
+     "more": "C8H32ONSi2",
+     "mid": [
+      0.0031995015997508,
+      0.00951900475950238,
+      0.102926551463276,
+      0.541716770858385,
+      0.23947161973581,
+      0.0809665404832703,
+      0.0188215094107547,
+      0.0033785016892508403
+     ]
+    },
+    {
+     "id": "Ser390",
+     "fragment": "Ser390",
+     "metabolite": "Ser",
+     "atoms": [
+      1,
+      2,
+      3
+     ],
+     "formula": "C17H40O3NSi3",
+     "more": "C14H40O3NSi3",
+     "mid": [
+      0.020048979951020098,
+      0.5799914200085801,
+      0.237986262013738,
+      0.121314378685621,
+      0.032070467929532095,
+      0.00858849141150859
+     ]
+    },
+    {
+     "id": "Thr376",
+     "fragment": "Thr376",
+     "metabolite": "Thr",
+     "atoms": [
+      2,
+      3,
+      4
+     ],
+     "formula": "C17H42O2NSi3",
+     "more": "C14H42O2NSi3",
+     "mid": [
+      0.012024512024512,
+      0.179110179110179,
+      0.415243415243415,
+      0.264885764885765,
+      0.09752859752859751,
+      0.0312075312075312
+     ]
+    },
+    {
+     "id": "Thr404",
+     "fragment": "Thr404",
+     "metabolite": "Thr",
+     "atoms": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "formula": "C18H42O3NSi3",
+     "more": "C14H42O3NSi3",
+     "mid": [
+      0.0072705,
+      0.13354749999999999,
+      0.32609299999999997,
+      0.3320095,
+      0.1383705,
+      0.0500575,
+      0.0126515
+     ]
+    },
+    {
+     "id": "Phe302",
+     "fragment": "Phe302",
+     "metabolite": "Phe",
+     "atoms": [
+      1,
+      2
+     ],
+     "formula": "C14H32O2NSi2",
+     "more": "C12H32O2NSi2",
+     "mid": [
+      0.587427,
+      0.258112,
+      0.12458999999999999,
+      0.029870999999999998
+     ]
+    },
+    {
+     "id": "Phe308",
+     "fragment": "Phe308",
+     "metabolite": "Phe",
+     "atoms": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "formula": "C16H30ONSi2",
+     "more": "C8H30ONSi2",
+     "mid": [
+      0.0028805043207564803,
+      0.0019105028657543,
+      0.0311905467858202,
+      0.500143250214875,
+      0.305846458769688,
+      0.117425176137764,
+      0.0324640486960731,
+      0.00692101038151557,
+      0.00121850182775274
+     ]
+    },
+    {
+     "id": "Phe336",
+     "fragment": "Phe336",
+     "metabolite": "Phe",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "formula": "C17H30O2NSi2",
+     "more": "C8H30O2NSi2",
+     "mid": [
+      0.00268900134450067,
+      0.00282400141200071,
+      0.0297460148730074,
+      0.485770242885121,
+      0.285854142927071,
+      0.135966067983034,
+      0.043383521691760796,
+      0.0109420054710027,
+      0.00231350115675058,
+      0.000511500255750128
+     ]
+    },
+    {
+     "id": "Asp390",
+     "fragment": "Asp390",
+     "metabolite": "Asp",
+     "atoms": [
+      2,
+      3,
+      4
+     ],
+     "formula": "C17H40O3NSi3",
+     "more": "C14H40O3NSi3",
+     "mid": [
+      0.0102045051022526,
+      0.176377588188794,
+      0.414221707110854,
+      0.267146133573067,
+      0.099897549948775,
+      0.032152516076258
+     ]
+    },
+    {
+     "id": "Asp418",
+     "fragment": "Asp418",
+     "metabolite": "Asp",
+     "atoms": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "formula": "C18H40O4NSi3",
+     "more": "C14H40O4NSi3",
+     "mid": [
+      0.0077970077970078,
+      0.133875133875134,
+      0.324857824857825,
+      0.33073033073033103,
+      0.138888638888639,
+      0.050976050976051,
+      0.012875012875012899
+     ]
+    },
+    {
+     "id": "Glu330",
+     "fragment": "Glu330",
+     "metabolite": "Glu",
+     "atoms": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": "C16H36O2NSi2",
+     "more": "C12H36O2NSi2",
+     "mid": [
+      0.00436200218100109,
+      0.0268140134070067,
+      0.248621624310812,
+      0.48134324067162,
+      0.17124408562204302,
+      0.055914027957014,
+      0.0117010058505029
+     ]
+    },
+    {
+     "id": "Glu432",
+     "fragment": "Glu432",
+     "metabolite": "Glu",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": "C19H42O4NSi3",
+     "more": "C14H42O4NSi3",
+     "mid": [
+      0.0024775,
+      0.0160765,
+      0.1731845,
+      0.37986849999999994,
+      0.269818,
+      0.1118405,
+      0.037483499999999996,
+      0.009251
+     ]
+    },
+    {
+     "id": "Tyr302",
+     "fragment": "Tyr302",
+     "metabolite": "Tyr",
+     "atoms": [
+      1,
+      2
+     ],
+     "formula": "C14H32O2NSi2",
+     "more": "C12H32O2NSi2",
+     "mid": [
+      0.589082,
+      0.25777249999999996,
+      0.1237355,
+      0.02941
+     ]
+    },
+    {
+     "id": "Rib173",
+     "fragment": "Rib173",
+     "metabolite": "R5P",
+     "atoms": [
+      4,
+      5
+     ],
+     "formula": "C8H13O4",
+     "more": "C6H13O4",
+     "mid": [
+      0.014288,
+      0.88589,
+      0.088522,
+      0.011295
+     ]
+    },
+    {
+     "id": "Rib284",
+     "fragment": "Rib284",
+     "metabolite": "R5P",
+     "atoms": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "formula": "C13H18O6N",
+     "more": "C9H18O6N",
+     "mid": [
+      0.6627200000000001,
+      0.27143,
+      0.048537,
+      0.013491,
+      0.0028799999999999997,
+      0.000949
+     ]
+    },
+    {
+     "id": "Glc173",
+     "fragment": "Glc173",
+     "metabolite": "G6P",
+     "atoms": [
+      5,
+      6
+     ],
+     "formula": "C8H13O4",
+     "more": "C6H13O4",
+     "mid": [
+      0.018806,
+      0.89141,
+      0.079369,
+      0.010410999999999998
+     ]
+    },
+    {
+     "id": "Glc370",
+     "fragment": "Glc370",
+     "metabolite": "G6P",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": "C17H24O8N",
+     "more": "C12H24O8N",
+     "mid": [
+      0.072486,
+      0.74759,
+      0.14611000000000002,
+      0.027909000000000003,
+      0.005007,
+      0.000765,
+      0.00013
+     ]
+    }
+   ]
+  }
+ ],
+ "fixed": {
+  "v1": 100.0
+ },
+ "measured": [
+  {
+   "reaction": "v70",
+   "value": 39.7,
+   "sd": 3.5
+  }
+ ],
+ "initial": {
+  "v1": {
+   "net": 100.0,
+   "net_lb": 99.8627,
+   "net_ub": 100.138
+  },
+  "v2": {
+   "net": 81.3265,
+   "net_lb": 80.8144,
+   "net_ub": 81.5141,
+   "xch": 1138.82
+  },
+  "v3": {
+   "net": 87.2615,
+   "net_lb": 86.7375,
+   "net_ub": 102.783
+  },
+  "v4": {
+   "net": 9.99989e-09,
+   "net_lb": 9.99995e-09,
+   "net_ub": 15.5595
+  },
+  "v5": {
+   "net": 87.2615,
+   "net_lb": 86.7375,
+   "net_ub": 87.4498,
+   "xch": 1050.34
+  },
+  "v6": {
+   "net": 1.64466,
+   "net_lb": 0.490197,
+   "net_ub": 2.76452,
+   "xch": 1e-10
+  },
+  "v7": {
+   "net": 92.3084,
+   "net_lb": 91.0611,
+   "net_ub": 93.2534,
+   "xch": 52.7879
+  },
+  "v8": {
+   "net": 83.51,
+   "net_lb": 72.8667,
+   "net_ub": 84.9838,
+   "xch": 104.011
+  },
+  "v9": {
+   "net": -8.38448,
+   "net_lb": -20.6215,
+   "net_ub": -6.09015,
+   "xch": 62.1024
+  },
+  "v10": {
+   "net": 16.5294,
+   "net_lb": 16.3627,
+   "net_ub": 16.9695
+  },
+  "v11": {
+   "net": 15.0494,
+   "net_lb": 14.7662,
+   "net_ub": 15.7689
+  },
+  "v12": {
+   "net": 6.36383,
+   "net_lb": 6.16799,
+   "net_ub": 6.81827,
+   "xch": 37.6088
+  },
+  "v13": {
+   "net": 8.68554,
+   "net_lb": 8.54895,
+   "net_ub": 9.02254,
+   "xch": 10000.0
+  },
+  "v14": {
+   "net": 6.36383,
+   "net_lb": 6.16799,
+   "net_ub": 6.81827,
+   "xch": 38.3253
+  },
+  "v15": {
+   "net": -2.14058,
+   "net_lb": -2.37462,
+   "net_ub": -2.02743,
+   "xch": 7.25811
+  },
+  "v16": {
+   "net": -4.22324,
+   "net_lb": -4.45339,
+   "net_ub": -4.13033,
+   "xch": 2.47642
+  },
+  "v17": {
+   "net": -4.22324,
+   "net_lb": -4.45339,
+   "net_ub": -4.13033,
+   "xch": 40.413
+  },
+  "v18": {
+   "net": 4.22324,
+   "net_lb": 4.13033,
+   "net_ub": 4.45339,
+   "xch": 22.2599
+  },
+  "v19": {
+   "net": 1.47999,
+   "net_lb": 1.27215,
+   "net_ub": 1.97879
+  },
+  "v20": {
+   "net": 1.47999,
+   "net_lb": 1.27215,
+   "net_ub": 1.97879
+  },
+  "v21": {
+   "net": 165.879,
+   "net_lb": 163.238,
+   "net_ub": 167.434
+  },
+  "v22": {
+   "net": 81.0611,
+   "net_lb": 80.0879,
+   "net_ub": 83.1056
+  },
+  "v23": {
+   "net": 81.0611,
+   "net_lb": 80.0879,
+   "net_ub": 83.1056,
+   "xch": 39.7499
+  },
+  "v24": {
+   "net": 58.9965,
+   "net_lb": 55.2314,
+   "net_ub": 65.4614
+  },
+  "v25": {
+   "net": 8.01015,
+   "net_lb": 4.15356,
+   "net_ub": 13.7418
+  },
+  "v26": {
+   "net": 46.4116,
+   "net_lb": 45.3237,
+   "net_ub": 48.2711
+  },
+  "v27": {
+   "net": 2.17174,
+   "net_lb": 0.954832,
+   "net_ub": 3.34046
+  },
+  "v28": {
+   "net": 41.922,
+   "net_lb": 41.0276,
+   "net_ub": 43.5498,
+   "xch": 1745.29
+  },
+  "v29": {
+   "net": 74.3146,
+   "net_lb": 73.39,
+   "net_ub": 76.2061,
+   "xch": 1238.32
+  },
+  "v30": {
+   "net": 76.4889,
+   "net_lb": 75.5525,
+   "net_ub": 78.4294,
+   "xch": 875.339
+  },
+  "v31": {
+   "net": 105.74,
+   "net_lb": 103.934,
+   "net_ub": 108.278,
+   "xch": 42.8892
+  },
+  "v32": {
+   "net": 30.0747,
+   "net_lb": 29.6092,
+   "net_ub": 30.88,
+   "xch": 1.29994e-10
+  },
+  "v33": {
+   "net": 30.0747,
+   "net_lb": 29.6092,
+   "net_ub": 30.88
+  },
+  "v34": {
+   "net": 0.0006077,
+   "net_lb": 1e-08,
+   "net_ub": 2.38895
+  },
+  "v35": {
+   "net": 0.823243,
+   "net_lb": 1e-08,
+   "net_ub": 2.38818
+  },
+  "v36": {
+   "net": 19.9093,
+   "net_lb": 19.5622,
+   "net_ub": 20.8635
+  },
+  "v37": {
+   "net": 32.4892,
+   "net_lb": 30.6455,
+   "net_ub": 33.4782
+  },
+  "v38": {
+   "net": 38.6555,
+   "net_lb": 33.6376,
+   "net_ub": 40.9904,
+   "xch": 62.3189
+  },
+  "v39": {
+   "net": 36.4083,
+   "net_lb": 34.6614,
+   "net_ub": 47.0666
+  },
+  "v40": {
+   "net": 4.23115,
+   "net_lb": 4.12217,
+   "net_ub": 4.43244
+  },
+  "v41": {
+   "net": 1.07212,
+   "net_lb": 1.04451,
+   "net_ub": 1.12313
+  },
+  "v42": {
+   "net": 1.68141,
+   "net_lb": 1.63811,
+   "net_ub": 1.7614
+  },
+  "v43": {
+   "net": 10.4235,
+   "net_lb": 9.9137,
+   "net_ub": 10.6756
+  },
+  "v44": {
+   "net": 1.4369,
+   "net_lb": 1.39989,
+   "net_ub": 1.50526
+  },
+  "v45": {
+   "net": 2.92003,
+   "net_lb": 2.84482,
+   "net_ub": 3.05895
+  },
+  "v46": {
+   "net": 5.82556,
+   "net_lb": 5.53879,
+   "net_ub": 16.492
+  },
+  "v47": {
+   "net": 2.87798,
+   "net_lb": 2.82168,
+   "net_ub": 3.02332,
+   "xch": 0.39901
+  },
+  "v48": {
+   "net": 0.43183,
+   "net_lb": 0.396869,
+   "net_ub": 0.481142
+  },
+  "v49": {
+   "net": 0.00832294,
+   "net_lb": 1e-08,
+   "net_ub": 0.0679432
+  },
+  "v50": {
+   "net": 0.257025,
+   "net_lb": 0.191439,
+   "net_ub": 0.322945,
+   "xch": 6.10487e-06
+  },
+  "v51": {
+   "net": 1.18389,
+   "net_lb": 1.1534,
+   "net_ub": 1.24021
+  },
+  "v52": {
+   "net": 1.65456,
+   "net_lb": 1.61194,
+   "net_ub": 1.73327
+  },
+  "v53": {
+   "net": 1.65456,
+   "net_lb": 1.61194,
+   "net_ub": 1.73327
+  },
+  "v54": {
+   "net": 3.05755,
+   "net_lb": 2.89451,
+   "net_ub": 3.13059
+  },
+  "v55": {
+   "net": 0.663309,
+   "net_lb": 0.646225,
+   "net_ub": 0.694865
+  },
+  "v56": {
+   "net": 1.8641,
+   "net_lb": 1.81609,
+   "net_ub": 1.95278
+  },
+  "v57": {
+   "net": 2.27616,
+   "net_lb": 2.21754,
+   "net_ub": 2.38445
+  },
+  "v58": {
+   "net": 1.2896,
+   "net_lb": 1.25638,
+   "net_ub": 1.35095
+  },
+  "v59": {
+   "net": 0.920067,
+   "net_lb": 0.89637,
+   "net_ub": 0.963838
+  },
+  "v60": {
+   "net": 0.83947,
+   "net_lb": 0.81785,
+   "net_ub": 0.879407
+  },
+  "v61": {
+   "net": 0.323118,
+   "net_lb": 0.314796,
+   "net_ub": 0.33849
+  },
+  "v62": {
+   "net": 0.492901,
+   "net_lb": 0.480206,
+   "net_ub": 0.51635
+  },
+  "v63": {
+   "net": 0.00142283,
+   "net_lb": 1e-08,
+   "net_ub": 10.7095
+  },
+  "v64": {
+   "net": 0.663309,
+   "net_lb": 0.646225,
+   "net_ub": 0.694865
+  },
+  "v65": {
+   "net": 0.492901,
+   "net_lb": 0.480206,
+   "net_ub": 0.51635
+  },
+  "v66": {
+   "net": 506.504,
+   "net_lb": 501.959,
+   "net_ub": 512.948
+  },
+  "v67": {
+   "net": 74.3146,
+   "net_lb": 73.39,
+   "net_ub": 76.2061
+  },
+  "v68": {
+   "net": 5.01144,
+   "net_lb": 0.676939,
+   "net_ub": 15.937,
+   "xch": 94.4471
+  },
+  "v69": {
+   "net": 909.304,
+   "net_lb": 893.351,
+   "net_ub": 935.704
+  },
+  "v70": {
+   "net": 41.5208,
+   "net_lb": 36.6307,
+   "net_ub": 43.7893
+  },
+  "v71": {
+   "net": 299.74339999999995,
+   "net_lb": 284.87239999999997,
+   "net_ub": 315.11760000000004
+  },
+  "v72": {
+   "net": 290.409,
+   "net_lb": 288.137,
+   "net_ub": 294.169
+  },
+  "v73": {
+   "net": 39.6985,
+   "net_lb": 38.6761,
+   "net_ub": 41.5871
+  },
+  "v74": {
+   "net": 1.18389,
+   "net_lb": 1.1534,
+   "net_ub": 1.24021
+  },
+  "v75": {
+   "net": 6.043441702669893,
+   "net_lb": 5.8878032205911435,
+   "net_ub": 6.330958340818228
+  },
+  "v80": {
+   "net": 85.6168,
+   "net_lb": 84.3579,
+   "net_ub": 86.24
+  },
+  "v81": {
+   "net": 85.6168,
+   "net_lb": 84.3579,
+   "net_ub": 86.24
+  },
+  "v82": {
+   "net": 85.6168,
+   "net_lb": 84.3579,
+   "net_ub": 86.24,
+   "xch": 37.0427
+  }
+ },
+ "published": {
+  "ssr": 339.002,
+  "source": "mmc1"
+ },
+ "notes": [
+  "Network: Table S2 (mmc5), biomass reaction from mmc3 (C-1 = MEETHF, product 'C Biomass' with C the biomass carbon content) for this strain.",
+  "Carboxylations take CO2.int as in Table S2. Its sources v76-v78 (CO2.16G, CO2.12G, CO2.unlabeled -> CO2.int + X1) and drain v79 are written as co2_glc12, co2_glc16 and co2_unl without the drain: the same free CO2.int labelling per experiment, without the scale that only the X1 total fixes.",
+  "MIDs mmc2 (uncorrected, mol%), [1,2]Glc and [1,6]Glc. Tracer purities are not reported; Long et al. 2016's lots (99.7%, 99.2%) assumed.",
+  "Acetate yield from mmc2, sd 3.5 inferred from mmc1's 95% intervals. Glucose uptake fixed at 100.",
+  "Methylglyoxal pathway v80-v82 added. The third tracer experiment ([1]+[4,5,6]Glc) measured only GLP591, whose fragment formula is not given; it is left out."
+ ],
+ "g_values": true,
+ "natural_abundance_corrected": false
+}

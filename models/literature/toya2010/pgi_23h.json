@@ -1,0 +1,1281 @@
+{
+ "study": "toya2010",
+ "fit": "pgi_23h",
+ "title": "Toya et al. 2010, pgi23h",
+ "mid_sd": null,
+ "mid_sd_source": "published SD of each isotopologue (Garcia Martin et al. 2015 GCMSerr.txt)",
+ "xch_cap": 10000.0,
+ "networks": {
+  "lumped": [
+   {
+    "id": "r1",
+    "equation": "Glc (abcdef) -> G6P (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "r4",
+    "equation": "F6P (abcdef) -> FBP (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "r5",
+    "equation": "FBP (abcdef) <-> DHAP (cba) + GAP (def)",
+    "reversible": true
+   },
+   {
+    "id": "r7",
+    "equation": "DHAP (abc) <-> GAP (abc)",
+    "reversible": true
+   },
+   {
+    "id": "r9",
+    "equation": "GAP (abc) <-> PGA (abc)",
+    "reversible": true
+   },
+   {
+    "id": "r11",
+    "equation": "PGA (abc) <-> PEP (abc)",
+    "reversible": true
+   },
+   {
+    "id": "r13",
+    "equation": "PEP (abc) -> Pyr (abc)",
+    "reversible": false
+   },
+   {
+    "id": "r14",
+    "equation": "Pyr (abc) -> AcCOA (bc) + CO2in (a)",
+    "reversible": false
+   },
+   {
+    "id": "r15",
+    "equation": "AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac)",
+    "reversible": false
+   },
+   {
+    "id": "r16",
+    "equation": "IsoCit (abcdef) -> aKG (abcde) + CO2in (f)",
+    "reversible": false
+   },
+   {
+    "id": "r17",
+    "equation": "aKG (abcde) -> Suc (bcde) + CO2in (a)",
+    "reversible": false
+   },
+   {
+    "id": "r18",
+    "equation": "Suc (abcd) <-> Fum (abcd)",
+    "reversible": true
+   },
+   {
+    "id": "r20",
+    "equation": "Fum (abcd) <-> Mal (abcd)",
+    "reversible": true
+   },
+   {
+    "id": "r22",
+    "equation": "Mal (abcd) <-> Oxa (abcd)",
+    "reversible": true
+   },
+   {
+    "id": "r24",
+    "equation": "IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde)",
+    "reversible": false
+   },
+   {
+    "id": "r25",
+    "equation": "PEP (abc) + CO2in (d) <-> Oxa (abcd)",
+    "reversible": true
+   },
+   {
+    "id": "r27",
+    "equation": "Mal (abcd) -> Pyr (abc) + CO2in (d)",
+    "reversible": false
+   },
+   {
+    "id": "r28",
+    "equation": "G6P (abcdef) -> PG6 (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "r29",
+    "equation": "PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a)",
+    "reversible": false
+   },
+   {
+    "id": "r30",
+    "equation": "Ru5P (abcde) <-> R5P (abcde)",
+    "reversible": true
+   },
+   {
+    "id": "r32",
+    "equation": "Ru5P (abcde) <-> Xu5P (abcde)",
+    "reversible": true
+   },
+   {
+    "id": "r34",
+    "equation": "R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij)",
+    "reversible": true
+   },
+   {
+    "id": "r36",
+    "equation": "GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij)",
+    "reversible": true
+   },
+   {
+    "id": "r38",
+    "equation": "E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi)",
+    "reversible": true
+   },
+   {
+    "id": "r40",
+    "equation": "PG6 (abcdef) -> Pyr (abc) + GAP (def)",
+    "reversible": false
+   },
+   {
+    "id": "r41",
+    "equation": "PGA (abc) -> preSer (abc)",
+    "reversible": false
+   },
+   {
+    "id": "r42",
+    "equation": "preSer (abc) <-> preGly (ab) + THFin (c)",
+    "reversible": true
+   },
+   {
+    "id": "r44",
+    "equation": "G6P -> G6Pex",
+    "reversible": false
+   },
+   {
+    "id": "r45",
+    "equation": "F6P -> F6Pex",
+    "reversible": false
+   },
+   {
+    "id": "r46",
+    "equation": "DHAP -> DHAPex",
+    "reversible": false
+   },
+   {
+    "id": "r47",
+    "equation": "preSer -> preSerex",
+    "reversible": false
+   },
+   {
+    "id": "r48",
+    "equation": "preGly -> preGlyex",
+    "reversible": false
+   },
+   {
+    "id": "r49",
+    "equation": "PEP -> PEPex",
+    "reversible": false
+   },
+   {
+    "id": "r50",
+    "equation": "Pyr -> PyrBex",
+    "reversible": false
+   },
+   {
+    "id": "r51",
+    "equation": "AcCOA -> AcCOAex",
+    "reversible": false
+   },
+   {
+    "id": "r52",
+    "equation": "aKG -> aKGex",
+    "reversible": false
+   },
+   {
+    "id": "r53",
+    "equation": "Oxa -> Oxaex",
+    "reversible": false
+   },
+   {
+    "id": "r54",
+    "equation": "R5P -> R5Pex",
+    "reversible": false
+   },
+   {
+    "id": "r55",
+    "equation": "E4P -> E4Pex",
+    "reversible": false
+   },
+   {
+    "id": "r56",
+    "equation": "Pyr -> Pyrex",
+    "reversible": false
+   },
+   {
+    "id": "r57",
+    "equation": "Pyr -> Lacex",
+    "reversible": false
+   },
+   {
+    "id": "r58",
+    "equation": "Pyr (abc) -> AcCOA (bc) + Forex (a)",
+    "reversible": false
+   },
+   {
+    "id": "r59",
+    "equation": "AcCOA -> Acetex",
+    "reversible": false
+   },
+   {
+    "id": "r60",
+    "equation": "AcCOA -> EtOHex",
+    "reversible": false
+   },
+   {
+    "id": "r61",
+    "equation": "Suc -> Sucex",
+    "reversible": false
+   },
+   {
+    "id": "r62",
+    "equation": "Fum -> Fumex",
+    "reversible": false
+   },
+   {
+    "id": "r63",
+    "equation": "CO2in -> CO2ex",
+    "reversible": false
+   },
+   {
+    "id": "r64",
+    "equation": "SubsCO2 (a) -> CO2in (a)",
+    "reversible": false
+   },
+   {
+    "id": "r65",
+    "equation": "THFin -> THFex",
+    "reversible": false
+   },
+   {
+    "id": "r66",
+    "equation": "SubsTHF (a) -> THFin (a)",
+    "reversible": false
+   }
+  ],
+  "mechanistic": [
+   {
+    "id": "r1",
+    "equation": "Glc (abcdef) -> G6P (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "r4",
+    "equation": "F6P (abcdef) -> FBP (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "r5_1",
+    "equation": "FBP (abcdef) <-> FBA_DHAP (cba) + GAP (def)",
+    "reversible": true
+   },
+   {
+    "id": "r5_2",
+    "equation": "FBA_DHAP (abc) <-> DHAP (abc)",
+    "reversible": true
+   },
+   {
+    "id": "r7",
+    "equation": "DHAP (abc) <-> GAP (abc)",
+    "reversible": true
+   },
+   {
+    "id": "r9",
+    "equation": "GAP (abc) <-> PGA (abc)",
+    "reversible": true
+   },
+   {
+    "id": "r11",
+    "equation": "PGA (abc) <-> PEP (abc)",
+    "reversible": true
+   },
+   {
+    "id": "r13",
+    "equation": "PEP (abc) -> Pyr (abc)",
+    "reversible": false
+   },
+   {
+    "id": "r14",
+    "equation": "Pyr (abc) -> AcCOA (bc) + CO2in (a)",
+    "reversible": false
+   },
+   {
+    "id": "r15",
+    "equation": "AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac)",
+    "reversible": false
+   },
+   {
+    "id": "r16_1",
+    "equation": "IsoCit (abcdef) <-> ICDH_AKG (abcde) + CO2in (f)",
+    "reversible": true
+   },
+   {
+    "id": "r16_2",
+    "equation": "ICDH_AKG (abcde) <-> aKG (abcde)",
+    "reversible": true
+   },
+   {
+    "id": "r17",
+    "equation": "aKG (abcde) -> Suc (bcde) + CO2in (a)",
+    "reversible": false
+   },
+   {
+    "id": "r18",
+    "equation": "Suc (abcd) <-> Fum (abcd)",
+    "reversible": true
+   },
+   {
+    "id": "r20",
+    "equation": "Fum (abcd) <-> Mal (abcd)",
+    "reversible": true
+   },
+   {
+    "id": "r22",
+    "equation": "Mal (abcd) <-> Oxa (abcd)",
+    "reversible": true
+   },
+   {
+    "id": "r24",
+    "equation": "IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde)",
+    "reversible": false
+   },
+   {
+    "id": "r25",
+    "equation": "PEP (abc) + CO2in (d) <-> Oxa (abcd)",
+    "reversible": true
+   },
+   {
+    "id": "r27_1",
+    "equation": "Mal (abcd) <-> ME_Pyr (abc) + CO2in (d)",
+    "reversible": true
+   },
+   {
+    "id": "r27_2",
+    "equation": "ME_Pyr (abc) <-> Pyr (abc)",
+    "reversible": true
+   },
+   {
+    "id": "r28",
+    "equation": "G6P (abcdef) -> PG6 (abcdef)",
+    "reversible": false
+   },
+   {
+    "id": "r29",
+    "equation": "PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a)",
+    "reversible": false
+   },
+   {
+    "id": "r30",
+    "equation": "Ru5P (abcde) <-> R5P (abcde)",
+    "reversible": true
+   },
+   {
+    "id": "r32",
+    "equation": "Ru5P (abcde) <-> Xu5P (abcde)",
+    "reversible": true
+   },
+   {
+    "id": "r34",
+    "equation": "R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij)",
+    "reversible": true
+   },
+   {
+    "id": "r36",
+    "equation": "GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij)",
+    "reversible": true
+   },
+   {
+    "id": "r38",
+    "equation": "E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi)",
+    "reversible": true
+   },
+   {
+    "id": "r40",
+    "equation": "PG6 (abcdef) -> Pyr (abc) + GAP (def)",
+    "reversible": false
+   },
+   {
+    "id": "r41",
+    "equation": "PGA (abc) -> preSer (abc)",
+    "reversible": false
+   },
+   {
+    "id": "r42",
+    "equation": "preSer (abc) <-> preGly (ab) + THFin (c)",
+    "reversible": true
+   },
+   {
+    "id": "r44",
+    "equation": "G6P -> G6Pex",
+    "reversible": false
+   },
+   {
+    "id": "r45",
+    "equation": "F6P -> F6Pex",
+    "reversible": false
+   },
+   {
+    "id": "r46",
+    "equation": "DHAP -> DHAPex",
+    "reversible": false
+   },
+   {
+    "id": "r47",
+    "equation": "preSer -> preSerex",
+    "reversible": false
+   },
+   {
+    "id": "r48",
+    "equation": "preGly -> preGlyex",
+    "reversible": false
+   },
+   {
+    "id": "r49",
+    "equation": "PEP -> PEPex",
+    "reversible": false
+   },
+   {
+    "id": "r50",
+    "equation": "Pyr -> PyrBex",
+    "reversible": false
+   },
+   {
+    "id": "r51",
+    "equation": "AcCOA -> AcCOAex",
+    "reversible": false
+   },
+   {
+    "id": "r52",
+    "equation": "aKG -> aKGex",
+    "reversible": false
+   },
+   {
+    "id": "r53",
+    "equation": "Oxa -> Oxaex",
+    "reversible": false
+   },
+   {
+    "id": "r54",
+    "equation": "R5P -> R5Pex",
+    "reversible": false
+   },
+   {
+    "id": "r55",
+    "equation": "E4P -> E4Pex",
+    "reversible": false
+   },
+   {
+    "id": "r56",
+    "equation": "Pyr -> Pyrex",
+    "reversible": false
+   },
+   {
+    "id": "r57",
+    "equation": "Pyr -> Lacex",
+    "reversible": false
+   },
+   {
+    "id": "r58",
+    "equation": "Pyr (abc) -> AcCOA (bc) + Forex (a)",
+    "reversible": false
+   },
+   {
+    "id": "r59",
+    "equation": "AcCOA -> Acetex",
+    "reversible": false
+   },
+   {
+    "id": "r60",
+    "equation": "AcCOA -> EtOHex",
+    "reversible": false
+   },
+   {
+    "id": "r61",
+    "equation": "Suc -> Sucex",
+    "reversible": false
+   },
+   {
+    "id": "r62",
+    "equation": "Fum -> Fumex",
+    "reversible": false
+   },
+   {
+    "id": "r63",
+    "equation": "CO2in -> CO2ex",
+    "reversible": false
+   },
+   {
+    "id": "r64",
+    "equation": "SubsCO2 (a) -> CO2in (a)",
+    "reversible": false
+   },
+   {
+    "id": "r65",
+    "equation": "THFin -> THFex",
+    "reversible": false
+   },
+   {
+    "id": "r66",
+    "equation": "SubsTHF (a) -> THFin (a)",
+    "reversible": false
+   }
+  ]
+ },
+ "nested": {
+  "r5_1.f": {
+   "copy": "r5.f"
+  },
+  "r5_1.b": {
+   "copy": "r5.b"
+  },
+  "r5_2.f": {
+   "release": "f",
+   "net": [
+    [
+     "r5",
+     1.0
+    ]
+   ]
+  },
+  "r5_2.b": {
+   "release": "b",
+   "net": [
+    [
+     "r5",
+     1.0
+    ]
+   ]
+  },
+  "r16_1.f": {
+   "copy": "r16.f"
+  },
+  "r16_1.b": {
+   "zero": true
+  },
+  "r16_2.f": {
+   "release": "f",
+   "net": [
+    [
+     "r16",
+     1.0
+    ]
+   ]
+  },
+  "r16_2.b": {
+   "release": "b",
+   "net": [
+    [
+     "r16",
+     1.0
+    ]
+   ]
+  },
+  "r27_1.f": {
+   "copy": "r27.f"
+  },
+  "r27_1.b": {
+   "zero": true
+  },
+  "r27_2.f": {
+   "release": "f",
+   "net": [
+    [
+     "r27",
+     1.0
+    ]
+   ]
+  },
+  "r27_2.b": {
+   "release": "b",
+   "net": [
+    [
+     "r27",
+     1.0
+    ]
+   ]
+  },
+  "r1.f": {
+   "copy": "r1.f"
+  },
+  "r4.f": {
+   "copy": "r4.f"
+  },
+  "r7.f": {
+   "copy": "r7.f"
+  },
+  "r7.b": {
+   "copy": "r7.b"
+  },
+  "r9.f": {
+   "copy": "r9.f"
+  },
+  "r9.b": {
+   "copy": "r9.b"
+  },
+  "r11.f": {
+   "copy": "r11.f"
+  },
+  "r11.b": {
+   "copy": "r11.b"
+  },
+  "r13.f": {
+   "copy": "r13.f"
+  },
+  "r14.f": {
+   "copy": "r14.f"
+  },
+  "r15.f": {
+   "copy": "r15.f"
+  },
+  "r17.f": {
+   "copy": "r17.f"
+  },
+  "r18.f": {
+   "copy": "r18.f"
+  },
+  "r18.b": {
+   "copy": "r18.b"
+  },
+  "r20.f": {
+   "copy": "r20.f"
+  },
+  "r20.b": {
+   "copy": "r20.b"
+  },
+  "r22.f": {
+   "copy": "r22.f"
+  },
+  "r22.b": {
+   "copy": "r22.b"
+  },
+  "r24.f": {
+   "copy": "r24.f"
+  },
+  "r25.f": {
+   "copy": "r25.f"
+  },
+  "r25.b": {
+   "copy": "r25.b"
+  },
+  "r28.f": {
+   "copy": "r28.f"
+  },
+  "r29.f": {
+   "copy": "r29.f"
+  },
+  "r30.f": {
+   "copy": "r30.f"
+  },
+  "r30.b": {
+   "copy": "r30.b"
+  },
+  "r32.f": {
+   "copy": "r32.f"
+  },
+  "r32.b": {
+   "copy": "r32.b"
+  },
+  "r34.f": {
+   "copy": "r34.f"
+  },
+  "r34.b": {
+   "copy": "r34.b"
+  },
+  "r36.f": {
+   "copy": "r36.f"
+  },
+  "r36.b": {
+   "copy": "r36.b"
+  },
+  "r38.f": {
+   "copy": "r38.f"
+  },
+  "r38.b": {
+   "copy": "r38.b"
+  },
+  "r40.f": {
+   "copy": "r40.f"
+  },
+  "r41.f": {
+   "copy": "r41.f"
+  },
+  "r42.f": {
+   "copy": "r42.f"
+  },
+  "r42.b": {
+   "copy": "r42.b"
+  },
+  "r44.f": {
+   "copy": "r44.f"
+  },
+  "r45.f": {
+   "copy": "r45.f"
+  },
+  "r46.f": {
+   "copy": "r46.f"
+  },
+  "r47.f": {
+   "copy": "r47.f"
+  },
+  "r48.f": {
+   "copy": "r48.f"
+  },
+  "r49.f": {
+   "copy": "r49.f"
+  },
+  "r50.f": {
+   "copy": "r50.f"
+  },
+  "r51.f": {
+   "copy": "r51.f"
+  },
+  "r52.f": {
+   "copy": "r52.f"
+  },
+  "r53.f": {
+   "copy": "r53.f"
+  },
+  "r54.f": {
+   "copy": "r54.f"
+  },
+  "r55.f": {
+   "copy": "r55.f"
+  },
+  "r56.f": {
+   "copy": "r56.f"
+  },
+  "r57.f": {
+   "copy": "r57.f"
+  },
+  "r58.f": {
+   "copy": "r58.f"
+  },
+  "r59.f": {
+   "copy": "r59.f"
+  },
+  "r60.f": {
+   "copy": "r60.f"
+  },
+  "r61.f": {
+   "copy": "r61.f"
+  },
+  "r62.f": {
+   "copy": "r62.f"
+  },
+  "r63.f": {
+   "copy": "r63.f"
+  },
+  "r64.f": {
+   "copy": "r64.f"
+  },
+  "r65.f": {
+   "copy": "r65.f"
+  },
+  "r66.f": {
+   "copy": "r66.f"
+  }
+ },
+ "decompositions": [
+  {
+   "reaction": "r5",
+   "release": "DHAP",
+   "bound": "FBA_DHAP"
+  },
+  {
+   "reaction": "r16",
+   "release": "aKG",
+   "bound": "ICDH_AKG"
+  },
+  {
+   "reaction": "r27",
+   "release": "Pyr",
+   "bound": "ME_Pyr"
+  }
+ ],
+ "experiments": [
+  {
+   "id": "pgi23h",
+   "label": "Toya 2010 pgi23h: 50% unlabelled, 30% [1-13C], 20% [U-13C]glucose",
+   "tracers": [
+    {
+     "id": "glc1",
+     "metabolite": "Glc",
+     "atoms": [
+      1
+     ],
+     "frac": 0.3,
+     "purity": 1.0
+    },
+    {
+     "id": "glcU",
+     "metabolite": "Glc",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "frac": 0.2,
+     "purity": 1.0
+    }
+   ],
+   "ms": [
+    {
+     "id": "PGA",
+     "fragment": "3pg",
+     "metabolite": "PGA",
+     "atoms": [
+      1,
+      2,
+      3
+     ],
+     "formula": null,
+     "more": null,
+     "mid": [
+      0.712,
+      0.085,
+      0.069,
+      0.135
+     ],
+     "sd": [
+      0.005,
+      0.002,
+      0.004,
+      0.002
+     ]
+    },
+    {
+     "id": "DHAP",
+     "fragment": "dhap",
+     "metabolite": "DHAP",
+     "atoms": [
+      1,
+      2,
+      3
+     ],
+     "formula": null,
+     "more": null,
+     "mid": [
+      0.73,
+      0.079,
+      0.066,
+      0.125
+     ],
+     "sd": [
+      0.002,
+      0.002,
+      0.001,
+      0.001
+     ]
+    },
+    {
+     "id": "FBP",
+     "fragment": "fdp",
+     "metabolite": "FBP",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "formula": null,
+     "more": null,
+     "mid": [
+      0.495,
+      0.17,
+      0.112,
+      0.132,
+      0.031,
+      0.018,
+      0.042
+     ],
+     "sd": [
+      0.003,
+      0.003,
+      0.003,
+      0.003,
+      0.002,
+      0.001,
+      0.002
+     ]
+    },
+    {
+     "id": "Mal",
+     "fragment": "mal-L",
+     "metabolite": "Mal",
+     "atoms": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "formula": null,
+     "more": null,
+     "mid": [
+      0.582,
+      0.135,
+      0.216,
+      0.044,
+      0.022
+     ],
+     "sd": [
+      0.006,
+      0.003,
+      0.01,
+      0.002,
+      0.006
+     ]
+    },
+    {
+     "id": "PEP",
+     "fragment": "pep",
+     "metabolite": "PEP",
+     "atoms": [
+      1,
+      2,
+      3
+     ],
+     "formula": null,
+     "more": null,
+     "mid": [
+      0.725,
+      0.087,
+      0.062,
+      0.126
+     ],
+     "sd": [
+      0.023,
+      0.022,
+      0.011,
+      0.013
+     ]
+    },
+    {
+     "id": "Pyr",
+     "fragment": "pyr",
+     "metabolite": "Pyr",
+     "atoms": [
+      1,
+      2,
+      3
+     ],
+     "formula": null,
+     "more": null,
+     "mid": [
+      0.692,
+      0.107,
+      0.076,
+      0.125
+     ],
+     "sd": [
+      0.006,
+      0.001,
+      0.004,
+      0.003
+     ]
+    },
+    {
+     "id": "R5P",
+     "fragment": "r5p",
+     "metabolite": "R5P",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": null,
+     "more": null,
+     "mid": [
+      0.62,
+      0.067,
+      0.123,
+      0.074,
+      0.021,
+      0.096
+     ],
+     "sd": [
+      0.004,
+      0.003,
+      0.004,
+      0.001,
+      0.001,
+      0.003
+     ]
+    },
+    {
+     "id": "Ru5P",
+     "fragment": "ru5p-D",
+     "metabolite": "Ru5P",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "formula": null,
+     "more": null,
+     "mid": [
+      0.642,
+      0.068,
+      0.12,
+      0.072,
+      0.013,
+      0.085
+     ],
+     "sd": [
+      0.004,
+      0.003,
+      0.003,
+      0.003,
+      0.001,
+      0.002
+     ]
+    },
+    {
+     "id": "S7P",
+     "fragment": "s7p",
+     "metabolite": "S7P",
+     "atoms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "formula": null,
+     "more": null,
+     "mid": [
+      0.486,
+      0.107,
+      0.209,
+      0.031,
+      0.062,
+      0.078,
+      0.01,
+      0.017
+     ],
+     "sd": [
+      0.02,
+      0.01,
+      0.01,
+      0.054,
+      0.013,
+      0.009,
+      0.009,
+      0.002
+     ]
+    }
+   ]
+  }
+ ],
+ "fixed": {
+  "r1": 100.0,
+  "r44": 2.0,
+  "r45": 1.0,
+  "r46": 0.0,
+  "r47": 1.64185,
+  "r48": 5.35815,
+  "r49": 4.0,
+  "r50": 26.0,
+  "r51": 34.0,
+  "r52": 8.0,
+  "r53": 14.0,
+  "r54": 9.0,
+  "r55": 3.0,
+  "r56": 0.0,
+  "r57": 0.0,
+  "r58": 0.0,
+  "r59": 0.0,
+  "r60": 0.0,
+  "r61": 0.0,
+  "r62": 0.0
+ },
+ "measured": [],
+ "initial": {
+  "r1": {
+   "net": 100.0
+  },
+  "r4": {
+   "net": 54.0
+  },
+  "r5": {
+   "net": 54.0,
+   "xch": 18.03278689
+  },
+  "r7": {
+   "net": 54.0,
+   "xch": 38.27160494
+  },
+  "r9": {
+   "net": 139.0,
+   "xch": 0.0
+  },
+  "r11": {
+   "net": 125.99999999,
+   "xch": 44.13407821
+  },
+  "r13": {
+   "net": 108.0
+  },
+  "r14": {
+   "net": 103.0
+  },
+  "r15": {
+   "net": 41.0
+  },
+  "r16": {
+   "net": 13.0
+  },
+  "r17": {
+   "net": 3.0
+  },
+  "r18": {
+   "net": 31.0,
+   "xch": 0.0
+  },
+  "r20": {
+   "net": 31.0,
+   "xch": 0.0
+  },
+  "r22": {
+   "net": 43.0,
+   "xch": 16.66666667
+  },
+  "r24": {
+   "net": 28.0
+  },
+  "r25": {
+   "net": 14.0,
+   "xch": 0.99009901
+  },
+  "r27": {
+   "net": 16.0
+  },
+  "r28": {
+   "net": 98.0
+  },
+  "r29": {
+   "net": 93.0
+  },
+  "r30": {
+   "net": 37.99999999999999,
+   "xch": 49.74874372
+  },
+  "r32": {
+   "net": 54.999999980000005,
+   "xch": 49.74874372
+  },
+  "r34": {
+   "net": 29.0,
+   "xch": 32.88590604
+  },
+  "r36": {
+   "net": 29.000000004,
+   "xch": 3.846153846
+  },
+  "r38": {
+   "net": 26.000000004,
+   "xch": 3.846153846
+  },
+  "r40": {
+   "net": 5.0
+  },
+  "r41": {
+   "net": 7.0
+  },
+  "r42": {
+   "net": 5.35815,
+   "xch": 9.64
+  },
+  "r44": {
+   "net": 2.0
+  },
+  "r45": {
+   "net": 1.0
+  },
+  "r46": {
+   "net": 0.0
+  },
+  "r47": {
+   "net": 1.64185
+  },
+  "r48": {
+   "net": 5.35815
+  },
+  "r49": {
+   "net": 4.0
+  },
+  "r50": {
+   "net": 26.0
+  },
+  "r51": {
+   "net": 34.0
+  },
+  "r52": {
+   "net": 8.0
+  },
+  "r53": {
+   "net": 14.0
+  },
+  "r54": {
+   "net": 9.0
+  },
+  "r55": {
+   "net": 3.0
+  },
+  "r56": {
+   "net": 0.0
+  },
+  "r57": {
+   "net": 0.0
+  },
+  "r58": {
+   "net": 0.0
+  },
+  "r59": {
+   "net": 0.0
+  },
+  "r60": {
+   "net": 0.0
+  },
+  "r61": {
+   "net": 0.0
+  },
+  "r62": {
+   "net": 0.0
+  },
+  "r63": {
+   "net": 238.0
+  },
+  "r64": {
+   "net": 40.0
+  },
+  "r65": {
+   "net": 8.0
+  },
+  "r66": {
+   "net": 1.0
+  }
+ },
+ "published": {
+  "ssr": null,
+  "source": "Maeda 2016 S1C"
+ },
+ "notes": "Network, atom maps, fixed fluxes and initial fluxes: Maeda et al. 2016 sheet S1C (Toya 2010's model and fluxes). Forward/backward pairs merged into reversible reactions: r5/r6, r7/r8, r9/r10, r11/r12, r18/r19, r20/r21, r22/r23, r25/r26, r30/r31, r32/r33, r34/r35, r36/r37, r38/r39, r42/r43. MIDs and SDs: Garcia Martin et al. 2015 S1 Code, GAMSfiles/pgi23h (Toya's CE-TOF-MS MIDs of free intracellular metabolites, natural-abundance corrected: fitted without natural isotopes and without G-values). SD: the published SD of each isotopologue (0.001-0.021). Tracer purity 1, as in the GAMS inputs. Drains fixed at the strain's published values for every time point. The published fluxes, used as initial values, do not balance exactly (imbalances {'PGA': 6.0, 'CO2in': 16.0, 'Oxa': 2.0, 'aKG': 2.0, 'THFin': -1.6418}); INCA projects them onto the steady state.",
+ "g_values": false,
+ "natural_abundance_corrected": true
+}

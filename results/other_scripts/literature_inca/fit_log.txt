@@ -1,0 +1,210 @@
+gonzalez2017/aerobic_glucose lumped: SSR 120.5803 (verified 120.5803; start 23, perturbed)
+gonzalez2017/aerobic_glucose mechanistic: SSR 120.5326 (verified 120.5326; start 31, random)
+gonzalez2017/aerobic_xylose lumped: SSR 17.4235 (verified 17.4235; start 2, perturbed)
+gonzalez2017/aerobic_xylose mechanistic: SSR 17.2911 (verified 17.2911; start 36, random)
+gonzalez2017/anaerobic_glucose lumped: SSR 21.2647 (verified 21.2647; start 15, perturbed)
+gonzalez2017/anaerobic_glucose mechanistic: SSR 21.2310 (verified 21.2310; start 37, random)
+gonzalez2017/anaerobic_xylose lumped: SSR 128.8407 (verified 128.8407; start 49, random)
+gonzalez2017/anaerobic_xylose mechanistic: SSR 128.3641 (verified 128.3641; start 27, random)
+leighty2012/combined_u13c lumped: SSR 279.4060 (verified 279.4060; start 42, random)
+leighty2012/combined_u13c mechanistic: SSR 279.4060 (verified 279.4060; start 40, random)
+leighty2013/complete_mfa lumped: SSR 61.6765 (verified 61.6765; start 19, perturbed)
+leighty2013/complete_mfa mechanistic: SSR 60.6848 (verified 60.6848; start 3, perturbed)
+long2016/parallel_upper lumped: SSR 38.3916 (verified 38.3916; start 30, random)
+long2016/parallel_upper mechanistic: SSR 38.3916 (verified 38.3916; start 45, random)
+long2016/ptsg_glc_xyl lumped: SSR 21.2635 (verified 21.2635; start 36, random)
+long2016/ptsg_glc_xyl mechanistic: SSR 21.2635 (verified 21.2635; start 20, perturbed)
+long2016/wt_glc16 lumped: SSR 16.4830 (verified 16.4830; start 41, random)
+long2016/wt_glc16 mechanistic: SSR 14.3793 (verified 14.3793; start 13, perturbed)
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 12 workers.
+long2019/eda lumped: 50 starts on 12 workers
+long2019/eda lumped: SSR 26.8192 (verified 26.8192; start 13, perturbed)
+long2019/eda mechanistic: 50 starts on 12 workers
+long2019/eda mechanistic: SSR 25.6788 (verified 25.6788; start 49, random)
+long2019/edd lumped: 50 starts on 12 workers
+long2019/edd lumped: SSR 19.1468 (verified 19.1468; start 47, random)
+long2019/edd mechanistic: 50 starts on 12 workers
+long2019/edd mechanistic: SSR 19.0479 (verified 19.0479; start 46, random)
+long2019/fbab lumped: 50 starts on 12 workers
+long2019/fbab lumped: SSR 53.8654 (verified 53.8654; start 35, random)
+long2019/fbab mechanistic: 50 starts on 12 workers
+long2019/fbab mechanistic: SSR 53.2181 (verified 53.2181; start 29, random)
+long2019/fbp lumped: 50 starts on 12 workers
+long2019/fbp lumped: SSR 17.5933 (verified 17.5933; start 45, random)
+long2019/fbp mechanistic: 50 starts on 12 workers
+long2019/fbp mechanistic: SSR 17.5313 (verified 17.5313; start 45, random)
+long2019/glk lumped: 50 starts on 12 workers
+long2019/glk lumped: SSR 21.7145 (verified 21.7145; start 39, random)
+long2019/glk mechanistic: 50 starts on 12 workers
+long2019/glk mechanistic: SSR 21.7008 (verified 21.7008; start 46, random)
+long2019/gnd lumped: 50 starts on 12 workers
+long2019/gnd lumped: SSR 39.6205 (verified 39.6205; start 49, random)
+long2019/gnd mechanistic: 50 starts on 12 workers
+long2019/gnd mechanistic: SSR 39.4993 (verified 39.4993; start 15, perturbed)
+long2019/pfka lumped: 50 starts on 12 workers
+long2019/pfka lumped: SSR 67.4823 (verified 67.4823; start 4, perturbed)
+long2019/pfka mechanistic: 50 starts on 12 workers
+long2019/pfka mechanistic: SSR 67.4593 (verified 67.4593; start 17, perturbed)
+long2019/pfkb lumped: 50 starts on 12 workers
+long2019/pfkb lumped: SSR 23.6293 (verified 23.6293; start 36, random)
+long2019/pfkb mechanistic: 50 starts on 12 workers
+long2019/pfkb mechanistic: SSR 23.1896 (verified 23.1896; start 36, random)
+long2019/pgi lumped: 50 starts on 12 workers
+long2019/pgi lumped: SSR 11.4786 (verified 11.4786; start 11, perturbed)
+long2019/pgi mechanistic: 50 starts on 12 workers
+long2019/pgi mechanistic: SSR 11.4183 (verified 11.4183; start 32, random)
+long2019/pgl lumped: 50 starts on 12 workers
+long2019/pgl lumped: SSR 31.8717 (verified 31.8717; start 5, perturbed)
+long2019/pgl mechanistic: 50 starts on 12 workers
+long2019/pgl mechanistic: SSR 31.6976 (verified 31.6976; start 22, perturbed)
+long2019/pgm lumped: 50 starts on 12 workers
+long2019/pgm lumped: SSR 28.7669 (verified 28.7669; start 14, perturbed)
+long2019/pgm mechanistic: 50 starts on 12 workers
+long2019/pgm mechanistic: SSR 28.7669 (verified 28.7669; start 26, random)
+long2019/rpe lumped: 50 starts on 12 workers
+long2019/rpe lumped: SSR 57.7650 (verified 57.7650; start 29, random)
+long2019/rpe mechanistic: 50 starts on 12 workers
+long2019/rpe mechanistic: SSR 57.7649 (verified 57.7649; start 10, perturbed)
+long2019/rpib lumped: 50 starts on 12 workers
+long2019/rpib lumped: SSR 31.3054 (verified 31.3054; start 39, random)
+long2019/rpib mechanistic: 50 starts on 12 workers
+long2019/rpib mechanistic: SSR 31.3054 (verified 31.3054; start 1, perturbed)
+long2019/sgce lumped: 50 starts on 12 workers
+long2019/sgce lumped: SSR 31.2156 (verified 31.2156; start 36, random)
+long2019/sgce mechanistic: 50 starts on 12 workers
+long2019/sgce mechanistic: SSR 30.7507 (verified 30.7507; start 32, random)
+long2019/tala lumped: 50 starts on 12 workers
+long2019/tala lumped: SSR 28.9465 (verified 28.9465; start 42, random)
+long2019/tala mechanistic: 50 starts on 12 workers
+long2019/tala mechanistic: SSR 28.2638 (verified 28.2640; start 45, random)
+long2019/talb lumped: 50 starts on 12 workers
+long2019/talb lumped: SSR 30.1208 (verified 30.1208; start 47, random)
+long2019/talb mechanistic: 50 starts on 12 workers
+long2019/talb mechanistic: SSR 29.7907 (verified 29.7907; start 26, random)
+long2019/tkta lumped: 50 starts on 12 workers
+long2019/tkta lumped: SSR 63.8671 (verified 63.8671; start 37, random)
+long2019/tkta mechanistic: 50 starts on 12 workers
+long2019/tkta mechanistic: SSR 63.5202 (verified 63.5202; start 30, random)
+long2019/tktb lumped: 50 starts on 12 workers
+long2019/tktb lumped: SSR 32.0434 (verified 32.0434; start 27, random)
+long2019/tktb mechanistic: 50 starts on 12 workers
+long2019/tktb mechanistic: SSR 31.7262 (verified 31.7262; start 2, perturbed)
+long2019/tpia lumped: 50 starts on 12 workers
+long2019/tpia lumped: SSR 72.1479 (verified 72.1479; start 36, random)
+[Warning: LSQLIN did not converge. Maximum iterations exceeded.] 
+[> In mylsqlin
+In mod2stoich
+In long2019_tpia_mechanistic (line 733)
+In literature_inca_fit (line 96)] 
+long2019/tpia mechanistic: 50 starts on 12 workers
+[Warning: LSQLIN did not converge. Maximum iterations exceeded.] 
+[> In mylsqlin
+In mod2stoich
+In mod2mat
+In fit2mod
+In literature_inca_fit (line 139)] 
+[Warning: LSQLIN did not converge. Maximum iterations exceeded.] 
+[> In mylsqlin
+In mod2stoich
+In mod2mat
+In fit2mod
+In literature_inca_fit (line 143)] 
+long2019/tpia mechanistic: SSR 71.4059 (verified 71.4059; start 50, random)
+long2019/wt lumped: 50 starts on 12 workers
+long2019/wt lumped: SSR 21.7516 (verified 21.7516; start 4, perturbed)
+long2019/wt mechanistic: 50 starts on 12 workers
+long2019/wt mechanistic: SSR 21.7103 (verified 21.7103; start -2, lumped best fit, xch 1000)
+long2019/zwf lumped: 50 starts on 12 workers
+long2019/zwf lumped: SSR 48.9938 (verified 48.9938; start 37, random)
+long2019/zwf mechanistic: 50 starts on 12 workers
+long2019/zwf mechanistic: SSR 48.9193 (verified 48.9193; start 2, perturbed)
+toya2010/pgi_16h lumped: SSR 4464.3176 (verified 4464.3176; start 13, perturbed)
+toya2010/pgi_16h mechanistic: SSR 4460.4448 (verified 4460.4448; start 18, perturbed)
+toya2010/pgi_21h lumped: SSR 5071.5050 (verified 5071.5050; start 8, perturbed)
+toya2010/pgi_21h mechanistic: SSR 5054.5652 (verified 5054.5652; start 45, random)
+toya2010/pgi_23h lumped: SSR 528.4226 (verified 528.4226; start 27, random)
+toya2010/pgi_23h mechanistic: SSR 528.3576 (verified 528.3576; start -2, lumped best fit, xch 1000)
+toya2010/pyk_5h lumped: SSR 111.5366 (verified 111.5366; start 38, random)
+toya2010/pyk_5h mechanistic: SSR 77.8553 (verified 77.8553; start 36, random)
+toya2010/pyk_6h lumped: SSR 645.6778 (verified 645.6778; start 45, random)
+toya2010/pyk_6h mechanistic: SSR 353.2934 (verified 353.2934; start 20, perturbed)
+toya2010/pyk_7h lumped: SSR 492.1159 (verified 492.1159; start 26, random)
+toya2010/pyk_7h mechanistic: SSR 266.9068 (verified 266.9068; start 9, perturbed)
+         study                   fit                 variant        SSR_verified    dof    accepted    n_within_1
+    ________________    _____________________    _______________    ____________    ___    ________    __________
+
+    {'gonzalez2017'}    {'aerobic_glucose'  }    {'lumped'     }       120.58       174     true            2    
+    {'gonzalez2017'}    {'aerobic_glucose'  }    {'mechanistic'}       120.53       169     true            7    
+    {'gonzalez2017'}    {'aerobic_xylose'   }    {'lumped'     }       17.424       174     true           43    
+    {'gonzalez2017'}    {'aerobic_xylose'   }    {'mechanistic'}       17.291       169     true           31    
+    {'gonzalez2017'}    {'anaerobic_glucose'}    {'lumped'     }       21.265       177     true           36    
+    {'gonzalez2017'}    {'anaerobic_glucose'}    {'mechanistic'}       21.231       172     true           41    
+    {'gonzalez2017'}    {'anaerobic_xylose' }    {'lumped'     }       128.84       178     true           49    
+    {'gonzalez2017'}    {'anaerobic_xylose' }    {'mechanistic'}       128.36       173     true           52    
+    {'leighty2012' }    {'combined_u13c'    }    {'lumped'     }       279.41       481     true           18    
+    {'leighty2012' }    {'combined_u13c'    }    {'mechanistic'}       279.41       475     true           18    
+    {'leighty2013' }    {'complete_mfa'     }    {'lumped'     }       61.676       467     true           32    
+    {'leighty2013' }    {'complete_mfa'     }    {'mechanistic'}       60.685       461     true           39    
+    {'long2016'    }    {'parallel_upper'   }    {'lumped'     }       38.392        88     true           44    
+    {'long2016'    }    {'parallel_upper'   }    {'mechanistic'}       38.392        87     true           53    
+    {'long2016'    }    {'ptsg_glc_xyl'     }    {'lumped'     }       21.264        19     true           50    
+    {'long2016'    }    {'ptsg_glc_xyl'     }    {'mechanistic'}       21.264        18     true           52    
+    {'long2016'    }    {'wt_glc16'         }    {'lumped'     }       16.483        74     true           47    
+    {'long2016'    }    {'wt_glc16'         }    {'mechanistic'}       14.379        68     true           48    
+    {'long2019'    }    {'eda'              }    {'lumped'     }       26.819       168     true           43    
+    {'long2019'    }    {'eda'              }    {'mechanistic'}       25.679       162     true           20    
+    {'long2019'    }    {'edd'              }    {'lumped'     }       19.147       168     true           41    
+    {'long2019'    }    {'edd'              }    {'mechanistic'}       19.048       162     true           47    
+    {'long2019'    }    {'fbab'             }    {'lumped'     }       53.865       168     true           42    
+    {'long2019'    }    {'fbab'             }    {'mechanistic'}       53.218       162     true           45    
+    {'long2019'    }    {'fbp'              }    {'lumped'     }       17.593       168     true           42    
+    {'long2019'    }    {'fbp'              }    {'mechanistic'}       17.531       162     true           46    
+    {'long2019'    }    {'glk'              }    {'lumped'     }       21.715       168     true           44    
+    {'long2019'    }    {'glk'              }    {'mechanistic'}       21.701       162     true           48    
+    {'long2019'    }    {'gnd'              }    {'lumped'     }        39.62       168     true           45    
+    {'long2019'    }    {'gnd'              }    {'mechanistic'}       39.499       162     true           47    
+    {'long2019'    }    {'pfka'             }    {'lumped'     }       67.482       167     true           45    
+    {'long2019'    }    {'pfka'             }    {'mechanistic'}       67.459       161     true           46    
+    {'long2019'    }    {'pfkb'             }    {'lumped'     }       23.629       168     true           43    
+    {'long2019'    }    {'pfkb'             }    {'mechanistic'}        23.19       162     true           45    
+    {'long2019'    }    {'pgi'              }    {'lumped'     }       11.479       168     true           50    
+    {'long2019'    }    {'pgi'              }    {'mechanistic'}       11.418       162     true           52    
+    {'long2019'    }    {'pgl'              }    {'lumped'     }       31.872       168     true           42    
+    {'long2019'    }    {'pgl'              }    {'mechanistic'}       31.698       162     true           44    
+    {'long2019'    }    {'pgm'              }    {'lumped'     }       28.767       152     true           39    
+    {'long2019'    }    {'pgm'              }    {'mechanistic'}       28.767       146     true           44    
+    {'long2019'    }    {'rpe'              }    {'lumped'     }       57.765       164     true           46    
+    {'long2019'    }    {'rpe'              }    {'mechanistic'}       57.765       158     true           46    
+    {'long2019'    }    {'rpib'             }    {'lumped'     }       31.305       168     true           40    
+    {'long2019'    }    {'rpib'             }    {'mechanistic'}       31.305       162     true           48    
+    {'long2019'    }    {'sgce'             }    {'lumped'     }       31.216       168     true           43    
+    {'long2019'    }    {'sgce'             }    {'mechanistic'}       30.751       162     true           46    
+    {'long2019'    }    {'tala'             }    {'lumped'     }       28.947       168     true           45    
+    {'long2019'    }    {'tala'             }    {'mechanistic'}       28.264       162     true           46    
+    {'long2019'    }    {'talb'             }    {'lumped'     }       30.121       168     true           42    
+    {'long2019'    }    {'talb'             }    {'mechanistic'}       29.791       162     true           41    
+    {'long2019'    }    {'tkta'             }    {'lumped'     }       63.867       168     true           42    
+    {'long2019'    }    {'tkta'             }    {'mechanistic'}        63.52       162     true           42    
+    {'long2019'    }    {'tktb'             }    {'lumped'     }       32.043       168     true           40    
+    {'long2019'    }    {'tktb'             }    {'mechanistic'}       31.726       162     true           49    
+    {'long2019'    }    {'tpia'             }    {'lumped'     }       72.148       166     true           32    
+    {'long2019'    }    {'tpia'             }    {'mechanistic'}       71.406       160     true            7    
+    {'long2019'    }    {'wt'               }    {'lumped'     }       21.752       168     true           40    
+    {'long2019'    }    {'wt'               }    {'mechanistic'}        21.71       162     true           44    
+    {'long2019'    }    {'zwf'              }    {'lumped'     }       48.994       168     true           43    
+    {'long2019'    }    {'zwf'              }    {'mechanistic'}       48.919       162     true           46    
+    {'toya2010'    }    {'pgi_16h'          }    {'lumped'     }       4464.3        20     false          40    
+    {'toya2010'    }    {'pgi_16h'          }    {'mechanistic'}       4460.4        15     false          40    
+    {'toya2010'    }    {'pgi_21h'          }    {'lumped'     }       5071.5        20     false          45    
+    {'toya2010'    }    {'pgi_21h'          }    {'mechanistic'}       5054.6        15     false           2    
+    {'toya2010'    }    {'pgi_23h'          }    {'lumped'     }       528.42        20     false          49    
+    {'toya2010'    }    {'pgi_23h'          }    {'mechanistic'}       528.36        15     false          52    
+    {'toya2010'    }    {'pyk_5h'           }    {'lumped'     }       111.54        20     false          49    
+    {'toya2010'    }    {'pyk_5h'           }    {'mechanistic'}       77.855        15     false          41    
+    {'toya2010'    }    {'pyk_6h'           }    {'lumped'     }       645.68        20     false          47    
+    {'toya2010'    }    {'pyk_6h'           }    {'mechanistic'}       353.29        15     false          51    
+    {'toya2010'    }    {'pyk_7h'           }    {'lumped'     }       492.12        20     false          48    
+    {'toya2010'    }    {'pyk_7h'           }    {'mechanistic'}       266.91        15     false          52    
+
+Parallel pool using the 'Processes' profile is shutting down.
