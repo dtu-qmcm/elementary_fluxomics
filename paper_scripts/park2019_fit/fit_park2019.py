@@ -14,11 +14,13 @@ and each network variant:
   elementary  as lumped, with FBA -> FBA1 + FBA2 (enzyme-bound DHAP carbanion)
 The variants differ only in FBA. The run with the paper's own network (TKT/TAL lumped) as
 the reference is kept in results/paper_scripts/park2019_fit_paper_network/.
+The saved results predate the switch to the paper's SDs (2026-12-28): they were fitted with
+sd = max(replicate SD, 0.004).
 the script
   1. fits net and exchange fluxes to both tracer experiments at once ([1,2-13C2]- and
      [5-2H1]glucose MIDs plus the measured fluxes), from N_STARTS random feasible starts.
-     MIDs are weighted by max(replicate SD, 0.004) (see parse_park2019.py), not by the
-     paper's percentile-clipped variances. Each elementary fit gets one more start, from
+     MIDs are weighted by the paper's SDs, its percentile-clipped replicate variances (see
+     parse_park2019.py). Each elementary fit gets one more start, from
      the lumped best fit (FBA2 at equilibrium), so it is never worse than the lumped one
      (the lumped model is its FBA2 -> equilibrium limit). Each start runs SLSQP on the SSR scaled by its
      starting value, restarted from its own solution until the SSR stops improving

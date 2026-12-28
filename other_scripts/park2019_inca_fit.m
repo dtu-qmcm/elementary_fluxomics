@@ -3,14 +3,14 @@ function park2019_inca_fit()
 %
 % The models are written by other_scripts/park2019_to_inca.py
 % (models/park2019/inca/park2019_<condition>_<variant>.m, with the set-up of
-% paper_scripts/park2019_fit: both tracer experiments, sd = max(replicate SD, 0.004), the
+% paper_scripts/park2019_fit: both tracer experiments, the paper's SDs, the
 % measured fluxes and the paper's bounds). Each condition and variant gets:
 %   - one simulation at the freeflux best fit (sim_check.csv), to check the conversion;
 %   - one local fit from each of the N starts in park2019_<...>_starts.csv (random feasible
 %     points, as the freeflux fits draw them), one from the freeflux best fit, and for the
 %     elementary variant one from INCA's lumped best fit with FBA2 near equilibrium
 %     (exchange NEST_XCH, its bound), so it can do at least as well as the lumped one;
-%   - a final local fit from the best of them.
+%   - a final local fit from the best of them, kept only if it improves.
 % The starts run in parallel on N_WORKERS workers.
 %
 % Differences from the freeflux fits, from INCA:
@@ -43,7 +43,7 @@ function park2019_inca_fit()
 
 INCA_DIR = fullfile(getenv('HOME'), 'matlab_programs', 'inca2.5');
 CONDITIONS = {'ecoli_nh4', 'ecoli_arg', 'ecoli_nup', 'ecoli_plim', 'ecoli_pup', ...
-              'ecoli_anaer', 'ecoli_oup', 'ibmk_dmso', 'ibmk_olig', 'cacet', 'ccell'};
+              'ecoli_anaer', 'ecoli_oup'};     % E. coli only
 VARIANTS = {'lumped', 'elementary'};
 N_WORKERS = 12;
 NEST_XCH = 1e4 * (1 - 1e-9);     % FBA2 exchange flux in the nested start (its bound is 1e4)
@@ -95,6 +95,7 @@ for c = 1:numel(CONDITIONS)
         ssr = nan(1, k);
         secs = zeros(1, k);
         vals = cell(1, k);
+        fits = cell(1, k);
         fprintf('%s: %d starts on %d workers\n', name, k, N_WORKERS);
         parfor s = 1:k
             tic;
@@ -104,18 +105,17 @@ for c = 1:numel(CONDITIONS)
             ssr(s) = f.chi2;
             mf = fit2mod(mm, f);
             vals{s} = mf.rates.flx.val;
+            fits{s} = f;
             secs(s) = toc;
         end
 
-        % final local fit from the best start
+        % final local fit from the best start, kept only if it improves: restarting INCA
+        % resets the scaling factors and can end at a higher SSR
         [~, best] = min(ssr);
         mb = m;
         mb.rates.flx.val = vals{best};
         f = run_fit(mb);
-        if f.chi2 > ssr(best) + 1e-9
-            mb.rates.flx.val = V(best, :);
-            f = run_fit(mb);
-        end
+        if ~(f.chi2 <= ssr(best)), f = fits{best}; end
         mfit = fit2mod(m, f);
         if strcmp(variant, 'lumped'), lumped_fit = mfit; end
         fprintf('%s: best SSR %.4f (start %d, %s), final %.4f\n', name, ssr(best), ...

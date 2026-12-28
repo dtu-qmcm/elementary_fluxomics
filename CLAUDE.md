@@ -324,11 +324,17 @@ parallel [1,2-¹³C₂]- and [5-²H₁]glucose experiments.
   - Checks: `test_backward_release_of_species_on_both_sides` (analytic), `test_deuterium_conserved` (real networks); both fail without the patch.
     At the authors' saved C. acetobutylicum best fit (`cacet.mat`), with their leak fractions, every ¹³C and ²H MID matches their simulation to 1e-10.
 - **Natural abundance is switched off** (`natural_abundance_off()`), because the data are corrected.
-- **Weights are max(replicate SD, 0.004)**, not the paper's percentile-clipped variances
-  (user decision; `MIN_SD` in `parse_park2019.py`).
+- **Weights are the paper's SDs** (`sd_paper`, percentile-clipped replicate variances; user
+  decision 2026-12-28; `paper_variances` in `parse_park2019.py`).
+  - Only the INCA fits were rerun with them (user decision). **The saved freeflux fits in
+    `results/paper_scripts/park2019_fit/` still use max(replicate SD, 0.004)**; rerunning
+    `fit_park2019.py` would use the paper's SDs.
+  - The INCA fits with max(replicate SD, 0.004) are kept in `results/other_scripts/park2019_inca_sd_floor/`.
+  - The INCA analysis uses only the 7 E. coli conditions (user decision 2026-12-28). The iBMK and
+    Clostridia folders in `results/other_scripts/park2019_inca/` are not in its summary tables.
   - Pure replicate SDs reach ~1e-8 for near-zero isotopologues and dominate the fits.
   - That run is kept in `results/paper_scripts/park2019_fit_no_sd_floor/`.
-  - With the paper's own weights, the implementation reproduces the SI's best-fit MIDs and ΔG (checked for E. coli NH₄).
+  - With the paper's weights, the implementation reproduces the SI's best-fit MIDs and ΔG (checked for E. coli NH₄).
 - **No χ² test for the E. coli P/O-shift conditions.** They have only 30 isotopologues + 8
   fluxes for 44–45 parameters, so their dof is negative.
 - **Variants.** Both write the paper's TKT1/TKT2/TAL as the five EC2/EC3 half reactions (taking TKT/TAL's exchange bounds), as the repository's glycolysis models do, so they differ only in FBA.

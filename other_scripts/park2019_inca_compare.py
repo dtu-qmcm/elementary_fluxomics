@@ -15,12 +15,16 @@ Outputs, in results/other_scripts/park2019_inca/:
                                            fraction of each direction (PGI, RPI)
   <variant>/<condition>/fitted_dG.csv      dG of each reported quantity
   comparison.csv     per condition and variant: INCA SSR (with and without scaling factors),
-                     freeflux SSR, measurements, parameters, dof, the conversion check, and
-                     the elementary - lumped SSR drop of each
+                     SSR of the saved freeflux best fit evaluated with the current SDs (it
+                     was fitted with max(replicate SD, 0.004), so it is not a minimum),
+                     measurements, parameters, dof, the conversion check, and the lumped -
+                     elementary SSR drop of the INCA fits
   dG_comparison.csv  per condition, variant and quantity: INCA and freeflux dG
 """
 
+import multiprocessing as mp
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -31,19 +35,22 @@ PROJECT_DIR = SCRIPT_DIR.parent
 sys.path.insert(0, str(PROJECT_DIR / "paper_scripts" / "park2019_fit"))
 import park_model as pm  # noqa: E402
 
-CONDITIONS = list(pm.conditions())
+CONDITIONS = [c for c in pm.conditions() if c.startswith("ecoli_")]   # E. coli only
 VARIANTS = list(pm.VARIANTS)
 FREEFLUX_DIR = PROJECT_DIR / "results" / "paper_scripts" / "park2019_fit"
 INCA_DIR = PROJECT_DIR / "results" / "other_scripts" / "park2019_inca"
 MODEL_DIR = pm.MODEL_DIR / "inca"
+N_WORKERS = 12
 EXPERIMENTS = {"C13": "13C", "H2": "2H"}
 
 
 def conversion_check(condition, variant):
-    """Largest |INCA - freeflux| over all simulated isotopologues at the freeflux best fit."""
+    """Largest |INCA - freeflux| over all simulated isotopologues at the freeflux best fit, and
+    that fit's SSR with the current SDs."""
     P = pm.ParkProblem(condition, variant)
     theta = pd.read_csv(FREEFLUX_DIR / variant / condition / "best_theta.csv").value.to_numpy()
     sims = P.simulate(theta)
+    ssr = P.ssr(theta)
     P.close()
     s = pd.read_csv(INCA_DIR / variant / condition / "sim_check.csv")
     worst = 0.0
@@ -54,7 +61,7 @@ def conversion_check(condition, variant):
         if len(ref) != len(val):
             raise ValueError(f"{condition} {variant} {frag}: MID lengths differ")
         worst = max(worst, float(np.abs(ref - val).max()))
-    return worst
+    return worst, ssr
 
 
 def reaction_fluxes(condition, variant):
@@ -91,7 +98,16 @@ def quantities(fluxes, variant):
     return pd.DataFrame(out)
 
 
+def run_checks():
+    """{(condition, variant): conversion_check} of every fitted pair, in parallel."""
+    pairs = [(c, v) for c in CONDITIONS for v in VARIANTS
+             if (INCA_DIR / v / c / "fluxes.csv").exists()]
+    with ProcessPoolExecutor(N_WORKERS, mp_context=mp.get_context("spawn")) as pool:
+        return dict(zip(pairs, pool.map(conversion_check, *zip(*pairs))))
+
+
 def main():
+    checks = run_checks()
     summary = pd.read_csv(INCA_DIR / "summary.csv")
     ff = pd.read_csv(FREEFLUX_DIR / "ssr_summary.csv")
     comp, dgs = [], []
@@ -114,7 +130,8 @@ def main():
             leak = fl.set_index("reaction")
             comp.append(dict(
                 condition=condition, variant=variant,
-                SSR_inca=s.SSR, SSR_inca_unscaled=s.SSR_unscaled, SSR_freeflux=f.SSR,
+                SSR_inca=s.SSR, SSR_inca_unscaled=s.SSR_unscaled,
+                SSR_freeflux_current_sd=checks[condition, variant][1],
                 n_meas_inca=s.n_meas, n_meas_freeflux=f.n_meas,
                 n_params_inca=s.n_params, n_scaling=s.n_scaling, n_params_freeflux=f.n_params,
                 dof_inca=s.dof, dof_freeflux=f.dof,
@@ -124,9 +141,9 @@ def main():
                 leak_PGI_f=leak.loc["PGI", "leak_f"], leak_PGI_b=leak.loc["PGI", "leak_b"],
                 leak_RPI_f=leak.loc["RPI", "leak_f"], leak_RPI_b=leak.loc["RPI", "leak_b"],
                 leak_PGI_freeflux=f.leak_PGI, leak_RPI_freeflux=f.leak_RPI,
-                max_sim_diff=conversion_check(condition, variant)))
+                max_sim_diff=checks[condition, variant][0]))
     comp = pd.DataFrame(comp)
-    for col in ("SSR_inca", "SSR_inca_unscaled", "SSR_freeflux"):
+    for col in ("SSR_inca", "SSR_inca_unscaled"):
         w = comp.pivot(index="condition", columns="variant", values=col)
         drop = (w["lumped"] - w["elementary"]).rename(f"drop_{col}")
         comp = comp.merge(drop, left_on="condition", right_index=True, how="left")
@@ -136,8 +153,8 @@ def main():
     dgs.to_csv(INCA_DIR / "dG_comparison.csv", index=False)
 
     pd.set_option("display.width", 250)
-    cols = ["condition", "variant", "SSR_inca", "SSR_inca_unscaled", "SSR_freeflux",
-            "drop_SSR_inca", "drop_SSR_freeflux", "dof_inca", "dof_freeflux", "max_sim_diff"]
+    cols = ["condition", "variant", "SSR_inca", "SSR_inca_unscaled", "SSR_freeflux_current_sd",
+            "drop_SSR_inca", "dof_inca", "dof_freeflux", "max_sim_diff"]
     print(comp[cols].round(4).to_string(index=False))
     print(f"\nlargest |INCA - freeflux| at the freeflux best fit: {comp.max_sim_diff.max():.1e}")
 

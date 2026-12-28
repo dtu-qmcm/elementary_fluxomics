@@ -12,7 +12,7 @@ other_scripts/park2019_inca_fit.m fits them and park2019_inca_compare.py compare
 the freeflux ones. The set-up is read from park_model.ParkProblem, so the data, SDs, measured
 fluxes and bounds are those of the freeflux fits:
   - two experiments, C13 ([1,2-13C2]glucose, and glycogen from labelled glucose) and H2
-    ([5-2H1]glucose), each with its MIDs (mid.csv: mean, sd = max(replicate SD, 0.004));
+    ([5-2H1]glucose), each with its MIDs (mid.csv: mean, sd = the paper's);
   - the measured net fluxes (fluxes.csv) in experiment C13 only, so they are counted once;
   - no natural abundance and pure tracers (the data are corrected).
 
@@ -61,7 +61,7 @@ PROJECT_DIR = SCRIPT_DIR.parent
 sys.path.insert(0, str(PROJECT_DIR / "paper_scripts" / "park2019_fit"))
 import park_model as pm  # noqa: E402
 
-CONDITIONS = list(pm.conditions())
+CONDITIONS = [c for c in pm.conditions() if c.startswith("ecoli_")]   # E. coli only
 VARIANTS = list(pm.VARIANTS)
 FREEFLUX_DIR = PROJECT_DIR / "results" / "paper_scripts" / "park2019_fit"
 OUT_DIR = pm.MODEL_DIR / "inca"

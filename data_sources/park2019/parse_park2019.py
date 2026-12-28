@@ -26,12 +26,12 @@ Outputs, in models/park2019/:
   published/dG_ci_mat.csv               lub1/lub2 of the *.mat CI files, every level
   published/flux_ci_mat.csv             lb/ub of the *.mat CI files, every level
 
-SDs. The fits use sd = max(replicate SD, MIN_SD) with MIN_SD = 0.004 (0.4 mol%). sd_raw is
-the replicate SD (ddof = 1); sd_floored marks the isotopologues raised to MIN_SD. With 3-4
-replicates, near-zero isotopologues can have replicate SDs down to ~1e-8, and without a
-minimum they dominate every fit. The paper instead floored and capped the variances with
-percentiles (*_script.m, "account for low variance to avoid overfitting"); that value is
-kept only as sd_paper, to check this parse against the .mat files and the SI s.e. columns.
+SDs. The fits use the paper's SDs (sd = sd_paper): the replicate variances, floored and capped
+with percentiles as in *_script.m ("account for low variance to avoid overfitting"; see
+paper_variances). They are checked against the .mat files and the SI s.e. columns. sd_raw is
+the replicate SD (ddof = 1); sd_floored and sd_capped mark the isotopologues the paper's rule
+raised and lowered. The saved freeflux fits predate this
+(2026-12-28) and used max(replicate SD, 0.004).
 
 Kept isotopologues: M+0..M+nC for 13C, and M+0..M+1 for 2H. The 2H data come from a single
 deuterium, so M+2 and up are structural zeros of the correction, not measurements (the
@@ -112,9 +112,8 @@ CONDITIONS = {
 SHEETS = {"5D": ("2H", "__5H"), "1_2_13C": ("13C", "__12C")}
 TRACER_ELEMENT = {"13C": "C", "2H": "H"}
 MAX_2H_ISOTOPOLOGUE = 1
-MIN_SD = 0.004  # minimum SD of a fitted isotopologue (mole fraction)
 
-# Variance rule of the published fits (*_script.m), used only for sd_paper
+# Variance rule of the published fits (*_script.m), which gives the fitted SDs
 PAPER_ZERO_VAR = 0.01 ** 2
 PAPER_MIN_VAR = 0.004 ** 2
 PAPER_MAX_VAR = 0.035 ** 2
@@ -286,10 +285,11 @@ def parse_mids(cond, info, atoms):
                 sd_paper=float(np.sqrt(var_paper[sl][k])),
             ))
     mid = pd.DataFrame(rows)
-    mid["sd_floored"] = mid["sd_raw"] < MIN_SD
-    mid["sd"] = np.maximum(mid["sd_raw"], MIN_SD)
+    mid["sd"] = mid["sd_paper"]
+    mid["sd_floored"] = mid["sd_raw"] < mid["sd"]
+    mid["sd_capped"] = mid["sd_raw"] > mid["sd"]
     mid = mid[["tracer", "metabolite", "emu", "n_atoms", "isotopologue", "mean", "n", "sd",
-               "sd_floored", "sd_raw", "sd_paper", "source"]]
+               "sd_floored", "sd_capped", "sd_raw", "sd_paper", "source"]]
     return pd.DataFrame(rep_rows), mid, mat
 
 
@@ -529,7 +529,7 @@ def main():
         problems += check_against_si(cond, mid, mid_si)
         n13, n2 = (mid.tracer == "13C").sum(), (mid.tracer == "2H").sum()
         print(f"{cond:12s} {n13:3d} 13C + {n2:2d} 2H isotopologues "
-              f"({mid.sd_floored.sum()} floored SDs), {len(fluxes)} fluxes, {len(bounds)} bounds")
+              f"({mid.sd_floored.sum()} floored, {mid.sd_capped.sum()} capped SDs), {len(fluxes)} fluxes, {len(bounds)} bounds")
 
     unexplained = [(k, msg) for k, msg in problems if k not in SI_MISMATCH_OK]
     for k, msg in problems:

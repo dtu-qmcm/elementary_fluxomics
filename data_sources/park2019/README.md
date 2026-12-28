@@ -70,12 +70,12 @@ Quirks of the published files, recorded but not fixed:
 
 1. **Variances.** The paper replaced zero variances by 0.01² and clipped every variance to
    [max(p25, 0.004²), min(p75, 0.035²)] ("account for low variance to avoid overfitting").
-   **The fits here use max(replicate SD, 0.004)**: the replicate SD with a 0.4 mol%
-   minimum, and no percentile clipping or upper cap.
+   **`sd` = these SDs** since 2026-12-28, and the INCA fits use them. The saved freeflux fits
+   (`results/paper_scripts/park2019_fit/`) and `results/other_scripts/park2019_inca_sd_floor/`
+   used max(replicate SD, 0.004).
    - Without a minimum, near-zero isotopologues with replicate SDs down to ~1e-8 dominated every fit.
    - Examples: Clostridia DHAP M+3, and the E. coli P/O-shift FBP M+6, which [1,2-¹³C₂]glucose cannot produce.
    - That run is kept in `results/paper_scripts/park2019_fit_no_sd_floor/`.
-   - The clipped value is kept as `sd_paper`, only to check the parse.
 2. **`oup_script.m` loads `ec_nup`** (the N-upshift `.mat`) instead of `ec_oup`. The bug is
    in the uploaded script only. The SI's simulated O₂-upshift MIDs fit the O₂-upshift data
    (SSR 18.7 with the paper's SDs, 30 isotopologues), not the N-upshift data (SSR 460).

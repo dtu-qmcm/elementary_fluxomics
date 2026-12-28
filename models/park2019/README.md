@@ -68,9 +68,9 @@ checks the matrix against the paper's.
 
 - `mid.csv`: one row per fitted isotopologue.
   - `tracer` (`13C` or `2H`), `emu` (all atoms of the metabolite for that element), `isotopologue`, `mean`, `n` replicates.
-  - **`sd` = max(replicate SD, 0.004) is the SD used in the fits.** `sd_floored` marks the isotopologues raised to 0.004.
+  - **`sd` is the SD used in the fits: the paper's (= `sd_paper`).** `sd_floored` and `sd_capped` mark the isotopologues the paper's rule raised and lowered.
   - `sd_raw`: the unfloored replicate SD.
-  - `sd_paper`: the paper's clipped value, used only to check the parse.
+  - `sd_paper`: the paper's clipped value, checked against the `.mat` files.
   - `source`: `xlsx` or `mat` (C. cellulolyticum extras).
   - ¹³C keeps M+0…M+nC. ²H keeps M+0 and M+1; one deuterium cannot give more, so higher isotopologues are structural zeros.
 - `mid_replicates.csv`: the replicate values behind `mid.csv`.
