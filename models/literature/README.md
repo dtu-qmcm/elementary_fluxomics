@@ -75,8 +75,8 @@ counts.
   | Toya 2010 | published sd per isotopologue (0.001-0.021) | Garcia Martin 2015 `GCMSerr.txt` |
   | Park 2016 | max(replicate sd, 0.00599) per isotopologue | the authors' `ecoli_script.m`: replicate sd raised to sqrt(0.1 × mean replicate variance); equals Supplementary Data Set 1 |
 
-  Toya's 0.001 SDs carry 42-67% of the SSR in four of its six data sets (S7P M+3,
-  published as 0.000 +- 0.001, contributes up to 3035 alone).
+  Toya's 0.001 SDs carry 48-67% of the lumped SSR in four of its six data sets (S7P M+3,
+  published as 0.000 +- 0.001, contributes up to 2980 alone).
 
   The papers corrected the MIDs for natural isotopes and fitted the non-zero isotopologues
   (Crown 2015 states this; e.g. Leighty 2013 fitted 378 against 666 here). Here the raw MIDs
@@ -133,7 +133,10 @@ formula is not given, so it is left out. pgm: no G6P fragments, as in the paper.
 
 **Toya 2010.** Networks, atom maps, fixed drains and initial fluxes: Maeda 2016 sheets S1C
 (pgi) and S1D (pyk). Forward/backward pairs are merged into reversible reactions. MIDs and
-SDs: Garcia Martin 2015 S1 Code. Tracer purity 1, as in those files. Each time point is fitted
+SDs: Garcia Martin 2015 S1 Code. Succinate and fumarate are symmetric here (INCA `sym`), while
+the published atom maps keep one orientation (user decision 2026-12-29). The fits with the
+published maps are kept in `results/other_scripts/toya2010_inca_no_symmetry/`. Tracer purity 1,
+as in those files. Each time point is fitted
 on its own, with the strain's drains from Maeda.
 
 **Park 2016.** The authors' FluxML (`ecoli/ecoli.xml` of
@@ -193,10 +196,78 @@ cofactor balances. Known differences:
   the Table 1 yield (56 ± 1) fitted here, so the authors' flux constraints differ; the
   biomass and every biosynthetic flux are 28% higher here.
 - **Toya.** Maeda gives one flux map per strain, without intervals, and its net fluxes do not
-  balance; every Toya fit fails the χ² test.
+  balance; every Toya fit fails the χ² test. With symmetric succinate and fumarate the lumped
+  SSR falls slightly for pgi (4464 → 4432, 5072 → 5061, 528 → 525) and rises for pyk (112 → 119,
+  646 → 696, 492 → 534). ΔG(FBA) changes by at most 0.06 kJ/mol, and the lumped vs mechanistic
+  comparison keeps its outcome in every data set except pgi_21h, where ΔBIC stays near 0. The
+  mechanistic pgi_16h fit ends 0.8 above the lumped one, which it contains as a limit: read it
+  as no improvement. Fluxes around malate and pyruvate move most: in pgi_23h the oxidative TCA flux
+  (r17) goes from 0.2 to 42.5 and the glyoxylate shunt from 43 to about 1.
 - **Park 2016.** 10 of 29 lumped net fluxes lie in the published 95% intervals (5 of 29
   mechanistic), but the median difference is 0.02 (in units of glucose uptake 1.22; the
   largest is GAPDH, 2.08 against 2.12). The published intervals are narrow (±1-2%). Glucose
   uptake fits to 1.219 against 1.239 [1.228, 1.259], and the TCA and PEP carboxylase fluxes
   are 5-8% lower. INCA's per-MID scaling factors are a likely cause: at the fit, the SSR
   without them, with BPG and SBP left out, is 1896, above the authors' 1846.
+
+## CODE-MFA of Park 2016 (E. coli)
+
+`other_scripts/park2016_code_mfa.py`; method and assumptions in `other_scripts/code_mfa.py`, the
+three models in `park2016_setup.py`. `mechanistic` splits FBA, ICDH and ME into two steps and
+writes transketolase and transaldolase as half reactions; `mechanistic_lumped_ppp` keeps TKT1,
+TKT2 and TAL as single reactions. kJ/mol, 95% profile-likelihood intervals:
+
+| | aggregated | mechanistic_lumped_ppp | mechanistic | Published |
+|---|---|---|---|---|
+| SSR (629 data) | 1383.5 | 1351.2 | 1167.0 | |
+| Parameters | 62 | 65 | 67 | |
+| FBA | −1.73 [−1.83, −1.64] | −2.92 [−3.54, −2.42] | −2.96 [−3.58, −2.46] | −1.93 [−2.08, −1.90] |
+| TKT1 | −0.40 [−0.43, −0.38] | −0.40 [−0.42, −0.37] | −2.66 [−3.34, −2.25] | −0.39 [−0.42, −0.39] |
+| TKT2 | −1.54 [−1.82, −1.27] | −1.50 [−1.79, −1.23] | −0.90 [−1.26, −0.44] | −1.58 [−1.79, −1.44] |
+| TAL | −5.23 [−6.23, −4.58] | −5.19 [−6.17, −4.55] | −3.06 [−3.76, −2.70] | −5.25 [−5.91, −5.21] |
+
+Steps of the `mechanistic` model (each pair adds up to the reaction above):
+
+| Step | ΔG |
+|---|---|
+| fba_1 (GAP release) / fba_2 (DHAP release) | −2.04 [−2.19, −1.91] / −0.92 [−1.46, −0.49] |
+| tkt_x5p: X5P → GAP + E·C2 (shared by TKT1 and TKT2) | −0.40 [−0.45, −0.35] |
+| tkt_s7p: R5P + E·C2 → S7P | −2.26 [−2.93, −1.86] |
+| tkt_f6p: E4P + E·C2 → F6P | −0.50 [−0.82, −0.09] |
+| tal_s7p: S7P → E4P + E·C3 | −2.25 [−2.78, −1.97] |
+| tal_f6p: GAP + E·C3 → F6P | −0.81 [−1.08, −0.64] |
+
+- Half reactions: SSR −184.2 for 2 parameters (ΔBIC −171), mostly S7P (103), SBP (32) and GAM6P
+  (20). They are not nested in TKT1/TKT2/TAL (they add exchange such as F6P <-> E4P + C2), so only
+  AIC/BIC apply.
+- FBA, ICDH and ME steps: SSR −32.3 for 3 parameters (F test p = 0.004, ΔBIC −12.9), mostly FBP
+  and glycerol-3-P.
+- No model passes the χ² test (upper bound ~630).
+- Net directions: 17 of 29 follow from thermodynamics alone, the other 12 from the labelling. The
+  weakest is TKT2 in `mechanistic` (SSR +5.2 at zero net flux).
+- The data do not resolve the steps of ICDH and ME. ICDH's step 2 is at equilibrium (at its
+  exchange cap), with intervals covering almost any split; ME carries no flux (net flux at its
+  lower limit, 1e-5).
+- All fits end on the edge of the 95% ΔG'° ellipsoid.
+
+Sensitivity (`sensitivity.csv`): SSR, and FBA ΔG of `mechanistic`.
+
+| ΔG'° treatment | aggregated | mechanistic_lumped_ppp | mechanistic | FBA |
+|---|---|---|---|---|
+| multiTFA 95% ellipsoid (main) | 1383.5 | 1351.2 | 1167.0 | −2.96 |
+| multiTFA covariance as a Gaussian prior | 1417.8 | 1358.8 | 1176.2 | −3.27 |
+| independent 95% bounds (original CODE-MFA) | 1381.2 | 1351.3 | 1167.1 | −2.95 |
+| ellipsoid, M+0 included | 2072.9 | 1928.0 | 1683.4 | −3.39 |
+
+Validation:
+- The EMU simulator agrees with a brute-force isotopomer balance that shares no code with it (all
+  pools with flux, both networks, `tests/test_code_mfa_isotopomers.py`) and with INCA (< 1e-7).
+  Succinate and fumarate are symmetric (mirror-image isotopomers equal).
+- All 717 mean MIDs and SDs equal those recomputed from the authors' replicates.
+- Without thermodynamics, BPG and SBP, and with M+0, the aggregated model reaches SSR 1817.7
+  (published best fit 1846).
+- RT at 298.15 K instead of 310.15 K: mechanistic SSR 1166.9, FBA −2.84, TKT1 −2.55, TAL −2.94.
+- The 95% ellipsoid is joint, so a single ΔG'° may move by more than 1.96 SE (up to 6.3). The
+  independent-bounds row above limits each to 1.96 SE.
+- As in the authors' network, the succinate released by lysine and methionine synthesis and the
+  fumarate released by arginine and purine synthesis are not modelled.

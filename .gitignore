@@ -11,3 +11,6 @@ wheels/
 
 # Third-party code, fetched by data_sources/park2019/download_park2019.py
 data_sources/park2019/raw/GibbsIT/
+
+# Component-contribution parameters (69 MB), fetched by data_sources/literature/park2016_multitfa.py
+data_sources/literature/park2016/raw/cc_params.npz

@@ -390,6 +390,9 @@ assumption.
   weighted with each study's own error (`STUDY_MID_SD`: Long 2016 0.3 mol%, Toya its
   published SDs, the rest 0.4 mol%), with no floor (user decision; unlike Park 2019).
   Toya's MIDs are corrected and have no G-values.
+- **Toya 2010's succinate and fumarate are symmetric** (`TOYA_SYMMETRIC`), unlike in the published
+  atom maps (user decision 2026-12-29). The fits with the published maps are kept in
+  `results/other_scripts/toya2010_inca_no_symmetry/`.
 - **INCA quirks (important).**
   - The per-MID scaling factors INCA lists in `f.par` do not always belong to the MID of the
     same name, so the fit script re-simulates (`simulate(fit2mod(m, f))`) and uses
@@ -408,6 +411,40 @@ uv run python data_sources/literature/build_literature_models.py   # models/lite
 uv run python other_scripts/literature_to_inca.py                  # models/literature/<study>/inca/*.m + inca_problems.csv
 matlab -batch "addpath('other_scripts'); literature_inca_fit"  # results/other_scripts/literature_inca/ (12 workers; skips saved fits per variant unless REFIT)
 uv run python other_scripts/literature_inca_compare.py             # model_comparison.csv, dG_comparison.csv, flux_comparison{,_summary}.csv (fitted vs published net fluxes and 95% intervals), figures/model_comparison.png, figures/flux_comparison.png
+```
+
+### CODE-MFA of Park 2016 (`other_scripts/code_mfa.py`, `park2016_code_mfa.py`)
+
+A Python version of CODE-MFA (Stern et al. 2023, doi:10.1038/s41467-023-42824-z) for one
+compartment: net fluxes, concentrations and ΔG'° are fitted together to the MIDs and measured
+concentrations, and forward/backward fluxes follow from ΔG = ΔG'° + RT ln Q. It fits three
+models of Park 2016's E. coli data (`VARIANTS` in `park2016_setup.py`): `aggregated`,
+`mechanistic` (FBA, ICDH, ME in two steps, transketolase/transaldolase as half reactions), and
+`mechanistic_lumped_ppp` (the same with TKT1/TKT2/TAL as single reactions).
+
+- **Half reactions** (`HALF_REACTIONS`) are written in the net-flux direction, unlike the glycolysis
+  models' `X5P_EC2` etc., so ΔG(TKT1) = tkt_x5p + tkt_s7p, ΔG(TKT2) = tkt_x5p + tkt_f6p and
+  ΔG(TAL) = tal_s7p + tal_f6p. TKT1 and TKT2 share tkt_x5p. This model is not nested with the
+  other two: compare it by AIC/BIC only.
+- **Step energies (user requirement).** For each split reaction ΔG(step 1) + ΔG(step 2) =
+  ΔG(reaction), and both steps have its sign, so each is closer to equilibrium than the overall
+  reaction. This is built into the parametrisation and checked by `check_steps()`.
+- **ΔG'° covariance** is multiTFA's (`data_sources/literature/park2016_multitfa.py`, needs its own
+  Python 3.8 environment, see its docstring). ΔG'° stays in the 95% ellipsoid of the full
+  covariance (rank 27 of 29), instead of CODE-MFA's independent bounds.
+- **Only measured concentrations are data** (`park2016_concentrations.py`). Those marked * in SI
+  Table 5 were inferred by the authors from their lumped fit's ΔG.
+- M+0 is left out of the residuals, as in the authors' code. T = 310.15 K in RT; multiTFA's ΔG'°
+  are for 298.15 K, pH 7.7, I = 0.25 M.
+- The EMU simulator matches INCA's MIDs to < 1e-7 at INCA's fluxes.
+- Reactions without ΔG'° use v_f − v_b = net, v_f·v_b = xch² (smooth at net = 0).
+- Results: `results/other_scripts/park2016_code_mfa/`; discussion in `models/literature/README.md`.
+
+```bash
+uv run python data_sources/literature/park2016_concentrations.py  # thermo/concentrations.csv
+uv run python other_scripts/park2016_code_mfa.py       # three models, 95% intervals, sensitivities (~10 min, 12 workers)
+uv run python other_scripts/park2016_code_mfa_plot.py  # figures/
+uv run pytest tests/test_code_mfa.py tests/test_code_mfa_isotopomers.py  # ~1 min; the second checks the EMU simulator against a brute-force isotopomer balance
 ```
 
 ### Confidence Contours (`gibbs_confidence_contours.py`)
