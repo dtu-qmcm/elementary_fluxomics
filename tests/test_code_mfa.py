@@ -158,3 +158,58 @@ def test_profile_ends_are_not_solver_failures():
     for name, early in (("dG:akgdh", -61.42), ("dG:icdh_1", -25.39), ("dG:me_2", -36.64)):
         row, c = P.quantity(name)
         assert P.profile_start(x, x, row, early - 1.0 - c) is not None
+
+
+def test_saved_fit_reloads(problem):
+    """ps.load_fit gives the saved SSR whatever basis the linear algebra library returns."""
+    folder = ROOT / "results" / "other_scripts" / "park2016_code_mfa"
+    saved = pd.read_csv(folder / "fit_summary.csv").set_index("variant").SSR[problem.variant]
+    x = ps.load_fit(problem, folder / problem.variant)
+    assert problem.ssr(x) == pytest.approx(saved, abs=1e-3)
+
+
+def test_set_data(problem):
+    """An SD of inf leaves a value out; the predictions as data give SSR 0."""
+    data, sd = problem.data, problem.sd
+    x = start(problem)
+    r = np.asarray(problem.residual(x))
+    try:
+        out = sd.copy()
+        out[:5] = np.inf
+        problem.set_data(data, out)
+        assert problem.n_data == len(data) - 5
+        assert problem.ssr(x) == pytest.approx(r[5:] @ r[5:])
+        assert np.isfinite(problem.jacobian(x)).all()
+        problem.set_data(data, sd)
+        problem.set_data(problem.predictions(x), sd)
+        assert problem.ssr(x) < 1e-12
+    finally:
+        problem.set_data(data, sd)
+
+
+def test_aldolase_release_order():
+    """With a fast release step the order does not matter: both equal the single reaction."""
+    P, Q, A = (ps.build(v, FORWARD) for v in ("fba_only", "fba_only_dhap_first", "aggregated"))
+    x = start(P)
+    k = P.names.index("split_fba_1")
+    overall = -P.value(x, "dG:fba") / P.RT
+    mids = {}
+    for f in (0.5, 1 - 1e-7):                 # share of the energy in the first step
+        x[k] = f * overall
+        for name, M in (("gap_first", P), ("dhap_first", Q)):
+            assert M.names == P.names
+            y = x.copy()
+            y[M.i_u] = M.N.T @ (np.array([P.fluxes(x)[0][P.rix[r]] for r in M.rxns]) - M.v0)
+            mids[name, f] = np.concatenate([np.ravel(m) for m in M.simulate_mids(y)])
+    assert np.abs(mids["gap_first", 0.5] - mids["dhap_first", 0.5]).max() > 1e-4
+    vf_vb = np.exp(overall)
+    net, vf, vb = P.fluxes(x)
+    v = np.zeros(2 * len(A.rxns))
+    for i, r in enumerate(A.rxns):
+        if r == "fba":
+            v[i], v[len(A.rxns) + i] = net[P.rix["fba_1"]] * np.array([vf_vb, 1]) / (vf_vb - 1)
+        else:
+            v[i], v[len(A.rxns) + i] = vf[P.rix[r]], vb[P.rix[r]]
+    single = np.concatenate([np.ravel(m) for m in A.emu.simulate(jnp.asarray(v))])
+    np.testing.assert_allclose(mids["gap_first", 1 - 1e-7], single, atol=1e-5)
+    np.testing.assert_allclose(mids["dhap_first", 1 - 1e-7], single, atol=1e-5)

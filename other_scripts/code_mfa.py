@@ -445,21 +445,35 @@ class CodeMFA:
         self.data = np.concatenate([y, m_val, c_val])
         self.sd = np.concatenate([sd, m_sd, c_sd])
 
-        def residual(x):
+        def residual(x, data, w):
             net, vf, vb = self.fluxes(x, jnp)
             sim = jnp.concatenate([m.ravel() for m in
                                    self.emu.simulate(jnp.concatenate([vf, vb]))])
             lnc = jnp.stack([jax.scipy.special.logsumexp(x[p]) for p in pools])
-            parts = [(sim[idx] - y) / sd, (net[m_idx] - m_val) / m_sd, (lnc - c_val) / c_sd]
+            parts = [(jnp.concatenate([sim[idx], net[m_idx], lnc]) - data) * w]
             if gaussian:
                 parts.append(x[self.i_z])
             return jnp.concatenate(parts)
 
-        self.residual = jax.jit(residual)
-        jac = jax.jit(jax.jacfwd(residual))
-        self.jacobian = lambda x: np.asarray(jac(x))
+        res, jac = jax.jit(residual), jax.jit(jax.jacfwd(residual))
+        self.residual = lambda x: res(x, self.data, 1.0 / self.sd)
+        self.jacobian = lambda x: np.asarray(jac(x, self.data, 1.0 / self.sd))
         self.simulate_mids = jax.jit(lambda x: self.emu.simulate(
             jnp.concatenate(self.fluxes(x, jnp)[1:])))
+
+    def predictions(self, x):
+        """Fitted value of every entry of self.data (ln for the concentrations)."""
+        r = np.asarray(self.residual(x))[:len(self.data)]
+        if not np.isfinite(self.sd).all():
+            raise ValueError("predictions need finite SDs")
+        return self.data + r * self.sd
+
+    def set_data(self, data, sd):
+        """Replace the data without compiling again; an SD of inf leaves a value out."""
+        data, sd = np.asarray(data, float), np.asarray(sd, float)
+        if data.shape != self.data.shape or sd.shape != self.sd.shape or not (sd > 0).all():
+            raise ValueError("data and SDs must match self.labels, with positive SDs")
+        self.data, self.sd = data, sd
 
     def ssr(self, x):
         r = np.asarray(self.residual(x))
@@ -472,7 +486,7 @@ class CodeMFA:
 
     @property
     def n_data(self):
-        return sum(lab[0] != "dG0" for lab in self.labels)
+        return int(np.isfinite(self.sd).sum())
 
     @property
     def n_params(self):

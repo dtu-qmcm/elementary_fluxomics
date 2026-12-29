@@ -16,6 +16,9 @@ The step energies add up to the reaction's dG and all have its sign.
 mechanistic_lumped_ppp contains the aggregated model as a limit. The half reactions do not:
 through the shared C2 unit (and the bound C3 unit) they also exchange carbon between a sugar and
 its own fragment (F6P <-> E4P + C2) and between S7P and F6P, which TKT1, TKT2 and TAL cannot.
+
+TEST_VARIANTS switch the mechanisms on one at a time, and let aldolase release DHAP before GAP
+(FBA_DHAP_FIRST) instead of GAP before DHAP; park2016_robustness.py fits them.
 """
 
 import json
@@ -33,9 +36,24 @@ import code_mfa as cm                                                        # n
 MODEL_DIR = PROJECT_DIR / "models" / "literature" / "park2016"
 THERMO_DIR = MODEL_DIR / "thermo"
 
-# name -> (network of ecoli.json, transketolase/transaldolase as half reactions)
-VARIANTS = {"aggregated": ("lumped", False), "mechanistic_lumped_ppp": ("mechanistic", False),
-            "mechanistic": ("mechanistic", True)}
+ALL_SPLITS, TKT, TAL = ("fba", "icdh", "me"), ("tkt1", "tkt2"), ("tal",)
+# name -> (network of ecoli.json, reactions written as half reactions)
+VARIANTS = {"aggregated": ("lumped", ()), "mechanistic_lumped_ppp": ("mechanistic", ()),
+            "mechanistic": ("mechanistic", TKT + TAL)}
+# name -> (reactions split in two steps, half reactions, aldolase releases DHAP first)
+TEST_VARIANTS = {
+    "fba_only": (("fba",), (), False),
+    "icdh_only": (("icdh",), (), False),
+    "me_only": (("me",), (), False),
+    "fba_only_dhap_first": (("fba",), (), True),
+    "tkt_only": ((), TKT, False),
+    "tal_only": ((), TAL, False),
+    "tkt_tal_only": ((), TKT + TAL, False),
+    "fba_tkt_tal": (("fba",), TKT + TAL, False),
+    "fba_tkt_tal_dhap_first": (("fba",), TKT + TAL, True),
+}
+FBA_DHAP_FIRST = {"fba_1": "FBP (abcdef) <-> FBA_GAP (def) + DHAP (cba)",
+                  "fba_2": "FBA_GAP (abc) <-> GAP (abc)"}
 # written in the direction of the net flux; TKT_C2 and TAL_C3 are bound to the enzyme
 HALF_REACTIONS = {
     "tkt_x5p": "X5P (abcde) <-> GAP (cde) + TKT_C2 (ab)",
@@ -92,23 +110,36 @@ def load_concentrations():
 
 def build(variant, directions, dg0_mode="ellipsoid", fit_m0=False):
     p = load_problem()
-    name, halves = VARIANTS[variant]
-    network = p["networks"][name]
-    steps = {} if name == "lumped" else {
-        d["reaction"]: (f"{d['reaction']}_1", f"{d['reaction']}_2") for d in p["decompositions"]}
-    lumped = p["bounds"]["lumped"]
-    bounds = {k: dict(v) for k, v in lumped.items()}
+    if variant in VARIANTS:
+        name, halves = VARIANTS[variant]
+        splits, dhap_first = (() if name == "lumped" else ALL_SPLITS), False
+        network = p["networks"][name]
+    else:
+        splits, halves, dhap_first = TEST_VARIANTS[variant]
+        network = p["networks"]["lumped"]
+        two_step = {r["id"]: r for r in p["networks"]["mechanistic"]}
+        network = [r for r in network if r["id"] not in splits] + [
+            two_step[f"{o}_{k}"] for o in splits for k in (1, 2)]
+    if dhap_first:
+        network = [dict(r, equation=FBA_DHAP_FIRST.get(r["id"], r["equation"])) for r in network]
+    steps = {d["reaction"]: (f"{d['reaction']}_1", f"{d['reaction']}_2")
+             for d in p["decompositions"] if d["reaction"] in splits}
+    assert set(steps) == set(splits)
+    bounds = {k: dict(v) for k, v in p["bounds"]["lumped"].items()}
     for overall, (first, second) in steps.items():
         b = bounds.pop(overall)
         bounds[first] = dict(b)
         bounds[second] = dict(b, xch=XCH_RELEASE)
     if halves:
-        for overall in HALF_STEPS:
+        half_steps = {o: HALF_STEPS[o] for o in HALF_STEPS if o in halves}
+        used = {s for pair in half_steps.values() for s in pair}
+        for overall in half_steps:
             assert "net" not in bounds.pop(overall)
-        network = [r for r in network if r["id"] not in HALF_STEPS] + [
-            dict(id=r, equation=eq, reversible=True) for r, eq in HALF_REACTIONS.items()]
-        bounds.update({r: {"xch": XCH_RELEASE} for r in HALF_REACTIONS})
-        steps.update(HALF_STEPS)
+        network = [r for r in network if r["id"] not in half_steps] + [
+            dict(id=r, equation=eq, reversible=True) for r, eq in HALF_REACTIONS.items()
+            if r in used]
+        bounds.update({r: {"xch": XCH_RELEASE} for r in HALF_REACTIONS if r in used})
+        steps.update(half_steps)
     for r in network:
         if r["reversible"]:
             bounds.setdefault(r["id"], {}).setdefault("xch", XCH_DEFAULT)
@@ -120,3 +151,18 @@ def build(variant, directions, dg0_mode="ellipsoid", fit_m0=False):
     return cm.CodeMFA(network, inputs, mids, p["fixed"], measured, bounds, [CO2_RELEASE],
                       load_thermo(), load_concentrations(), steps, directions, TEMPERATURE,
                       dg0_mode, fit_m0=fit_m0)
+
+
+def load_fit(P, folder):
+    """The saved best fit as x of P. The bases of the net fluxes and of dG0' in x depend on the
+    linear algebra library and its number of threads, so both are rebuilt from the saved net
+    fluxes and dG0'; best_x.csv alone is only valid in the environment that wrote it."""
+    saved = pd.read_csv(folder / "best_x.csv")
+    if list(saved.parameter) != P.names:
+        raise ValueError(f"{folder}: other parameters than the model's")
+    x = saved.value.to_numpy().copy()
+    net = pd.read_csv(folder / "fluxes.csv").set_index("reaction").net.loc[P.rxns].to_numpy()
+    dg0 = pd.read_csv(folder / "dG0.csv").set_index("reaction").loc[P.t_rxns]
+    x[P.i_u] = P.N.T @ (net - P.v0)
+    x[P.i_z] = np.linalg.lstsq(P.L, (dg0.dG0_fit - dg0.dG0_multitfa).to_numpy(), rcond=None)[0]
+    return x
