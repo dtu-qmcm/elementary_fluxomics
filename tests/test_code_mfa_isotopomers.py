@@ -1,4 +1,4 @@
-"""The EMU simulator of code_mfa.py against a brute-force isotopomer balance.
+"""The EMU simulator of emu.py against a brute-force isotopomer balance.
 
 The check shares no code with the simulator: it parses the equations itself and iterates the
 balance of every isotopomer of every pool (fractions of all 2^n labelling patterns). It covers
@@ -16,7 +16,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "other_scripts"))
+sys.path.insert(0, str(ROOT / "model_fits" / "park2016_concentrations"))
 import park2016_setup as ps                                                  # noqa: E402
 
 LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"

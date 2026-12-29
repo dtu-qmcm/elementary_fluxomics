@@ -1,6 +1,6 @@
 function m = park2019_ecoli_oup_lumped()
 % PARK2019_ECOLI_OUP_LUMPED Park et al. (2019), ecoli_oup, lumped network, as an INCA 2.5 model.
-% Written by other_scripts/park2019_to_inca.py; see its docstring. Fluxes are set to the
+% Written by model_fits/fluxomics/park2019_to_inca.py; see its docstring. Fluxes are set to the
 % freeflux best fit (results/paper_scripts/park2019_fit); bounds and roles of every flux
 % are in park2019_ecoli_oup_lumped_fluxes.csv.
 

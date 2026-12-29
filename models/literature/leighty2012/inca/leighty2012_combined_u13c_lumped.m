@@ -1,6 +1,6 @@
 function m = leighty2012_combined_u13c_lumped()
 % LEIGHTY2012_COMBINED_U13C_LUMPED INCA 2.5 model: Leighty & Antoniewicz 2012, combined 20-80% [U-13C]glucose, lumped network.
-% Written by other_scripts/literature_to_inca.py from models/literature/leighty2012/combined_u13c.json; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py from models/literature/leighty2012/combined_u13c.json; do not edit by hand.
 
 % reactions (g<K>_<met>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...

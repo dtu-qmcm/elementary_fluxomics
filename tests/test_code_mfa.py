@@ -1,4 +1,4 @@
-"""Checks of the CODE-MFA framework (other_scripts/code_mfa.py) on the Park 2016 E. coli models."""
+"""Checks of the CODE-MFA framework (model_fits/park2016_concentrations/) on the Park 2016 E. coli models."""
 
 import sys
 from pathlib import Path
@@ -9,11 +9,13 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "other_scripts"))
+sys.path.insert(0, str(ROOT / "model_fits" / "park2016_concentrations"))
 import code_mfa as cm                                                        # noqa: E402
 import park2016_setup as ps                                                  # noqa: E402
+from direction_milp import DirectionMILP                                     # noqa: E402
+from emu import parse_equation                                               # noqa: E402
 
-INCA = ROOT / "results" / "other_scripts" / "literature_inca" / "park2016" / "ecoli"
+INCA = ROOT / "results" / "model_fits" / "literature_inca" / "park2016" / "ecoli"
 FORWARD = {r: 1 for r in ps.load_thermo()["reactions"]}
 
 
@@ -110,7 +112,7 @@ def test_half_reactions_compose_to_the_overall_reactions():
         """{(product, position): (substrate, position)} through the bound pool."""
         links = {}
         for eq in equations:
-            subs, prods = cm.parse_equation(eq)
+            subs, prods = parse_equation(eq)
             where = {a: (p, i) for p, (order,) in subs for i, a in enumerate(order)}
             links.update({(p, i): where[a] for p, (order,) in prods for i, a in enumerate(order)})
         bound = ("TKT_C2", "TAL_C3")
@@ -141,7 +143,7 @@ def test_aggregated_is_the_limit_of_the_mechanistic_model():
 def test_direction_milp():
     """Thermodynamics fixes glycolysis forward and leaves the reversible reactions open."""
     P = ps.build("aggregated", {})
-    milp = cm.DirectionMILP(P)
+    milp = DirectionMILP(P)
     both = {r: (milp.feasible(r, 1, cm.NET_MIN), milp.feasible(r, -1, cm.NET_MIN))
             for r in ("fba", "pfk", "mdh", "rpe")}
     assert both["fba"] == both["pfk"] == (True, False)
@@ -153,7 +155,7 @@ def test_direction_milp():
 def test_profile_ends_are_not_solver_failures():
     """These lower ends once stopped where the projection failed numerically, 2-5 kJ/mol early."""
     P = ps.build("mechanistic_lumped_ppp", FORWARD)
-    out = ROOT / "results" / "other_scripts" / "park2016_code_mfa" / "mechanistic_lumped_ppp"
+    out = ps.RESULTS_DIR / "mechanistic_lumped_ppp"
     x = pd.read_csv(out / "best_x.csv").value.to_numpy()
     for name, early in (("dG:akgdh", -61.42), ("dG:icdh_1", -25.39), ("dG:me_2", -36.64)):
         row, c = P.quantity(name)
@@ -162,7 +164,7 @@ def test_profile_ends_are_not_solver_failures():
 
 def test_saved_fit_reloads(problem):
     """ps.load_fit gives the saved SSR whatever basis the linear algebra library returns."""
-    folder = ROOT / "results" / "other_scripts" / "park2016_code_mfa"
+    folder = ps.RESULTS_DIR
     saved = pd.read_csv(folder / "fit_summary.csv").set_index("variant").SSR[problem.variant]
     x = ps.load_fit(problem, folder / problem.variant)
     assert problem.ssr(x) == pytest.approx(saved, abs=1e-3)

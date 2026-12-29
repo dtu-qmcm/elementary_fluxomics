@@ -1,7 +1,7 @@
 function m = crown2015_reversible_me()
 % CROWN2015_REVERSIBLE_ME INCA 2.5 model of Crown, Long & Antoniewicz (2015) Metab Eng
 % 28:151, reversible_me network (reactions_reversible_me.tsv), with the 14 parallel glucose tracer experiments.
-% Written by other_scripts/crown2015_to_inca.py; do not edit by hand.
+% Written by model_fits/fluxomics/crown2015_to_inca.py; do not edit by hand.
 
 % reactions (Table S1; g<K>_<aa>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...

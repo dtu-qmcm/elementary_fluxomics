@@ -1,6 +1,6 @@
 function m = toya2010_pyk_7h_mechanistic()
 % TOYA2010_PYK_7H_MECHANISTIC INCA 2.5 model: Toya et al. 2010, pyk7h, mechanistic network.
-% Written by other_scripts/literature_to_inca.py from models/literature/toya2010/pyk_7h.json; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py from models/literature/toya2010/pyk_7h.json; do not edit by hand.
 
 % reactions (g<K>_<met>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...

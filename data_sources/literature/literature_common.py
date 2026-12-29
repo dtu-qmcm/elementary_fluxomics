@@ -1,7 +1,7 @@
 """
 Shared pieces of build_literature_models.py: reading the supplementary files, parsing the
 Antoniewicz-lab reaction notation, GC-MS fragments, and the problem specification that
-other_scripts/literature_to_inca.py turns into INCA models.
+model_fits/fluxomics/literature_to_inca.py turns into INCA models.
 
 Reaction notation (Metran/INCA style, as printed in the supplements):
     Gluc.ext (abcdef) + PEP (ghi) -> G6P (abcdef) + Pyr (ghi)

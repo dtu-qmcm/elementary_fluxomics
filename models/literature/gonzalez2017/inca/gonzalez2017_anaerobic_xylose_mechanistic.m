@@ -1,6 +1,6 @@
 function m = gonzalez2017_anaerobic_xylose_mechanistic()
 % GONZALEZ2017_ANAEROBIC_XYLOSE_MECHANISTIC INCA 2.5 model: Gonzalez et al. 2017, anaerobic xylose, mechanistic network.
-% Written by other_scripts/literature_to_inca.py from models/literature/gonzalez2017/anaerobic_xylose.json; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py from models/literature/gonzalez2017/anaerobic_xylose.json; do not edit by hand.
 
 % reactions (g<K>_<met>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...

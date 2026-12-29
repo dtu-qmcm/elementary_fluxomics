@@ -1,6 +1,6 @@
 function m = toya2010_pgi_23h_lumped()
 % TOYA2010_PGI_23H_LUMPED INCA 2.5 model: Toya et al. 2010, pgi23h, lumped network.
-% Written by other_scripts/literature_to_inca.py from models/literature/toya2010/pgi_23h.json; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py from models/literature/toya2010/pgi_23h.json; do not edit by hand.
 
 % reactions (g<K>_<met>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...

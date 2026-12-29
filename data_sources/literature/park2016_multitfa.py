@@ -12,7 +12,7 @@ V (shipped with multiTFA). The reaction energies then have
 
 so reactions that share compounds (ATP/ADP, NAD/NADH, GAP ...) have correlated errors. The
 script builds a multiTFA model (tmodel) of the reactions below at Park's E. coli conditions
-(pH 7.7, I = 0.25 M) and exports these numbers; other_scripts/park2016_code_mfa.py uses them.
+(pH 7.7, I = 0.25 M) and exports these numbers; model_fits/park2016_concentrations/park2016_code_mfa.py uses them.
 
 multiTFA 0.1.2 needs Python 3.8 and reads the component-contribution parameters from Quilt,
 which no longer serves them. The script takes them from Zenodo instead, 10.5281/zenodo.4013789,

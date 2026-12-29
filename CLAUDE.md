@@ -11,11 +11,18 @@ This repository contains ¹³C metabolic flux analysis (¹³C-MFA) simulations u
 
 ## Repository Layout
 
-Scripts are split into the eight sets behind the paper (`paper_scripts/`) and everything
-else (`other_scripts/`). Outputs follow the same split: `results/paper_scripts/<set>/` and
-`results/other_scripts/`. Figures a script writes go to a `figures/` subfolder next to its
-results. The top-level `figures/` holds only the hand-assembled (Inkscape) paper figures.
-See `paper_scripts/README.md` for the full map.
+Three script folders, each with its results in `results/<folder>/`:
+
+- `model_fits/`: the fits of published data and the comparison between the aggregated and the
+  mechanistic models, i.e. what the user works with (see `model_fits/README.md`):
+  `fluxomics/` (INCA fits to labelling and flux data), `park2016_concentrations/` (CODE-MFA of
+  Park 2016) and `model_comparison/`. Shared code is in `common/` (`inca_writer.py`, MATLAB package
+  `+incafit`) and `model_comparison/+powertest`. Results: `results/model_fits/<name>/`.
+- `paper_scripts/`: the eight sets behind the paper (map: `paper_scripts/README.md`).
+- `other_scripts/`: everything else, flat.
+
+Figures a script writes go to a `figures/` subfolder next to its results. The top-level `figures/`
+holds only the hand-assembled (Inkscape) paper figures.
 
 | `paper_scripts/` set | Scripts | Results (`results/paper_scripts/...`) |
 |---|---|---|
@@ -331,7 +338,7 @@ parallel [1,2-¹³C₂]- and [5-²H₁]glucose experiments.
     `fit_park2019.py` would use the paper's SDs.
   - The INCA fits with max(replicate SD, 0.004) are kept in `results/other_scripts/park2019_inca_sd_floor/`.
   - The INCA analysis uses only the 7 E. coli conditions (user decision 2026-12-28). The iBMK and
-    Clostridia folders in `results/other_scripts/park2019_inca/` are not in its summary tables.
+    Clostridia folders in `results/model_fits/park2019_inca/` are not in its summary tables.
   - Pure replicate SDs reach ~1e-8 for near-zero isotopologues and dominate the fits.
   - That run is kept in `results/paper_scripts/park2019_fit_no_sd_floor/`.
   - With the paper's weights, the implementation reproduces the SI's best-fit MIDs and ΔG (checked for E. coli NH₄).
@@ -395,7 +402,7 @@ assumption.
   `results/other_scripts/toya2010_inca_no_symmetry/`.
 - **INCA quirks (important).**
   - The per-MID scaling factors INCA lists in `f.par` do not always belong to the MID of the
-    same name, so the fit script re-simulates (`simulate(fit2mod(m, f))`) and uses
+    same name, so the fit script re-simulates (`incafit.simulated_mids`) and uses
     least-squares scaling factors (`SSR_verified`, `mid_fit.csv`).
   - Restarting `estimate` from `fit2mod(m, f)` can end far above the saved SSR (fresh
     scaling factors). Final fits are therefore kept only if they improve, and the
@@ -408,31 +415,31 @@ assumption.
 ```bash
 uv run python data_sources/literature/download_supplements.py      # Elsevier + PMC open-access supplements
 uv run python data_sources/literature/build_literature_models.py   # models/literature/<study>/<fit>.json
-uv run python other_scripts/literature_to_inca.py                  # models/literature/<study>/inca/*.m + inca_problems.csv
-matlab -batch "addpath('other_scripts'); literature_inca_fit"  # results/other_scripts/literature_inca/ (12 workers; skips saved fits per variant unless REFIT)
-uv run python other_scripts/literature_inca_compare.py             # model_comparison.csv, dG_comparison.csv, flux_comparison{,_summary}.csv (fitted vs published net fluxes and 95% intervals), figures/model_comparison.png, figures/flux_comparison.png
+uv run python model_fits/fluxomics/literature_to_inca.py                  # models/literature/<study>/inca/*.m + inca_problems.csv
+matlab -batch "addpath('model_fits/fluxomics'); literature_inca_fit"  # results/model_fits/literature_inca/ (12 workers; skips saved fits per variant unless REFIT)
+uv run python model_fits/model_comparison/literature_inca_compare.py             # model_comparison.csv, dG_comparison.csv, flux_comparison{,_summary}.csv (fitted vs published net fluxes and 95% intervals), figures/model_comparison.png, figures/flux_comparison.png
 ```
 
-### Power of the Literature Fits (`other_scripts/literature_power*`)
+### Power of the Literature Fits (`model_fits/model_comparison/literature_power*`)
 
 Simulates data with the FBA/ICDH/malic-enzyme steps in each of the 30 literature fits without a gain
 and fits the lumped network (INCA). 29 of 30 could not have shown steps of Crown's strength. The
 signal, Crown's included, comes only from malic enzyme (MaeA); the FBA steps are invisible in these
 data. Crown's INCA refits agree: MaeA in two steps alone gives the full gain (SSR 573.2 to 523.8), a
-reversible single-step malic enzyme almost none (568.7). Results: `results/other_scripts/literature_power/`; discussion in `models/literature/README.md`.
+reversible single-step malic enzyme almost none (568.7). Results: `results/model_fits/literature_power/`; discussion in `models/literature/README.md`.
 
-- Shared code: `power_common.m`. Reverse ICDH/malic-enzyme steps written as their own reactions take
-  CO2 from `CO2.int`, so changing them must also scale its supply (`co2_supply`); every simulated
-  truth is checked for balance.
+- Shared code: `+powertest/`. Reverse ICDH/malic-enzyme steps written as their own reactions take
+  CO2 from `CO2.int`, so changing them must also scale its supply (`co2_supply.m`); every simulated
+  truth is checked for balance (`set_steps.m`).
 
 ```bash
-matlab -batch "addpath('other_scripts'); literature_power_screen"   # noise-free signal (~40 min, 12 workers)
-matlab -batch "addpath('other_scripts'); literature_power_noise"    # noisy data for six cases
-matlab -batch "addpath('other_scripts'); literature_power_enzymes"  # one enzyme at a time
-uv run python other_scripts/literature_power.py                     # power.csv, noise_summary.csv
+matlab -batch "addpath('model_fits/model_comparison'); literature_power_screen"   # noise-free signal (~40 min, 12 workers)
+matlab -batch "addpath('model_fits/model_comparison'); literature_power_noise"    # noisy data for six cases
+matlab -batch "addpath('model_fits/model_comparison'); literature_power_enzymes"  # one enzyme at a time
+uv run python model_fits/model_comparison/literature_power.py                     # power.csv, noise_summary.csv
 ```
 
-### CODE-MFA of Park 2016 (`other_scripts/code_mfa.py`, `park2016_code_mfa.py`)
+### CODE-MFA of Park 2016 (`model_fits/park2016_concentrations/`)
 
 A Python version of CODE-MFA (Stern et al. 2023, doi:10.1038/s41467-023-42824-z) for one
 compartment: net fluxes, concentrations and ΔG'° are fitted together to the MIDs and measured
@@ -464,13 +471,13 @@ models of Park 2016's E. coli data (`VARIANTS` in `park2016_setup.py`): `aggrega
   does not apply (SDs from 2-4 replicates); use the bootstrap ranges in the README.
 - `best_x.csv` is only valid with the linear algebra setup that wrote it: reload fits with
   `ps.load_fit`. `P.set_data` swaps data and SDs without recompiling (SD inf = left out).
-- Results: `results/other_scripts/park2016_code_mfa/`; discussion in `models/literature/README.md`.
+- Results: `results/model_fits/park2016_code_mfa/`; discussion in `models/literature/README.md`.
 
 ```bash
 uv run python data_sources/literature/park2016_concentrations.py  # thermo/concentrations.csv
-uv run python other_scripts/park2016_code_mfa.py       # three models, 95% intervals, sensitivities (~10 min, 12 workers)
-uv run python other_scripts/park2016_code_mfa_plot.py  # figures/
-uv run python other_scripts/park2016_robustness.py     # single mechanisms, leave-one-out, SDs, bootstrap (~12 min, 12 workers)
+uv run python model_fits/park2016_concentrations/park2016_code_mfa.py       # three models, 95% intervals, sensitivities (~10 min, 12 workers)
+uv run python model_fits/park2016_concentrations/park2016_code_mfa_plot.py  # figures/
+uv run python model_fits/park2016_concentrations/park2016_robustness.py     # single mechanisms, leave-one-out, SDs, bootstrap (~12 min, 12 workers)
 uv run pytest tests/test_code_mfa.py tests/test_code_mfa_isotopomers.py  # ~1 min; the second checks the EMU simulator against a brute-force isotopomer balance
 ```
 

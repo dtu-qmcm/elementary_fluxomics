@@ -1,6 +1,6 @@
 function m = long2019_sgce_lumped()
 % LONG2019_SGCE_LUMPED INCA 2.5 model: Long & Antoniewicz 2019, sgcE, lumped network.
-% Written by other_scripts/literature_to_inca.py from models/literature/long2019/sgce.json; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py from models/literature/long2019/sgce.json; do not edit by hand.
 
 % reactions (g<K>_<met>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...

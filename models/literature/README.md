@@ -25,9 +25,9 @@ not comparable with the SSRs here.
 ```bash
 uv run python data_sources/literature/download_supplements.py      # supplements -> data_sources/literature/<study>/raw/
 uv run python data_sources/literature/build_literature_models.py   # problems -> models/literature/<study>/<fit>.json
-uv run python other_scripts/literature_to_inca.py                  # INCA models -> models/literature/<study>/inca/
-matlab -batch "addpath('other_scripts'); literature_inca_fit"    # fits -> results/other_scripts/literature_inca/
-uv run python other_scripts/literature_inca_compare.py             # model/dG/flux comparison CSVs, figures
+uv run python model_fits/fluxomics/literature_to_inca.py                  # INCA models -> models/literature/<study>/inca/
+matlab -batch "addpath('model_fits/fluxomics'); literature_inca_fit"    # fits -> results/model_fits/literature_inca/
+uv run python model_fits/model_comparison/literature_inca_compare.py             # model/dG/flux comparison CSVs, figures
 ```
 
 Each problem file holds both networks, the experiments (tracers and MIDs), fixed and
@@ -213,7 +213,7 @@ cofactor balances. Known differences:
 ## Power: could these experiments show the elementary steps?
 
 The 30 fits of Gonzalez, Leighty, Long 2016 and Long 2019 show no gain from the FBA, ICDH and
-malic-enzyme steps. `other_scripts/literature_power_screen.m` simulates data with these steps from
+malic-enzyme steps. `model_fits/model_comparison/literature_power_screen.m` simulates data with these steps from
 each study's own fluxes, tracers, fragments and SDs, and fits the published (lumped) network; the
 SSR it cannot remove, lambda, is the signal of the mechanism. Transketolase and transaldolase are
 half reactions in both networks. Step energies: `crown` (Crown 2015's INCA fit: FBA -1.0/-3.0, ICDH
@@ -235,7 +235,7 @@ from equilibrium), `strong` (-0.5 each). `literature_power.py` gives `power.csv`
   43.1 of 43.1; FBA and ICDH give 0.000, even in the strong case. The FBA steps cannot be seen in
   these data at any strength tested, so **Crown 2015 is not evidence for the FBA steps**.
 - **Crown's gain needs the MaeA steps, not just a reversible malic enzyme** (INCA fits,
-  `results/other_scripts/crown2015_inca/summary.csv`): lumped 573.2; both malic enzymes reversible
+  `results/model_fits/crown2015_inca/summary.csv`): lumped 573.2; both malic enzymes reversible
   in one step 568.7 (2 more parameters, p = 0.11); only MaeA in two steps 523.8 (2 more, p = 2e-11,
   dBIC 35.8 in favour); all steps 523.8 (6 more). MaeA's first step is close to equilibrium (-0.8)
   and pyruvate release irreversible: malate exchanges its C4 with CO2 without taking up free pyruvate.
@@ -246,7 +246,7 @@ from equilibrium), `strong` (-0.5 each). `literature_power.py` gives `power.csv`
 
 ## CODE-MFA of Park 2016 (E. coli)
 
-`other_scripts/park2016_code_mfa.py`; method and assumptions in `other_scripts/code_mfa.py`, the
+`model_fits/park2016_concentrations/park2016_code_mfa.py`; method and assumptions in `model_fits/park2016_concentrations/code_mfa.py`, the
 three models in `park2016_setup.py`. `mechanistic` splits FBA, ICDH and ME into two steps and
 writes transketolase and transaldolase as half reactions; `mechanistic_lumped_ppp` keeps TKT1,
 TKT2 and TAL as single reactions. kJ/mol, 95% profile-likelihood intervals:
@@ -293,7 +293,7 @@ Sensitivity (`sensitivity.csv`): SSR, and FBA ΔG of `mechanistic`.
 | independent 95% bounds (original CODE-MFA) | 1381.2 | 1351.3 | 1167.1 | −2.95 |
 | ellipsoid, M+0 included | 2072.9 | 1928.0 | 1683.4 | −3.39 |
 
-### Robustness (`other_scripts/park2016_robustness.py`, `robustness/*.csv`)
+### Robustness (`model_fits/park2016_concentrations/park2016_robustness.py`, `robustness/*.csv`)
 
 One mechanism at a time (`mechanisms.csv`; SSR of `aggregated` 1383.5):
 

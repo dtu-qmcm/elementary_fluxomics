@@ -1,6 +1,6 @@
 function m = gonzalez2017_anaerobic_glucose_lumped()
 % GONZALEZ2017_ANAEROBIC_GLUCOSE_LUMPED INCA 2.5 model: Gonzalez et al. 2017, anaerobic glucose, lumped network.
-% Written by other_scripts/literature_to_inca.py from models/literature/gonzalez2017/anaerobic_glucose.json; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py from models/literature/gonzalez2017/anaerobic_glucose.json; do not edit by hand.
 
 % reactions (g<K>_<met>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...

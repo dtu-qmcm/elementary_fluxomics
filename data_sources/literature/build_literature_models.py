@@ -20,7 +20,7 @@ Each problem is written to models/literature/<study>/<fit>.json with two network
                enzyme-bound carbon pool, as the repository's Park 2019 (FBA1/FBA2) and Crown
                2015 (ICDH, malic enzymes) elementary models
 and the nested-start rules that put the mechanistic network at a lumped flux vector (each
-release step near equilibrium). other_scripts/literature_to_inca.py writes the INCA models.
+release step near equilibrium). model_fits/fluxomics/literature_to_inca.py writes the INCA models.
 
 Every Antoniewicz-lab MID is the raw (not natural-abundance corrected) GC-MS measurement as
 published; INCA simulates the natural isotopes of both the carbon backbone and the

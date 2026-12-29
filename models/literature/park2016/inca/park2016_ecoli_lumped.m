@@ -1,6 +1,6 @@
 function m = park2016_ecoli_lumped()
 % PARK2016_ECOLI_LUMPED INCA 2.5 model: Park et al. 2016, E. coli, lumped network.
-% Written by other_scripts/literature_to_inca.py from models/literature/park2016/ecoli.json; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py from models/literature/park2016/ecoli.json; do not edit by hand.
 
 % reactions (g<K>_<met>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...

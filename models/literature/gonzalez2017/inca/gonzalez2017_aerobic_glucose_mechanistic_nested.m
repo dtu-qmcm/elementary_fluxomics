@@ -2,7 +2,7 @@ function m = gonzalez2017_aerobic_glucose_mechanistic_nested(m, lumped, xch)
 % GONZALEZ2017_AEROBIC_GLUCOSE_MECHANISTIC_NESTED The mechanistic model at the lumped model's fluxes: every shared
 % flux (G-value pseudo-reactions included) is copied, each elementary step takes its
 % reaction's flux, and each release step sits at exchange flux XCH.
-% Written by other_scripts/literature_to_inca.py; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py; do not edit by hand.
 src = containers.Map(lumped.rates.flx.id, num2cell(lumped.rates.flx.val));
 L = @(k) lookup(src, k);
 ids = m.rates.flx.id;

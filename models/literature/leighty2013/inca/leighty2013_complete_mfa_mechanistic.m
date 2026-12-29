@@ -1,6 +1,6 @@
 function m = leighty2013_complete_mfa_mechanistic()
 % LEIGHTY2013_COMPLETE_MFA_MECHANISTIC INCA 2.5 model: Leighty & Antoniewicz 2013, COMPLETE-MFA, mechanistic network.
-% Written by other_scripts/literature_to_inca.py from models/literature/leighty2013/complete_mfa.json; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py from models/literature/leighty2013/complete_mfa.json; do not edit by hand.
 
 % reactions (g<K>_<met>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...

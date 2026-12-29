@@ -1,6 +1,6 @@
 function m = long2019_fbp_lumped()
 % LONG2019_FBP_LUMPED INCA 2.5 model: Long & Antoniewicz 2019, fbp, lumped network.
-% Written by other_scripts/literature_to_inca.py from models/literature/long2019/fbp.json; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py from models/literature/long2019/fbp.json; do not edit by hand.
 
 % reactions (g<K>_<met>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...

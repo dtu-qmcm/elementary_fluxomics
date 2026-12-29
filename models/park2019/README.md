@@ -90,11 +90,11 @@ and the glucose uptake rate quoted in the paper (mmol/gCDW/h, where given).
 
 ## INCA 2.5 models: `inca/`
 
-`other_scripts/park2019_to_inca.py` writes one INCA model per condition and variant, with the
+`model_fits/fluxomics/park2019_to_inca.py` writes one INCA model per condition and variant, with the
 set-up of `paper_scripts/park2019_fit` (data, SDs, measured fluxes and bounds come from
-`park_model.ParkProblem`). `other_scripts/park2019_inca_fit.m` fits them, and
-`other_scripts/park2019_inca_compare.py` compares the fits with the freeflux ones. Results
-are in `results/other_scripts/park2019_inca/`.
+`park_model.ParkProblem`). `model_fits/fluxomics/park2019_inca_fit.m` fits them, and
+`model_fits/model_comparison/park2019_inca_compare.py` compares the fits with the freeflux ones. Results
+are in `results/model_fits/park2019_inca/`.
 
 - **Files:**
   - `park2019_<condition>_<variant>.m`: the model, with its fluxes at the freeflux best fit.

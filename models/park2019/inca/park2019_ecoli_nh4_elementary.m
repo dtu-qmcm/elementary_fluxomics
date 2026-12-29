@@ -1,6 +1,6 @@
 function m = park2019_ecoli_nh4_elementary()
 % PARK2019_ECOLI_NH4_ELEMENTARY Park et al. (2019), ecoli_nh4, elementary network, as an INCA 2.5 model.
-% Written by other_scripts/park2019_to_inca.py; see its docstring. Fluxes are set to the
+% Written by model_fits/fluxomics/park2019_to_inca.py; see its docstring. Fluxes are set to the
 % freeflux best fit (results/paper_scripts/park2019_fit); bounds and roles of every flux
 % are in park2019_ecoli_nh4_elementary_fluxes.csv.
 

@@ -1,6 +1,6 @@
 function m = gonzalez2017_aerobic_xylose_lumped()
 % GONZALEZ2017_AEROBIC_XYLOSE_LUMPED INCA 2.5 model: Gonzalez et al. 2017, aerobic xylose, lumped network.
-% Written by other_scripts/literature_to_inca.py from models/literature/gonzalez2017/aerobic_xylose.json; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py from models/literature/gonzalez2017/aerobic_xylose.json; do not edit by hand.
 
 % reactions (g<K>_<met>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...

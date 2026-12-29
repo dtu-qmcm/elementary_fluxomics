@@ -1,6 +1,6 @@
 function m = long2016_wt_glc16_lumped()
 % LONG2016_WT_GLC16_LUMPED INCA 2.5 model: Long et al. 2016, wild type [1,6-13C]glucose (full model), lumped network.
-% Written by other_scripts/literature_to_inca.py from models/literature/long2016/wt_glc16.json; do not edit by hand.
+% Written by model_fits/fluxomics/literature_to_inca.py from models/literature/long2016/wt_glc16.json; do not edit by hand.
 
 % reactions (g<K>_<met>_* are the G-value pseudo-reactions of experiment K)
 r = reaction({...
