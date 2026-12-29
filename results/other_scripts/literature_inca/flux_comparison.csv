@@ -4225,357 +4225,357 @@ park2016,ecoli,lumped,icl,True,CitICit (abcdef) <-> Glx (ab) + Succ (dcef|fecd),
 park2016,ecoli,mechanistic,icl,True,CitICit (abcdef) <-> Glx (ab) + Succ (dcef|fecd),0.009783225910179645,0.006522150606786431,0.009783225910179645,0.0099999986268097,0.0002167727166300544,True,False
 park2016,ecoli,lumped,mals,True,Glx (ab) + AcCoA (cd) -> MAL (abdc),0.009783225910179645,0.006522150606786431,0.009783225910179645,0.0099999999999625,0.00021677408978285594,True,False
 park2016,ecoli,mechanistic,mals,True,Glx (ab) + AcCoA (cd) -> MAL (abdc),0.009783225910179645,0.006522150606786431,0.009783225910179645,0.0099999986268096,0.00021677271662995552,True,False
-toya2010,pgi_16h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,50.8169927940281,-3.1830072059718972,,False
-toya2010,pgi_16h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,50.4389855061672,-3.5610144938328006,,False
-toya2010,pgi_16h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,50.8169927940274,-3.1830072059726007,,False
-toya2010,pgi_16h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,50.4389855061672,-3.5610144938328006,,False
-toya2010,pgi_16h,lumped,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,50.8169927940271,-3.183007205972899,,False
-toya2010,pgi_16h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,50.4389855061654,-3.5610144938345982,,False
-toya2010,pgi_16h,lumped,r9,True,GAP (abc) <-> PGA (abc),139.0,,,135.816992794029,-3.183007205970995,,False
-toya2010,pgi_16h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),139.0,,,135.438985506167,-3.5610144938329995,,False
-toya2010,pgi_16h,lumped,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,128.816992794027,2.816992804026981,,False
-toya2010,pgi_16h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,128.438985506167,2.438985516166994,,False
-toya2010,pgi_16h,lumped,r13,True,PEP (abc) -> Pyr (abc),108.0,,,133.285675252025,25.285675252024987,,False
-toya2010,pgi_16h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),108.0,,,135.68621956205,27.686219562050013,,False
-toya2010,pgi_16h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,122.546205362179,19.546205362178995,,False
-toya2010,pgi_16h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,125.697384651105,22.697384651104997,,False
-toya2010,pgi_16h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,52.5915036029855,11.591503602985497,,False
-toya2010,pgi_16h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,52.7805072469171,11.780507246917097,,False
-toya2010,pgi_16h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,16.6368018437918,3.636801843791801,,False
-toya2010,pgi_16h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,13.8636298427294,0.8636298427294005,,False
-toya2010,pgi_16h,lumped,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),3.0,,,8.63680184379192,5.63680184379192,,False
-toya2010,pgi_16h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),3.0,,,5.86362984272938,2.86362984272938,,False
-toya2010,pgi_16h,lumped,r18,True,Suc (abcd) <-> Fum (abcd),31.0,,,44.5915036029855,13.591503602985497,,False
-toya2010,pgi_16h,mechanistic,r18,True,Suc (abcd) <-> Fum (abcd),31.0,,,44.780507246917,13.780507246916997,,False
-toya2010,pgi_16h,lumped,r20,True,Fum (abcd) <-> Mal (abcd),31.0,,,44.5915036029855,13.591503602985497,,False
-toya2010,pgi_16h,mechanistic,r20,True,Fum (abcd) <-> Mal (abcd),31.0,,,44.7805072469171,13.780507246917097,,False
-toya2010,pgi_16h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,75.0601860609822,32.060186060982204,,False
-toya2010,pgi_16h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,78.0277413028016,35.0277413028016,,False
-toya2010,pgi_16h,lumped,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde),28.0,,,35.9547017591936,7.954701759193597,,False
-toya2010,pgi_16h,mechanistic,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde),28.0,,,38.9168774041877,10.916877404187701,,False
-toya2010,pgi_16h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,-8.46868245799664,-22.468682457996643,,False
-toya2010,pgi_16h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,-11.2472340558818,-25.247234055881798,,False
-toya2010,pgi_16h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,5.48601930119698,-10.51398069880302,,False
-toya2010,pgi_16h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,5.66964334830562,-10.33035665169438,,False
+toya2010,pgi_16h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,49.2682674621438,-4.731732537856203,,False
+toya2010,pgi_16h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,49.1898570307968,-4.8101429692031985,,False
+toya2010,pgi_16h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,49.2682674621437,-4.731732537856303,,False
+toya2010,pgi_16h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,49.1898570307967,-4.810142969203298,,False
+toya2010,pgi_16h,lumped,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,49.2682674621428,-4.731732537857198,,False
+toya2010,pgi_16h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,49.1898570307949,-4.810142969205103,,False
+toya2010,pgi_16h,lumped,r9,True,GAP (abc) <-> PGA (abc),139.0,,,134.268267462145,-4.7317325378550095,,False
+toya2010,pgi_16h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),139.0,,,134.189857030797,-4.810142969203014,,False
+toya2010,pgi_16h,lumped,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,127.268267462143,1.2682674721429947,,False
+toya2010,pgi_16h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,127.189857030797,1.1898570407969942,,False
+toya2010,pgi_16h,lumped,r13,True,PEP (abc) -> Pyr (abc),108.0,,,133.562023990872,25.562023990872007,,False
+toya2010,pgi_16h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),108.0,,,134.762437646658,26.762437646657986,,False
+toya2010,pgi_16h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,123.478016042421,20.478016042421004,,False
+toya2010,pgi_16h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,124.451692490824,21.451692490824,,False
+toya2010,pgi_16h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,53.3658662689274,12.365866268927398,,False
+toya2010,pgi_16h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,53.4050714846024,12.405071484602402,,False
+toya2010,pgi_16h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,17.2537164954342,4.253716495434201,,False
+toya2010,pgi_16h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,16.3584504783812,3.358450478381201,,False
+toya2010,pgi_16h,lumped,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),3.0,,,9.25371649543435,6.25371649543435,,False
+toya2010,pgi_16h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),3.0,,,8.35845047838113,5.35845047838113,,False
+toya2010,pgi_16h,lumped,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),31.0,,,45.3658662689275,14.365866268927498,,False
+toya2010,pgi_16h,mechanistic,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),31.0,,,45.4050714846024,14.405071484602402,,False
+toya2010,pgi_16h,lumped,r20,True,Fum (abcd|dcba) <-> Mal (abcd),31.0,,,45.3658662689268,14.365866268926801,,False
+toya2010,pgi_16h,mechanistic,r20,True,Fum (abcd|dcba) <-> Mal (abcd),31.0,,,45.4050714846035,14.405071484603504,,False
+toya2010,pgi_16h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,77.6596227976559,34.6596227976559,,False
+toya2010,pgi_16h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,78.9776521004638,35.9776521004638,,False
+toya2010,pgi_16h,lumped,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde|edcf),28.0,,,36.1121497734932,8.1121497734932,,False
+toya2010,pgi_16h,mechanistic,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde|edcf),28.0,,,37.0466210062213,9.0466210062213,,False
+toya2010,pgi_16h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,-10.2937565287284,-24.2937565287284,,False
+toya2010,pgi_16h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,-11.5725806158613,-25.5725806158613,,False
+toya2010,pgi_16h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,3.81839324476478,-12.18160675523522,,False
+toya2010,pgi_16h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,3.4740403903598,-12.5259596096402,,False
 toya2010,pgi_16h,lumped,r28,True,G6P (abcdef) -> PG6 (abcdef),98.0,,,98.0,0.0,,False
 toya2010,pgi_16h,mechanistic,r28,True,G6P (abcdef) -> PG6 (abcdef),98.0,,,98.0,0.0,,False
-toya2010,pgi_16h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,88.2254891910415,-4.774510808958496,,False
-toya2010,pgi_16h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,87.6584782592504,-5.341521740749599,,False
-toya2010,pgi_16h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,36.4084963970163,-1.5915036029836926,,False
-toya2010,pgi_16h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,36.2194927530836,-1.7805072469163932,,False
-toya2010,pgi_16h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,51.8169927940282,-3.183007185971803,,False
-toya2010,pgi_16h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,51.4389855061671,-3.5610144738329055,,False
-toya2010,pgi_16h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,27.4084963970145,-1.591503602985501,,False
-toya2010,pgi_16h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,27.2194927530836,-1.7805072469164003,,False
-toya2010,pgi_16h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,27.4084963970141,-1.5915036069858992,,False
-toya2010,pgi_16h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,27.2194927530835,-1.7805072509165,,False
-toya2010,pgi_16h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,24.4084963970163,-1.5915036069837,,False
-toya2010,pgi_16h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,24.2194927530836,-1.7805072509164006,,False
-toya2010,pgi_16h,lumped,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,9.77451080895849,4.774510808958491,,False
-toya2010,pgi_16h,mechanistic,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,10.3415217407496,5.3415217407496005,,False
-toya2010,pgi_16h,lumped,r41,True,PGA (abc) -> preSer (abc),7.0,,,6.99999999999994,-6.039613253960852e-14,,False
+toya2010,pgi_16h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,85.9024011932159,-7.097598806784106,,False
+toya2010,pgi_16h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,85.7847855461948,-7.215214453805203,,False
+toya2010,pgi_16h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,35.6341337310732,-2.365866268926794,,False
+toya2010,pgi_16h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,35.5949285153984,-2.405071484601592,,False
+toya2010,pgi_16h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,50.2682674621439,-4.731732517856102,,False
+toya2010,pgi_16h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,50.1898570307966,-4.810142949203403,,False
+toya2010,pgi_16h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,26.6341337310732,-2.3658662689268013,,False
+toya2010,pgi_16h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,26.5949285153984,-2.4050714846015993,,False
+toya2010,pgi_16h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,26.634133731072,-2.365866272927999,,False
+toya2010,pgi_16h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,26.5949285153983,-2.405071488601699,,False
+toya2010,pgi_16h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,23.6341337310732,-2.3658662729268016,,False
+toya2010,pgi_16h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,23.5949285153984,-2.4050714886015996,,False
+toya2010,pgi_16h,lumped,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,12.097598806784,7.097598806783999,,False
+toya2010,pgi_16h,mechanistic,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,12.2152144538052,7.215214453805199,,False
+toya2010,pgi_16h,lumped,r41,True,PGA (abc) -> preSer (abc),7.0,,,6.9999999999999,-1.0036416142611415e-13,,False
 toya2010,pgi_16h,mechanistic,r41,True,PGA (abc) -> preSer (abc),7.0,,,6.99999999999985,-1.5010215292932116e-13,,False
-toya2010,pgi_16h,lumped,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),5.35815,,,5.35814999999996,-3.9968028886505635e-14,,False
+toya2010,pgi_16h,lumped,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),5.35815,,,5.35814999999994,-6.039613253960852e-14,,False
 toya2010,pgi_16h,mechanistic,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),5.35815,,,5.35814999999992,-7.993605777301127e-14,,False
-toya2010,pgi_16h,lumped,r63,False,CO2in -> CO2ex,238.0,,,4584.42628706563,4346.42628706563,,False
-toya2010,pgi_16h,mechanistic,r63,False,CO2in -> CO2ex,238.0,,,2904.69222932911,2666.69222932911,,False
-toya2010,pgi_16h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,4334.42628706563,4294.42628706563,,False
-toya2010,pgi_16h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,2654.69222932911,2614.69222932911,,False
-toya2010,pgi_16h,lumped,r65,False,THFin -> THFex,8.0,,,6.78090050701757,-1.21909949298243,,False
-toya2010,pgi_16h,mechanistic,r65,False,THFin -> THFex,8.0,,,6.49777040289012,-1.5022295971098796,,False
-toya2010,pgi_16h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.4227505070176,0.4227505070176001,,False
-toya2010,pgi_16h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.13962040289019,0.13962040289018995,,False
-toya2010,pgi_21h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,51.6509029292148,-2.3490970707851986,,False
-toya2010,pgi_21h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,52.032535725788,-1.9674642742119985,,False
-toya2010,pgi_21h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,51.6509029292142,-2.3490970707858025,,False
-toya2010,pgi_21h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,52.0325357257879,-1.967464274212098,,False
-toya2010,pgi_21h,lumped,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,51.6509029292156,-2.3490970707844028,,False
-toya2010,pgi_21h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,52.0325357257898,-1.9674642742102009,,False
-toya2010,pgi_21h,lumped,r9,True,GAP (abc) <-> PGA (abc),139.0,,,136.650902929216,-2.349097070784012,,False
-toya2010,pgi_21h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),139.0,,,137.032535725788,-1.9674642742120056,,False
-toya2010,pgi_21h,lumped,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,129.650902929214,3.6509029392139922,,False
-toya2010,pgi_21h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,130.032535725788,4.032535735787988,,False
-toya2010,pgi_21h,lumped,r13,True,PEP (abc) -> Pyr (abc),108.0,,,147.825451264607,39.82545126460701,,False
-toya2010,pgi_21h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),108.0,,,101.081886280027,-6.918113719972993,,False
-toya2010,pgi_21h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,130.349096970784,27.34909697078399,,False
-toya2010,pgi_21h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,91.2615606685034,-11.738439331496593,,False
-toya2010,pgi_21h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,52.1745485353921,11.174548535392098,,False
-toya2010,pgi_21h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,51.9837321371068,10.983732137106799,,False
-toya2010,pgi_21h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,8.00000010000014,-4.99999989999986,,False
-toya2010,pgi_21h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,46.70590360571,33.70590360571,,False
-toya2010,pgi_21h,lumped,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),3.0,,,1.00000278280277e-07,-2.9999998999997217,,False
-toya2010,pgi_21h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),3.0,,,38.70590360571,35.70590360571,,False
-toya2010,pgi_21h,lumped,r18,True,Suc (abcd) <-> Fum (abcd),31.0,,,44.1745485353922,13.174548535392198,,False
-toya2010,pgi_21h,mechanistic,r18,True,Suc (abcd) <-> Fum (abcd),31.0,,,43.9837321371068,12.983732137106799,,False
-toya2010,pgi_21h,lumped,r20,True,Fum (abcd) <-> Mal (abcd),31.0,,,44.1745485353922,13.174548535392198,,False
-toya2010,pgi_21h,mechanistic,r20,True,Fum (abcd) <-> Mal (abcd),31.0,,,43.9837321371068,12.983732137106799,,False
-toya2010,pgi_21h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,88.3490968707843,45.349096870784294,,False
-toya2010,pgi_21h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,41.0330826913465,-1.9669173086534997,,False
-toya2010,pgi_21h,lumped,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde),28.0,,,44.1745484353919,16.1745484353919,,False
-toya2010,pgi_21h,mechanistic,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde),28.0,,,5.27782853139679,-22.72217146860321,,False
-toya2010,pgi_21h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,-22.1745483353921,-36.1745483353921,,False
-toya2010,pgi_21h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,24.9506494457601,10.9506494457601,,False
-toya2010,pgi_21h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,9.99998377437805e-08,-15.999999900000162,,False
-toya2010,pgi_21h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,8.22847797715693,-7.771522022843071,,False
+toya2010,pgi_16h,lumped,r63,False,CO2in -> CO2ex,238.0,,,11000.0,10762.0,,False
+toya2010,pgi_16h,mechanistic,r63,False,CO2in -> CO2ex,238.0,,,11000.0,10762.0,,False
+toya2010,pgi_16h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,10750.0,10710.0,,False
+toya2010,pgi_16h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,10750.0,10710.0,,False
+toya2010,pgi_16h,lumped,r65,False,THFin -> THFex,8.0,,,6.5719631926829,-1.4280368073171,,False
+toya2010,pgi_16h,mechanistic,r65,False,THFin -> THFex,8.0,,,5.3581501000004,-2.6418498999996,,False
+toya2010,pgi_16h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.21381319268296,0.21381319268296006,,False
+toya2010,pgi_16h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.00000480340867e-07,-0.9999998999995197,,False
+toya2010,pgi_21h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,45.0238784011537,-8.976121598846298,,False
+toya2010,pgi_21h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,47.0960884587458,-6.903911541254203,,False
+toya2010,pgi_21h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,45.0238784011535,-8.976121598846497,,False
+toya2010,pgi_21h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,47.0960884587453,-6.9039115412547005,,False
+toya2010,pgi_21h,lumped,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,45.0238784011544,-8.976121598845602,,False
+toya2010,pgi_21h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,47.0960884587457,-6.903911541254303,,False
+toya2010,pgi_21h,lumped,r9,True,GAP (abc) <-> PGA (abc),139.0,,,130.023878401154,-8.976121598845992,,False
+toya2010,pgi_21h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),139.0,,,132.096088458746,-6.90391154125399,,False
+toya2010,pgi_21h,lumped,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,123.023878401153,-2.9761215888470076,,False
+toya2010,pgi_21h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,125.096088458746,-0.9039115312540105,,False
+toya2010,pgi_21h,lumped,r13,True,PEP (abc) -> Pyr (abc),108.0,,,144.511939000575,36.51193900057501,,False
+toya2010,pgi_21h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),108.0,,,97.3793691081447,-10.6206308918553,,False
+toya2010,pgi_21h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,136.976121498843,33.976121498843014,,False
+toya2010,pgi_21h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,88.4519558706288,-14.548044129371206,,False
+toya2010,pgi_21h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,55.4880607994227,14.488060799422698,,False
+toya2010,pgi_21h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,54.4519557706279,13.451955770627897,,False
+toya2010,pgi_21h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,8.0000001000029,-4.9999998999971,,False
+toya2010,pgi_21h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,54.4519556706269,41.4519556706269,,False
+toya2010,pgi_21h,lumped,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),3.0,,,1.00003042291519e-07,-2.9999998999969577,,False
+toya2010,pgi_21h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),3.0,,,46.4519556706269,43.4519556706269,,False
+toya2010,pgi_21h,lumped,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),31.0,,,47.4880607994228,16.488060799422797,,False
+toya2010,pgi_21h,mechanistic,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),31.0,,,46.4519557706279,15.451955770627897,,False
+toya2010,pgi_21h,lumped,r20,True,Fum (abcd|dcba) <-> Mal (abcd),31.0,,,47.4880607994237,16.4880607994237,,False
+toya2010,pgi_21h,mechanistic,r20,True,Fum (abcd|dcba) <-> Mal (abcd),31.0,,,46.451955770628,15.451955770627997,,False
+toya2010,pgi_21h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,94.9761213988441,51.9761213988441,,False
+toya2010,pgi_21h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,44.7352364200255,1.735236420025501,,False
+toya2010,pgi_21h,lumped,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde|edcf),28.0,,,47.4880606994198,19.488060699419798,,False
+toya2010,pgi_21h,mechanistic,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde|edcf),28.0,,,1.00001038561004e-07,-27.99999989999896,,False
+toya2010,pgi_21h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,-25.4880605994212,-39.4880605994212,,False
+toya2010,pgi_21h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,23.716719350602,9.716719350601998,,False
+toya2010,pgi_21h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,9.99984877125826e-08,-15.999999900001512,,False
+toya2010,pgi_21h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,1.71671945060329,-14.28328054939671,,False
 toya2010,pgi_21h,lumped,r28,True,G6P (abcdef) -> PG6 (abcdef),98.0,,,98.0,0.0,,False
 toya2010,pgi_21h,mechanistic,r28,True,G6P (abcdef) -> PG6 (abcdef),98.0,,,98.0,0.0,,False
-toya2010,pgi_21h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,89.4763543938206,-3.5236456061794,,False
-toya2010,pgi_21h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,90.0488035886808,-2.951196411319202,,False
-toya2010,pgi_21h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,36.8254514646087,-1.1745485353912954,,False
-toya2010,pgi_21h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,37.0162678628931,-0.983732137106891,,False
-toya2010,pgi_21h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,52.6509029292149,-2.3490970507851046,,False
-toya2010,pgi_21h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,53.0325357257879,-1.9674642542121035,,False
-toya2010,pgi_21h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,27.8254514646087,-1.174548535391299,,False
-toya2010,pgi_21h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,28.0162678628931,-0.9837321371069017,,False
-toya2010,pgi_21h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,27.8254514646075,-1.1745485393925001,,False
-toya2010,pgi_21h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,28.0162678628939,-0.9837321411060991,,False
-toya2010,pgi_21h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,24.8254514646075,-1.1745485393925001,,False
-toya2010,pgi_21h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,25.0162678628931,-0.983732141106902,,False
-toya2010,pgi_21h,lumped,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,8.52364560617939,3.5236456061793895,,False
-toya2010,pgi_21h,mechanistic,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,7.95119641131925,2.95119641131925,,False
+toya2010,pgi_21h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,79.5358176017288,-13.464182398271205,,False
+toya2010,pgi_21h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,82.6441326881192,-10.3558673118808,,False
+toya2010,pgi_21h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,33.5119392005781,-4.488060799421895,,False
+toya2010,pgi_21h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,34.548044229372,-3.4519557706279898,,False
+toya2010,pgi_21h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,46.0238784011538,-8.976121578846204,,False
+toya2010,pgi_21h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,48.0960884587456,-6.9039115212544075,,False
+toya2010,pgi_21h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,24.5119392005781,-4.488060799421898,,False
+toya2010,pgi_21h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,25.548044229372,-3.4519557706280004,,False
+toya2010,pgi_21h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,24.5119392005769,-4.4880608034230995,,False
+toya2010,pgi_21h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,25.5480442293728,-3.4519557746272014,,False
+toya2010,pgi_21h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,21.5119392005769,-4.4880608034230995,,False
+toya2010,pgi_21h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,22.5480442293738,-3.4519557746261995,,False
+toya2010,pgi_21h,lumped,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,18.4641823982711,13.464182398271099,,False
+toya2010,pgi_21h,mechanistic,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,15.3558673118808,10.3558673118808,,False
 toya2010,pgi_21h,lumped,r41,True,PGA (abc) -> preSer (abc),7.0,,,6.99999999999994,-6.039613253960852e-14,,False
 toya2010,pgi_21h,mechanistic,r41,True,PGA (abc) -> preSer (abc),7.0,,,6.99999999999985,-1.5010215292932116e-13,,False
-toya2010,pgi_21h,lumped,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),5.35815,,,5.35814999999997,-3.019806626980426e-14,,False
+toya2010,pgi_21h,lumped,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),5.35815,,,5.35814999999996,-3.9968028886505635e-14,,False
 toya2010,pgi_21h,mechanistic,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),5.35815,,,5.35814999999992,-7.993605777301127e-14,,False
-toya2010,pgi_21h,lumped,r63,False,CO2in -> CO2ex,238.0,,,11000.0,10762.0,,False
-toya2010,pgi_21h,mechanistic,r63,False,CO2in -> CO2ex,238.0,,,11000.0,10762.0,,False
-toya2010,pgi_21h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,10750.0,10710.0,,False
-toya2010,pgi_21h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,10750.0,10710.0,,False
-toya2010,pgi_21h,lumped,r65,False,THFin -> THFex,8.0,,,5.95308452328451,-2.0469154767154896,,False
-toya2010,pgi_21h,mechanistic,r65,False,THFin -> THFex,8.0,,,9.8483332712988,1.8483332712988005,,False
-toya2010,pgi_21h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,0.594934523284547,-0.405065476715453,,False
-toya2010,pgi_21h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,4.49018327129888,3.4901832712988803,,False
-toya2010,pgi_23h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,53.5405810755994,-0.4594189244006017,,False
-toya2010,pgi_23h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,53.5313183938643,-0.46868160613570353,,False
-toya2010,pgi_23h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,53.5405810756002,-0.4594189243997988,,False
-toya2010,pgi_23h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,53.5313183938645,-0.4686816061354975,,False
-toya2010,pgi_23h,lumped,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,53.5405810755999,-0.45941892440009724,,False
-toya2010,pgi_23h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,53.5313183938651,-0.4686816061349006,,False
-toya2010,pgi_23h,lumped,r9,True,GAP (abc) <-> PGA (abc),139.0,,,138.5405810756,-0.459418924400012,,False
-toya2010,pgi_23h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),139.0,,,138.531318393863,-0.46868160613701093,,False
-toya2010,pgi_23h,lumped,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,131.540581075599,5.540581085598987,,False
-toya2010,pgi_23h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,131.531318393864,5.531318403864006,,False
-toya2010,pgi_23h,lumped,r13,True,PEP (abc) -> Pyr (abc),108.0,,,129.646861822829,21.64686182282901,,False
-toya2010,pgi_23h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),108.0,,,129.684517966908,21.684517966908004,,False
-toya2010,pgi_23h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,128.240904299058,25.240904299058002,,False
-toya2010,pgi_23h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,128.252899993575,25.252899993575,,False
-toya2010,pgi_23h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,51.2297094622,10.229709462199999,,False
-toya2010,pgi_23h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,51.2343408030675,10.234340803067496,,False
-toya2010,pgi_23h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,8.218514625342,-4.781485374658001,,False
-toya2010,pgi_23h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,8.21578161256002,-4.78421838743998,,False
-toya2010,pgi_23h,lumped,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),3.0,,,0.218514625342124,-2.781485374657876,,False
-toya2010,pgi_23h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),3.0,,,0.215781612559923,-2.784218387440077,,False
-toya2010,pgi_23h,lumped,r18,True,Suc (abcd) <-> Fum (abcd),31.0,,,43.2297094622,12.229709462199999,,False
-toya2010,pgi_23h,mechanistic,r18,True,Suc (abcd) <-> Fum (abcd),31.0,,,43.2343408030674,12.234340803067397,,False
-toya2010,pgi_23h,lumped,r20,True,Fum (abcd) <-> Mal (abcd),31.0,,,43.2297094622001,12.229709462200098,,False
-toya2010,pgi_23h,mechanistic,r20,True,Fum (abcd) <-> Mal (abcd),31.0,,,43.2343408030675,12.234340803067496,,False
-toya2010,pgi_23h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,67.3359902094307,24.335990209430705,,False
-toya2010,pgi_23h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,67.387540376114,24.387540376114003,,False
-toya2010,pgi_23h,lumped,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde),28.0,,,43.011194836858,15.011194836858003,,False
-toya2010,pgi_23h,mechanistic,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde),28.0,,,43.0185591905075,15.018559190507503,,False
-toya2010,pgi_23h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,-2.10628074722925,-16.10628074722925,,False
-toya2010,pgi_23h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,-2.15319957304491,-16.15319957304491,,False
-toya2010,pgi_23h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,18.9049140896287,2.9049140896287007,,False
-toya2010,pgi_23h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,18.8653596174626,2.8653596174626017,,False
+toya2010,pgi_21h,lumped,r63,False,CO2in -> CO2ex,238.0,,,3739.16638635783,3501.16638635783,,False
+toya2010,pgi_21h,mechanistic,r63,False,CO2in -> CO2ex,238.0,,,7146.47130757771,6908.47130757771,,False
+toya2010,pgi_21h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,3489.16638635783,3449.16638635783,,False
+toya2010,pgi_21h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,6896.47130757771,6856.47130757771,,False
+toya2010,pgi_21h,lumped,r65,False,THFin -> THFex,8.0,,,6.59152884501623,-1.4084711549837703,,False
+toya2010,pgi_21h,mechanistic,r65,False,THFin -> THFex,8.0,,,5.4470956491601,-2.5529043508399,,False
+toya2010,pgi_21h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.23337884501626,0.23337884501625994,,False
+toya2010,pgi_21h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,0.0889456491601774,-0.9110543508398226,,False
+toya2010,pgi_23h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,53.3110868397936,-0.6889131602063969,,False
+toya2010,pgi_23h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),54.0,,,53.0559820220163,-0.9440179779836981,,False
+toya2010,pgi_23h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,53.3110868397934,-0.688913160206603,,False
+toya2010,pgi_23h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),54.0,,,53.0559820220169,-0.9440179779831013,,False
+toya2010,pgi_23h,lumped,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,53.3110868397944,-0.6889131602056011,,False
+toya2010,pgi_23h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),54.0,,,53.0559820220155,-0.944017977984501,,False
+toya2010,pgi_23h,lumped,r9,True,GAP (abc) <-> PGA (abc),139.0,,,138.311086839794,-0.688913160205999,,False
+toya2010,pgi_23h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),139.0,,,138.055982022017,-0.9440179779830089,,False
+toya2010,pgi_23h,lumped,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,131.311086839793,5.311086849793,,False
+toya2010,pgi_23h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),125.99999999,,,131.055982022016,5.05598203201599,,False
+toya2010,pgi_23h,lumped,r13,True,PEP (abc) -> Pyr (abc),108.0,,,94.6411597193856,-13.358840280614402,,False
+toya2010,pgi_23h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),108.0,,,101.168660696096,-6.831339303904002,,False
+toya2010,pgi_23h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,86.1855055778066,-16.814494422193405,,False
+toya2010,pgi_23h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),103.0,,,85.4964355615979,-17.503564438402094,,False
+toya2010,pgi_23h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,51.3444565801029,10.3444565801029,,False
+toya2010,pgi_23h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),41.0,,,51.4720089889918,10.472008988991803,,False
+toya2010,pgi_23h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,50.5034075823993,37.5034075823993,,False
+toya2010,pgi_23h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),13.0,,,51.4475824163858,38.4475824163858,,False
+toya2010,pgi_23h,lumped,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),3.0,,,42.5034075823994,39.5034075823994,,False
+toya2010,pgi_23h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),3.0,,,43.4475824163858,40.4475824163858,,False
+toya2010,pgi_23h,lumped,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),31.0,,,43.3444565801029,12.3444565801029,,False
+toya2010,pgi_23h,mechanistic,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),31.0,,,43.4720089889917,12.472008988991703,,False
+toya2010,pgi_23h,lumped,r20,True,Fum (abcd|dcba) <-> Mal (abcd),31.0,,,43.3444565801037,12.344456580103703,,False
+toya2010,pgi_23h,mechanistic,r20,True,Fum (abcd|dcba) <-> Mal (abcd),31.0,,,43.4720089889943,12.472008988994297,,False
+toya2010,pgi_23h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,32.6745294596949,-10.325470540305098,,False
+toya2010,pgi_23h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),43.0,,,39.5846876630706,-3.4153123369293965,,False
+toya2010,pgi_23h,lumped,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde|edcf),28.0,,,0.841048997703531,-27.15895100229647,,False
+toya2010,pgi_23h,mechanistic,r24,True,IsoCit (abcdef) + AcCOA (gh) -> Mal (abhg) + Suc (fcde|edcf),28.0,,,0.0244265726060071,-27.975573427393993,,False
+toya2010,pgi_23h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,32.669927120408,18.669927120407998,,False
+toya2010,pgi_23h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),14.0,,,25.8873213259213,11.887321325921299,,False
+toya2010,pgi_23h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,11.5109761181116,-4.4890238818884,,False
+toya2010,pgi_23h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),16.0,,,3.91174789852812,-12.08825210147188,,False
 toya2010,pgi_23h,lumped,r28,True,G6P (abcdef) -> PG6 (abcdef),98.0,,,98.0000000000001,9.947598300641403e-14,,False
 toya2010,pgi_23h,mechanistic,r28,True,G6P (abcdef) -> PG6 (abcdef),98.0,,,97.9999999999999,-9.947598300641403e-14,,False
-toya2010,pgi_23h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,92.3108716133975,-0.6891283866025049,,False
-toya2010,pgi_23h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,92.2969775907956,-0.7030224092043937,,False
-toya2010,pgi_23h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,37.7702905377997,-0.2297094622002902,,False
-toya2010,pgi_23h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,37.7656591969321,-0.2343408030678944,,False
-toya2010,pgi_23h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,54.5405810755983,-0.4594189044017085,,False
-toya2010,pgi_23h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,54.5313183938651,-0.46868158613490607,,False
-toya2010,pgi_23h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,28.7702905377998,-0.2297094622002014,,False
-toya2010,pgi_23h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,28.7656591969322,-0.23434080306779848,,False
-toya2010,pgi_23h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,28.7702905377998,-0.22970946620020172,,False
-toya2010,pgi_23h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,28.7656591969322,-0.2343408070677988,,False
-toya2010,pgi_23h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,25.7702905377998,-0.22970946620020172,,False
-toya2010,pgi_23h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,25.7656591969322,-0.2343408070677988,,False
-toya2010,pgi_23h,lumped,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,5.68912838660256,0.6891283866025599,,False
-toya2010,pgi_23h,mechanistic,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,5.70302240920433,0.7030224092043298,,False
+toya2010,pgi_23h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,91.9666302596888,-1.0333697403112012,,False
+toya2010,pgi_23h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),93.0,,,91.5839730330253,-1.416026966974698,,False
+toya2010,pgi_23h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,37.6555434198968,-0.34445658010319136,,False
+toya2010,pgi_23h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),37.99999999999999,,,37.5279910110081,-0.47200898899189525,,False
+toya2010,pgi_23h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,54.3110868397926,-0.6889131402074042,,False
+toya2010,pgi_23h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),54.999999980000005,,,54.0559820220169,-0.9440179579831067,,False
+toya2010,pgi_23h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,28.6555434198969,-0.344456580103099,,False
+toya2010,pgi_23h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),29.0,,,28.5279910110082,-0.4720089889917993,,False
+toya2010,pgi_23h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,28.6555434198969,-0.3444565841030993,,False
+toya2010,pgi_23h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),29.000000004,,,28.5279910110081,-0.47200899299189913,,False
+toya2010,pgi_23h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,25.6555434198969,-0.3444565841030993,,False
+toya2010,pgi_23h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),26.000000004,,,25.5279910110082,-0.47200899299179966,,False
+toya2010,pgi_23h,lumped,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,6.0333697403112,1.0333697403112003,,False
+toya2010,pgi_23h,mechanistic,r40,True,PG6 (abcdef) -> Pyr (abc) + GAP (def),5.0,,,6.41602696697466,1.41602696697466,,False
 toya2010,pgi_23h,lumped,r41,True,PGA (abc) -> preSer (abc),7.0,,,6.99999999999994,-6.039613253960852e-14,,False
 toya2010,pgi_23h,mechanistic,r41,True,PGA (abc) -> preSer (abc),7.0,,,6.9999999999998,-1.9984014443252818e-13,,False
 toya2010,pgi_23h,lumped,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),5.35815,,,5.35814999999996,-3.9968028886505635e-14,,False
-toya2010,pgi_23h,mechanistic,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),5.35815,,,5.35814999999995,-5.062616992290714e-14,,False
-toya2010,pgi_23h,lumped,r63,False,CO2in -> CO2ex,238.0,,,791.145244014617,553.145244014617,,False
-toya2010,pgi_23h,mechanistic,r63,False,CO2in -> CO2ex,238.0,,,791.352794066078,553.352794066078,,False
-toya2010,pgi_23h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,541.145244014618,501.145244014618,,False
-toya2010,pgi_23h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,541.352794066079,501.352794066079,,False
-toya2010,pgi_23h,lumped,r65,False,THFin -> THFex,8.0,,,6.56330867140371,-1.4366913285962903,,False
-toya2010,pgi_23h,mechanistic,r65,False,THFin -> THFex,8.0,,,6.5633086714037,-1.4366913285963,,False
-toya2010,pgi_23h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.20515867140375,0.2051586714037501,,False
-toya2010,pgi_23h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.20515867140375,0.2051586714037501,,False
-toya2010,pyk_5h,lumped,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,68.9740270975325,22.9740270975325,,False
-toya2010,pyk_5h,mechanistic,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,70.2115982149644,24.211598214964397,,False
-toya2010,pyk_5h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,82.6580090325107,7.658009032510705,,False
-toya2010,pyk_5h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,83.0705327383216,8.070532738321603,,False
-toya2010,pyk_5h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,82.6580090325108,7.658009072510808,,False
-toya2010,pyk_5h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,83.0705327383215,8.070532778321507,,False
-toya2010,pyk_5h,lumped,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,82.6580090325108,7.658008982510793,,False
-toya2010,pyk_5h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,83.0705327383216,8.070532688321592,,False
-toya2010,pyk_5h,lumped,r9,True,GAP (abc) <-> PGA (abc),163.0,,,170.658009032511,7.658009032510989,,False
-toya2010,pyk_5h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),163.0,,,171.07053273832,8.070532738319997,,False
-toya2010,pyk_5h,lumped,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,160.658009032511,6.658009002510994,,False
-toya2010,pyk_5h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,161.070532738322,7.070532708321991,,False
-toya2010,pyk_5h,lumped,r13,True,PEP (abc) -> Pyr (abc),100.0,,,104.634967501737,4.634967501736995,,False
-toya2010,pyk_5h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),100.0,,,39.751000344423,-60.248999655577,,False
-toya2010,pyk_5h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,116.658009032511,6.6580090325110035,,False
-toya2010,pyk_5h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,117.070532738322,7.070532738322001,,False
-toya2010,pyk_5h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,60.6580090325104,6.6580090325103995,,False
-toya2010,pyk_5h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,61.0705327383218,7.070532738321802,,False
-toya2010,pyk_5h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,60.6580090325105,6.658009032510499,,False
-toya2010,pyk_5h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,61.0705327383218,7.070532738321802,,False
-toya2010,pyk_5h,lumped,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),46.0,,,52.6580090325104,6.6580090325103995,,False
-toya2010,pyk_5h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),46.0,,,53.0705327383219,7.070532738321901,,False
-toya2010,pyk_5h,lumped,r18,True,Suc (abcd) <-> Fum (abcd),46.0,,,52.6580090325104,6.6580090325103995,,False
-toya2010,pyk_5h,mechanistic,r18,True,Suc (abcd) <-> Fum (abcd),46.0,,,53.0705327383219,7.070532738321901,,False
-toya2010,pyk_5h,lumped,r20,True,Fum (abcd) <-> Mal (abcd),46.0,,,52.6580090325102,6.658009032510201,,False
-toya2010,pyk_5h,mechanistic,r20,True,Fum (abcd) <-> Mal (abcd),46.0,,,53.0705327383218,7.070532738321802,,False
-toya2010,pyk_5h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,20.6349675017354,4.634967501735407,,False
-toya2010,pyk_5h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,-44.2489996555775,-60.24899965557749,,False
-toya2010,pyk_5h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,52.0230415307739,2.0230415307739023,,False
-toya2010,pyk_5h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,117.319532393899,67.319532393899,,False
-toya2010,pyk_5h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,32.0230415307737,2.0230415307737033,,False
-toya2010,pyk_5h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,97.3195323938992,67.3195323938992,,False
-toya2010,pyk_5h,lumped,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,29.0259729024676,-22.9740270975324,,False
-toya2010,pyk_5h,mechanistic,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,27.7884017850355,-24.2115982149645,,False
-toya2010,pyk_5h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,29.0259729024677,-22.9740270975323,,False
-toya2010,pyk_5h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,27.7884017850355,-24.2115982149645,,False
-toya2010,pyk_5h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,15.3419909674893,-7.658009032510707,,False
-toya2010,pyk_5h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,14.9294672616785,-8.070532738321507,,False
-toya2010,pyk_5h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,13.6839819349771,-16.316018065022895,,False
-toya2010,pyk_5h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,12.8589345233559,-17.141065476644094,,False
-toya2010,pyk_5h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,8.3419909674892,-7.658009032510799,,False
-toya2010,pyk_5h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,7.92946726167858,-8.07053273832142,,False
-toya2010,pyk_5h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,8.34199096748914,-7.65800903551086,,False
-toya2010,pyk_5h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,7.92946726167853,-8.07053274132147,,False
-toya2010,pyk_5h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,5.34199096748915,-7.65800903251085,,False
-toya2010,pyk_5h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,4.9294672616786,-8.0705327383214,,False
+toya2010,pgi_23h,mechanistic,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),5.35815,,,5.35814999999992,-7.993605777301127e-14,,False
+toya2010,pgi_23h,lumped,r63,False,CO2in -> CO2ex,238.0,,,7442.02679512813,7204.02679512813,,False
+toya2010,pgi_23h,mechanistic,r63,False,CO2in -> CO2ex,238.0,,,11000.0,10762.0,,False
+toya2010,pgi_23h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,7192.02679512813,7152.02679512813,,False
+toya2010,pgi_23h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,10750.0,10710.0,,False
+toya2010,pgi_23h,lumped,r65,False,THFin -> THFex,8.0,,,5.51054705540231,-2.48945294459769,,False
+toya2010,pgi_23h,mechanistic,r65,False,THFin -> THFex,8.0,,,5.51054705540226,-2.4894529445977396,,False
+toya2010,pgi_23h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,0.152397055402343,-0.847602944597657,,False
+toya2010,pgi_23h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,0.152397055402342,-0.8476029445976581,,False
+toya2010,pyk_5h,lumped,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,70.5298640847866,24.529864084786595,,False
+toya2010,pyk_5h,mechanistic,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,71.2436706650684,25.243670665068393,,False
+toya2010,pyk_5h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,83.1766213615954,8.176621361595394,,False
+toya2010,pyk_5h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,83.4145568883562,8.414556888356202,,False
+toya2010,pyk_5h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,83.1766213615955,8.176621401595497,,False
+toya2010,pyk_5h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,83.4145568883562,8.414556928356205,,False
+toya2010,pyk_5h,lumped,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,83.1766213615955,8.176621311595483,,False
+toya2010,pyk_5h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,83.4145568883564,8.41455683835639,,False
+toya2010,pyk_5h,lumped,r9,True,GAP (abc) <-> PGA (abc),163.0,,,171.176621361596,8.176621361596005,,False
+toya2010,pyk_5h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),163.0,,,171.414556888356,8.414556888356003,,False
+toya2010,pyk_5h,lumped,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,161.176621361594,7.176621331593992,,False
+toya2010,pyk_5h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,161.414556888358,7.414556858357997,,False
+toya2010,pyk_5h,lumped,r13,True,PEP (abc) -> Pyr (abc),100.0,,,116.238884223624,16.238884223623998,,False
+toya2010,pyk_5h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),100.0,,,119.045912980333,19.045912980333,,False
+toya2010,pyk_5h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,117.176621361595,7.1766213615949965,,False
+toya2010,pyk_5h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,117.414556888357,7.414556888356998,,False
+toya2010,pyk_5h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,61.176621361595,7.1766213615949965,,False
+toya2010,pyk_5h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,61.4145568883565,7.4145568883565005,,False
+toya2010,pyk_5h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,61.176621361595,7.1766213615949965,,False
+toya2010,pyk_5h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,61.4145568883565,7.4145568883565005,,False
+toya2010,pyk_5h,lumped,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),46.0,,,53.176621361595,7.1766213615949965,,False
+toya2010,pyk_5h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),46.0,,,53.4145568883566,7.4145568883566,,False
+toya2010,pyk_5h,lumped,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),46.0,,,53.176621361595,7.1766213615949965,,False
+toya2010,pyk_5h,mechanistic,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),46.0,,,53.4145568883565,7.4145568883565005,,False
+toya2010,pyk_5h,lumped,r20,True,Fum (abcd|dcba) <-> Mal (abcd),46.0,,,53.1766213615947,7.176621361594698,,False
+toya2010,pyk_5h,mechanistic,r20,True,Fum (abcd|dcba) <-> Mal (abcd),46.0,,,53.4145568883565,7.4145568883565005,,False
+toya2010,pyk_5h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,32.2388842236214,16.238884223621405,,False
+toya2010,pyk_5h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,35.045912980333,19.045912980333007,,False
+toya2010,pyk_5h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,40.9377371379714,-9.062262862028597,,False
+toya2010,pyk_5h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,38.3686439080235,-11.6313560919765,,False
+toya2010,pyk_5h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,20.9377371379712,-9.062262862028799,,False
+toya2010,pyk_5h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,18.3686439080234,-11.631356091976599,,False
+toya2010,pyk_5h,lumped,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,27.4701359152134,-24.5298640847866,,False
+toya2010,pyk_5h,mechanistic,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,26.7563293349315,-25.2436706650685,,False
+toya2010,pyk_5h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,27.4701359152135,-24.5298640847865,,False
+toya2010,pyk_5h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,26.7563293349315,-25.2436706650685,,False
+toya2010,pyk_5h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,14.8233786384046,-8.176621361595407,,False
+toya2010,pyk_5h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,14.5854431116438,-8.414556888356207,,False
+toya2010,pyk_5h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,12.646757276807,-17.35324272319299,,False
+toya2010,pyk_5h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,12.1708862232881,-17.829113776711893,,False
+toya2010,pyk_5h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,7.82337863840446,-8.17662136159554,,False
+toya2010,pyk_5h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,7.58544311164391,-8.41455688835609,,False
+toya2010,pyk_5h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,7.82337863840439,-8.176621364595611,,False
+toya2010,pyk_5h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,7.58544311164386,-8.41455689135614,,False
+toya2010,pyk_5h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,4.82337863840439,-8.176621361595611,,False
+toya2010,pyk_5h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,4.58544311164393,-8.41455688835607,,False
 toya2010,pyk_5h,lumped,r41,True,PGA (abc) -> preSer (abc),10.0,,,10.0,0.0,,False
 toya2010,pyk_5h,mechanistic,r41,True,PGA (abc) -> preSer (abc),10.0,,,9.99999999999971,-2.8954616482224083e-13,,False
 toya2010,pyk_5h,lumped,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),7.654499999999999,,,7.65450000000004,4.085620730620576e-14,,False
 toya2010,pyk_5h,mechanistic,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),7.654499999999999,,,7.65450000000002,2.1316282072803006e-14,,False
-toya2010,pyk_5h,lumped,r63,False,CO2in -> CO2ex,352.0,,,859.432961261683,507.432961261683,,False
-toya2010,pyk_5h,mechanistic,r63,False,CO2in -> CO2ex,352.0,,,778.411072414053,426.411072414053,,False
-toya2010,pyk_5h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,620.432961261685,580.432961261685,,False
-toya2010,pyk_5h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,539.411072414052,499.411072414052,,False
-toya2010,pyk_5h,lumped,r65,False,THFin -> THFex,11.0,,,7.89213787943006,-3.1078621205699397,,False
-toya2010,pyk_5h,mechanistic,r65,False,THFin -> THFex,11.0,,,7.65450010000003,-3.34549989999997,,False
-toya2010,pyk_5h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,0.237637879430019,-0.762362120569981,,False
-toya2010,pyk_5h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.00000012714929e-07,-0.9999998999999873,,False
-toya2010,pyk_6h,lumped,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,62.5878241211393,16.5878241211393,,False
-toya2010,pyk_6h,mechanistic,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,62.6942454286525,16.6942454286525,,False
-toya2010,pyk_6h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,80.5292747070463,5.529274707046298,,False
-toya2010,pyk_6h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,80.5647484762175,5.564748476217503,,False
-toya2010,pyk_6h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,80.5292747070464,5.529274747046401,,False
-toya2010,pyk_6h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,80.5647484762175,5.564748516217506,,False
-toya2010,pyk_6h,lumped,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,80.5292747070464,5.529274657046386,,False
-toya2010,pyk_6h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,80.5647484762173,5.564748426217292,,False
-toya2010,pyk_6h,lumped,r9,True,GAP (abc) <-> PGA (abc),163.0,,,168.529274707047,5.529274707046994,,False
-toya2010,pyk_6h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),163.0,,,168.564748476218,5.564748476218,,False
-toya2010,pyk_6h,lumped,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,158.529274707046,4.529274677046004,,False
-toya2010,pyk_6h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,158.564748476218,4.564748446218005,,False
-toya2010,pyk_6h,lumped,r13,True,PEP (abc) -> Pyr (abc),100.0,,,43.4362307310883,-56.5637692689117,,False
-toya2010,pyk_6h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),100.0,,,19.7425366720713,-80.2574633279287,,False
-toya2010,pyk_6h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,114.529274707046,4.5292747070459995,,False
-toya2010,pyk_6h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,114.564748476218,4.564748476218,,False
-toya2010,pyk_6h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,58.529274707046,4.5292747070459995,,False
-toya2010,pyk_6h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,58.5647484762176,4.564748476217602,,False
-toya2010,pyk_6h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,58.5292747070461,4.529274707046099,,False
-toya2010,pyk_6h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,58.5647484762176,4.564748476217602,,False
-toya2010,pyk_6h,lumped,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),46.0,,,50.529274707046,4.5292747070459995,,False
-toya2010,pyk_6h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),46.0,,,50.5647484762177,4.5647484762177015,,False
-toya2010,pyk_6h,lumped,r18,True,Suc (abcd) <-> Fum (abcd),46.0,,,50.529274707046,4.5292747070459995,,False
-toya2010,pyk_6h,mechanistic,r18,True,Suc (abcd) <-> Fum (abcd),46.0,,,50.5647484762176,4.564748476217602,,False
-toya2010,pyk_6h,lumped,r20,True,Fum (abcd) <-> Mal (abcd),46.0,,,50.5292747070458,4.529274707045801,,False
-toya2010,pyk_6h,mechanistic,r20,True,Fum (abcd) <-> Mal (abcd),46.0,,,50.5647484762176,4.564748476217602,,False
-toya2010,pyk_6h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,-40.5637692689124,-56.563769268912395,,False
-toya2010,pyk_6h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,-64.2574633279293,-80.25746332792929,,False
-toya2010,pyk_6h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,111.093043975958,61.093043975958,,False
-toya2010,pyk_6h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,134.822211804147,84.822211804147,,False
-toya2010,pyk_6h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,91.0930439759577,61.0930439759577,,False
-toya2010,pyk_6h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,114.822211804147,84.822211804147,,False
-toya2010,pyk_6h,lumped,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,35.4121758788608,-16.5878241211392,,False
-toya2010,pyk_6h,mechanistic,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,35.3057545713475,-16.6942454286525,,False
-toya2010,pyk_6h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,35.4121758788608,-16.5878241211392,,False
-toya2010,pyk_6h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,35.3057545713475,-16.6942454286525,,False
-toya2010,pyk_6h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,17.4707252929537,-5.529274707046309,,False
-toya2010,pyk_6h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,17.4352515237825,-5.564748476217506,,False
-toya2010,pyk_6h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,17.9414505859058,-12.058549414094191,,False
-toya2010,pyk_6h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,17.8705030475649,-12.129496952435094,,False
-toya2010,pyk_6h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,10.4707252929536,-5.529274707046399,,False
-toya2010,pyk_6h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,10.4352515237826,-5.5647484762173995,,False
-toya2010,pyk_6h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,10.4707252929535,-5.529274710046501,,False
-toya2010,pyk_6h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,10.4352515237825,-5.564748479217501,,False
-toya2010,pyk_6h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,7.47072529295355,-5.52927470704645,,False
-toya2010,pyk_6h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,7.43525152378261,-5.56474847621739,,False
+toya2010,pyk_5h,lumped,r63,False,CO2in -> CO2ex,352.0,,,964.186710518388,612.186710518388,,False
+toya2010,pyk_5h,mechanistic,r63,False,CO2in -> CO2ex,352.0,,,972.672984136503,620.672984136503,,False
+toya2010,pyk_5h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,725.18671051839,685.18671051839,,False
+toya2010,pyk_5h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,733.672984136501,693.672984136501,,False
+toya2010,pyk_5h,lumped,r65,False,THFin -> THFex,11.0,,,8.86197000940754,-2.138029990592459,,False
+toya2010,pyk_5h,mechanistic,r65,False,THFin -> THFex,11.0,,,9.73053890494884,-1.2694610950511596,,False
+toya2010,pyk_5h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.2074700094075,0.20747000940749993,,False
+toya2010,pyk_5h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,2.07603890494882,1.07603890494882,,False
+toya2010,pyk_6h,lumped,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,64.0966956249322,18.096695624932195,,False
+toya2010,pyk_6h,mechanistic,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,63.8848010341757,17.8848010341757,,False
+toya2010,pyk_6h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,81.0322318749773,6.032231874977299,,False
+toya2010,pyk_6h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,80.9616003447252,5.961600344725198,,False
+toya2010,pyk_6h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,81.0322318749774,6.032231914977402,,False
+toya2010,pyk_6h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,80.9616003447252,5.961600384725202,,False
+toya2010,pyk_6h,lumped,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,81.0322318749774,6.032231824977387,,False
+toya2010,pyk_6h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,80.9616003447252,5.961600294725187,,False
+toya2010,pyk_6h,lumped,r9,True,GAP (abc) <-> PGA (abc),163.0,,,169.032231874979,6.032231874979004,,False
+toya2010,pyk_6h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),163.0,,,168.961600344725,5.961600344725014,,False
+toya2010,pyk_6h,lumped,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,159.032231874979,5.032231844979009,,False
+toya2010,pyk_6h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,158.961600344726,4.961600314726013,,False
+toya2010,pyk_6h,lumped,r13,True,PEP (abc) -> Pyr (abc),100.0,,,47.0234812357659,-52.9765187642341,,False
+toya2010,pyk_6h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),100.0,,,48.8956219206266,-51.1043780793734,,False
+toya2010,pyk_6h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,115.032231874977,5.0322318749770005,,False
+toya2010,pyk_6h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,114.961600344726,4.961600344725994,,False
+toya2010,pyk_6h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,59.032231874977,5.0322318749770005,,False
+toya2010,pyk_6h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,58.9616003447258,4.961600344725802,,False
+toya2010,pyk_6h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,59.032231874977,5.0322318749770005,,False
+toya2010,pyk_6h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,58.9616003447259,4.961600344725902,,False
+toya2010,pyk_6h,lumped,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),46.0,,,51.032231874977,5.0322318749770005,,False
+toya2010,pyk_6h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),46.0,,,50.961600344726,4.961600344726001,,False
+toya2010,pyk_6h,lumped,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),46.0,,,51.032231874977,5.0322318749770005,,False
+toya2010,pyk_6h,mechanistic,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),46.0,,,50.961600344726,4.961600344726001,,False
+toya2010,pyk_6h,lumped,r20,True,Fum (abcd|dcba) <-> Mal (abcd),46.0,,,51.0322318749768,5.032231874976802,,False
+toya2010,pyk_6h,mechanistic,r20,True,Fum (abcd|dcba) <-> Mal (abcd),46.0,,,50.9616003447258,4.961600344725802,,False
+toya2010,pyk_6h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,-36.9765187642352,-52.976518764235195,,False
+toya2010,pyk_6h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,-35.1043780793734,-51.10437807937339,,False
+toya2010,pyk_6h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,108.008750639211,58.008750639211,,False
+toya2010,pyk_6h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,106.065978424099,56.065978424099,,False
+toya2010,pyk_6h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,88.0087506392111,58.0087506392111,,False
+toya2010,pyk_6h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,86.0659784240995,56.0659784240995,,False
+toya2010,pyk_6h,lumped,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,33.9033043750679,-18.096695624932103,,False
+toya2010,pyk_6h,mechanistic,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,34.1151989658244,-17.884801034175602,,False
+toya2010,pyk_6h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,33.903304375068,-18.096695624932003,,False
+toya2010,pyk_6h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,34.1151989658244,-17.884801034175602,,False
+toya2010,pyk_6h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,16.9677681250227,-6.032231874977306,,False
+toya2010,pyk_6h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,17.0383996552748,-5.9616003447252055,,False
+toya2010,pyk_6h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,16.9355362500428,-13.064463749957191,,False
+toya2010,pyk_6h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,17.0767993105492,-12.923200689450791,,False
+toya2010,pyk_6h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,9.96776812502259,-6.032231874977411,,False
+toya2010,pyk_6h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,10.0383996552749,-5.961600344725101,,False
+toya2010,pyk_6h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,9.96776812502256,-6.0322318779774395,,False
+toya2010,pyk_6h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,10.0383996552749,-5.961600347725101,,False
+toya2010,pyk_6h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,6.96776812502257,-6.03223187497743,,False
+toya2010,pyk_6h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,7.03839965527489,-5.96160034472511,,False
 toya2010,pyk_6h,lumped,r41,True,PGA (abc) -> preSer (abc),10.0,,,10.0,0.0,,False
-toya2010,pyk_6h,mechanistic,r41,True,PGA (abc) -> preSer (abc),10.0,,,9.99999999999968,-3.197442310920451e-13,,False
+toya2010,pyk_6h,mechanistic,r41,True,PGA (abc) -> preSer (abc),10.0,,,9.99999999999975,-2.504663143554353e-13,,False
 toya2010,pyk_6h,lumped,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),7.654499999999999,,,7.65450000000004,4.085620730620576e-14,,False
-toya2010,pyk_6h,mechanistic,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),7.654499999999999,,,7.65449999999997,-2.842170943040401e-14,,False
-toya2010,pyk_6h,lumped,r63,False,CO2in -> CO2ex,352.0,,,371.297574804744,19.297574804743988,,False
-toya2010,pyk_6h,mechanistic,r63,False,CO2in -> CO2ex,352.0,,,365.729880765502,13.729880765502003,,False
-toya2010,pyk_6h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,132.297574804746,92.297574804746,,False
-toya2010,pyk_6h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,126.729880765502,86.729880765502,,False
-toya2010,pyk_6h,lumped,r65,False,THFin -> THFex,11.0,,,7.8445520758479,-3.1554479241521003,,False
-toya2010,pyk_6h,mechanistic,r65,False,THFin -> THFex,11.0,,,8.59900816765657,-2.400991832343429,,False
-toya2010,pyk_6h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,0.190052075847857,-0.809947924152143,,False
-toya2010,pyk_6h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,0.944508167656602,-0.05549183234339805,,False
-toya2010,pyk_7h,lumped,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,67.9284312901481,21.928431290148097,,False
-toya2010,pyk_7h,mechanistic,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,68.4221232564566,22.4221232564566,,False
-toya2010,pyk_7h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,82.3094770967159,7.309477096715895,,False
-toya2010,pyk_7h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,82.4740410854856,7.474041085485595,,False
-toya2010,pyk_7h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,82.309477096716,7.309477136715998,,False
-toya2010,pyk_7h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,82.4740410854855,7.474041125485499,,False
-toya2010,pyk_7h,lumped,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,82.309477096716,7.309477046715983,,False
-toya2010,pyk_7h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,82.4740410854855,7.4740410354854845,,False
-toya2010,pyk_7h,lumped,r9,True,GAP (abc) <-> PGA (abc),163.0,,,170.309477096716,7.3094770967159945,,False
-toya2010,pyk_7h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),163.0,,,170.474041085485,7.474041085484998,,False
-toya2010,pyk_7h,lumped,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,160.309477096716,6.309477066715999,,False
-toya2010,pyk_7h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,160.474041085486,6.474041055485998,,False
-toya2010,pyk_7h,lumped,r13,True,PEP (abc) -> Pyr (abc),100.0,,,70.4518782241455,-29.548121775854497,,False
-toya2010,pyk_7h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),100.0,,,84.3238748685696,-15.676125131430396,,False
-toya2010,pyk_7h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,116.309477096716,6.3094770967159945,,False
-toya2010,pyk_7h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,116.474041085486,6.474041085485993,,False
-toya2010,pyk_7h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,60.3094770967156,6.309477096715597,,False
-toya2010,pyk_7h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,60.4740410854856,6.474041085485602,,False
-toya2010,pyk_7h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,60.3094770967157,6.309477096715703,,False
-toya2010,pyk_7h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,60.4740410854857,6.474041085485702,,False
-toya2010,pyk_7h,lumped,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),46.0,,,52.3094770967156,6.309477096715597,,False
-toya2010,pyk_7h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde) + CO2in (a),46.0,,,52.4740410854857,6.474041085485702,,False
-toya2010,pyk_7h,lumped,r18,True,Suc (abcd) <-> Fum (abcd),46.0,,,52.3094770967156,6.309477096715597,,False
-toya2010,pyk_7h,mechanistic,r18,True,Suc (abcd) <-> Fum (abcd),46.0,,,52.4740410854856,6.474041085485602,,False
-toya2010,pyk_7h,lumped,r20,True,Fum (abcd) <-> Mal (abcd),46.0,,,52.3094770967154,6.309477096715398,,False
-toya2010,pyk_7h,mechanistic,r20,True,Fum (abcd) <-> Mal (abcd),46.0,,,52.4740410854856,6.474041085485602,,False
-toya2010,pyk_7h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,-13.5481217758552,-29.548121775855194,,False
-toya2010,pyk_7h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,0.323874868568964,-15.676125131431029,,False
-toya2010,pyk_7h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,85.8575988725703,35.85759887257031,,False
-toya2010,pyk_7h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,72.1501662169165,22.150166216916503,,False
-toya2010,pyk_7h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,65.85759887257,35.857598872569994,,False
-toya2010,pyk_7h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,52.1501662169176,22.150166216917597,,False
-toya2010,pyk_7h,lumped,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,30.071568709852,-21.928431290148,,False
-toya2010,pyk_7h,mechanistic,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,29.5778767435434,-22.4221232564566,,False
-toya2010,pyk_7h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,30.0715687098521,-21.9284312901479,,False
-toya2010,pyk_7h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,29.5778767435434,-22.4221232564566,,False
-toya2010,pyk_7h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,15.6905229032841,-7.3094770967159075,,False
-toya2010,pyk_7h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,15.5259589145144,-7.474041085485608,,False
-toya2010,pyk_7h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,14.3810458065655,-15.618954193434494,,False
-toya2010,pyk_7h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,14.0519178290288,-15.948082170971192,,False
-toya2010,pyk_7h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,8.69052290328403,-7.30947709671597,,False
-toya2010,pyk_7h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,8.52595891451455,-7.4740410854854495,,False
-toya2010,pyk_7h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,8.69052290328395,-7.30947709971605,,False
-toya2010,pyk_7h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,8.52595891451451,-7.474041088485491,,False
-toya2010,pyk_7h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,5.69052290328396,-7.30947709671604,,False
-toya2010,pyk_7h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,5.52595891451458,-7.47404108548542,,False
+toya2010,pyk_6h,mechanistic,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),7.654499999999999,,,7.65450000000005,5.1514348342607263e-14,,False
+toya2010,pyk_6h,lumped,r63,False,CO2in -> CO2ex,352.0,,,369.260550625194,17.260550625194014,,False
+toya2010,pyk_6h,mechanistic,r63,False,CO2in -> CO2ex,352.0,,,367.056792839448,15.056792839448008,,False
+toya2010,pyk_6h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,130.260550625195,90.26055062519501,,False
+toya2010,pyk_6h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,128.056792839445,88.056792839445,,False
+toya2010,pyk_6h,lumped,r65,False,THFin -> THFex,11.0,,,7.65450010000004,-3.34549989999996,,False
+toya2010,pyk_6h,mechanistic,r65,False,THFin -> THFex,11.0,,,7.65450010000006,-3.3454998999999397,,False
+toya2010,pyk_6h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.00000004721323e-07,-0.9999998999999953,,False
+toya2010,pyk_6h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.00000007829948e-07,-0.9999998999999922,,False
+toya2010,pyk_7h,lumped,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,69.9083562367458,23.908356236745803,,False
+toya2010,pyk_7h,mechanistic,r2,True,G6P (abcdef) <-> F6P (abcdef),46.0,,,70.4211792718677,24.4211792718677,,False
+toya2010,pyk_7h,lumped,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,82.9694520789151,7.969452078915097,,False
+toya2010,pyk_7h,mechanistic,r4,True,F6P (abcdef) -> FBP (abcdef),75.0,,,83.1403930906227,8.140393090622695,,False
+toya2010,pyk_7h,lumped,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,82.9694520789152,7.9694521189152,,False
+toya2010,pyk_7h,mechanistic,r5,True,FBP (abcdef) <-> DHAP (cba) + GAP (def),74.99999996,,,83.1403930906226,8.140393130622599,,False
+toya2010,pyk_7h,lumped,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,82.9694520789153,7.969452028915285,,False
+toya2010,pyk_7h,mechanistic,r7,True,DHAP (abc) <-> GAP (abc),75.00000005000001,,,83.1403930906228,8.140393040622783,,False
+toya2010,pyk_7h,lumped,r9,True,GAP (abc) <-> PGA (abc),163.0,,,170.969452078916,7.969452078915992,,False
+toya2010,pyk_7h,mechanistic,r9,True,GAP (abc) <-> PGA (abc),163.0,,,171.140393090622,8.140393090622013,,False
+toya2010,pyk_7h,lumped,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,160.969452078916,6.969452048915997,,False
+toya2010,pyk_7h,mechanistic,r11,True,PGA (abc) <-> PEP (abc),154.00000003,,,161.140393090624,7.140393060624007,,False
+toya2010,pyk_7h,lumped,r13,True,PEP (abc) -> Pyr (abc),100.0,,,88.1541009992251,-11.845899000774907,,False
+toya2010,pyk_7h,mechanistic,r13,True,PEP (abc) -> Pyr (abc),100.0,,,94.4989995331509,-5.501000466849106,,False
+toya2010,pyk_7h,lumped,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,116.969452078915,6.969452078914998,,False
+toya2010,pyk_7h,mechanistic,r14,True,Pyr (abc) -> AcCOA (bc) + CO2in (a),110.0,,,117.140393090623,7.140393090622993,,False
+toya2010,pyk_7h,lumped,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,60.9694520789149,6.969452078914898,,False
+toya2010,pyk_7h,mechanistic,r15,True,AcCOA (ab) + Oxa (cdef) -> IsoCit (fedbac),54.0,,,61.1403930906229,7.140393090622901,,False
+toya2010,pyk_7h,lumped,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,60.9694520789149,6.969452078914898,,False
+toya2010,pyk_7h,mechanistic,r16,True,IsoCit (abcdef) -> aKG (abcde) + CO2in (f),54.0,,,61.1403930906229,7.140393090622901,,False
+toya2010,pyk_7h,lumped,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),46.0,,,52.9694520789149,6.969452078914898,,False
+toya2010,pyk_7h,mechanistic,r17,True,aKG (abcde) -> Suc (bcde|edcb) + CO2in (a),46.0,,,53.140393090623,7.140393090623,,False
+toya2010,pyk_7h,lumped,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),46.0,,,52.9694520789149,6.969452078914898,,False
+toya2010,pyk_7h,mechanistic,r18,True,Suc (abcd|dcba) <-> Fum (abcd|dcba),46.0,,,53.140393090623,7.140393090623,,False
+toya2010,pyk_7h,lumped,r20,True,Fum (abcd|dcba) <-> Mal (abcd),46.0,,,52.9694520789146,6.9694520789146,,False
+toya2010,pyk_7h,mechanistic,r20,True,Fum (abcd|dcba) <-> Mal (abcd),46.0,,,53.1403930906229,7.140393090622901,,False
+toya2010,pyk_7h,lumped,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,4.15410099922519,-11.845899000774804,,False
+toya2010,pyk_7h,mechanistic,r22,True,Mal (abcd) <-> Oxa (abcd),15.999999999999993,,,10.4989995331489,-5.501000466851092,,False
+toya2010,pyk_7h,lumped,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,68.81535107969,18.815351079690004,,False
+toya2010,pyk_7h,mechanistic,r25,True,PEP (abc) + CO2in (d) <-> Oxa (abcd),50.0,,,62.6413935574724,12.641393557472398,,False
+toya2010,pyk_7h,lumped,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,48.8153510796898,18.815351079689798,,False
+toya2010,pyk_7h,mechanistic,r27,True,Mal (abcd) -> Pyr (abc) + CO2in (d),30.0,,,42.6413935574728,12.641393557472803,,False
+toya2010,pyk_7h,lumped,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,28.0916437632543,-23.9083562367457,,False
+toya2010,pyk_7h,mechanistic,r28,True,G6P (abcdef) -> PG6 (abcdef),52.0,,,27.5788207281322,-24.4211792718678,,False
+toya2010,pyk_7h,lumped,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,28.0916437632543,-23.9083562367457,,False
+toya2010,pyk_7h,mechanistic,r29,True,PG6 (abcdef) -> Ru5P (bcdef) + CO2in (a),52.0,,,27.5788207281322,-24.4211792718678,,False
+toya2010,pyk_7h,lumped,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,15.0305479210849,-7.969452078915108,,False
+toya2010,pyk_7h,mechanistic,r30,True,Ru5P (abcde) <-> R5P (abcde),23.000000000000007,,,14.8596069093774,-8.140393090622608,,False
+toya2010,pyk_7h,lumped,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,13.0610958421676,-16.938904157832393,,False
+toya2010,pyk_7h,mechanistic,r32,True,Ru5P (abcde) <-> Xu5P (abcde),29.999999999999993,,,12.7192138187547,-17.280786181245293,,False
+toya2010,pyk_7h,lumped,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,8.03054792108475,-7.96945207891525,,False
+toya2010,pyk_7h,mechanistic,r34,True,R5P (abcde) + Xu5P (fghij) <-> S7P (fgabcde) + GAP (hij),16.0,,,7.8596069093775,-8.1403930906225,,False
+toya2010,pyk_7h,lumped,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,8.03054792108472,-7.96945208191528,,False
+toya2010,pyk_7h,mechanistic,r36,True,GAP (abc) + S7P (defghij) <-> F6P (defabc) + E4P (ghij),16.000000003,,,7.85960690937743,-8.14039309362257,,False
+toya2010,pyk_7h,lumped,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,5.03054792108473,-7.96945207891527,,False
+toya2010,pyk_7h,mechanistic,r38,True,E4P (abcd) + Xu5P (efghi) <-> F6P (efabcd) + GAP (ghi),13.0,,,4.85960690937749,-8.14039309062251,,False
 toya2010,pyk_7h,lumped,r41,True,PGA (abc) -> preSer (abc),10.0,,,10.0,0.0,,False
-toya2010,pyk_7h,mechanistic,r41,True,PGA (abc) -> preSer (abc),10.0,,,9.99999999999968,-3.197442310920451e-13,,False
+toya2010,pyk_7h,mechanistic,r41,True,PGA (abc) -> preSer (abc),10.0,,,9.99999999999971,-2.8954616482224083e-13,,False
 toya2010,pyk_7h,lumped,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),7.654499999999999,,,7.65450000000004,4.085620730620576e-14,,False
-toya2010,pyk_7h,mechanistic,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),7.654499999999999,,,7.65449999999997,-2.842170943040401e-14,,False
-toya2010,pyk_7h,lumped,r63,False,CO2in -> CO2ex,352.0,,,410.172573432221,58.172573432220986,,False
-toya2010,pyk_7h,mechanistic,r63,False,CO2in -> CO2ex,352.0,,,416.276316009997,64.276316009997,,False
-toya2010,pyk_7h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,171.172573432222,131.172573432222,,False
-toya2010,pyk_7h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,177.276316009997,137.276316009997,,False
-toya2010,pyk_7h,lumped,r65,False,THFin -> THFex,11.0,,,18.8523249806739,7.852324980673899,,False
-toya2010,pyk_7h,mechanistic,r65,False,THFin -> THFex,11.0,,,8.78046970040556,-2.2195302995944406,,False
-toya2010,pyk_7h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,11.1978249806739,10.1978249806739,,False
-toya2010,pyk_7h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,1.12596970040559,0.12596970040558997,,False
+toya2010,pyk_7h,mechanistic,r42,True,preSer (abc) <-> preGly (ab) + THFin (c),7.654499999999999,,,7.65450000000002,2.1316282072803006e-14,,False
+toya2010,pyk_7h,lumped,r63,False,CO2in -> CO2ex,352.0,,,419.660243179741,67.66024317974097,,False
+toya2010,pyk_7h,mechanistic,r63,False,CO2in -> CO2ex,352.0,,,423.849047746829,71.849047746829,,False
+toya2010,pyk_7h,lumped,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,180.660243179742,140.660243179742,,False
+toya2010,pyk_7h,mechanistic,r64,True,SubsCO2 (a) -> CO2in (a),40.0,,,184.849047746828,144.849047746828,,False
+toya2010,pyk_7h,lumped,r65,False,THFin -> THFex,11.0,,,7.98830734521179,-3.0116926547882104,,False
+toya2010,pyk_7h,mechanistic,r65,False,THFin -> THFex,11.0,,,10.1185127144286,-0.8814872855713993,,False
+toya2010,pyk_7h,lumped,r66,True,SubsTHF (a) -> THFin (a),1.0,,,0.33380734521175,-0.66619265478825,,False
+toya2010,pyk_7h,mechanistic,r66,True,SubsTHF (a) -> THFin (a),1.0,,,2.46401271442859,1.46401271442859,,False

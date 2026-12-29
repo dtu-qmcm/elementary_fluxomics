@@ -856,6 +856,7 @@ TOYA_RENAME = {"6PG": "PG6"}
 TOYA_DECOMPOSITIONS = [{"reaction": "r5", **FBA},                                   # aldolase
                        {"reaction": "r16", "release": "aKG", "bound": "ICDH_AKG"},  # ICDH
                        {"reaction": "r27", "release": "Pyr", "bound": "ME_Pyr"}]    # malic enzyme
+TOYA_SYMMETRIC = {"Suc", "Fum"}   # both orientations equally likely; the published maps keep one
 TOYA_EXTERNAL = re.compile(r"(ex|^Glc|^Subs\w+)$")
 
 
@@ -888,7 +889,8 @@ def transitions(subs, prods):
 
 def toya_network(rows):
     """Network with every forward/backward pair of the published model merged into one
-    reversible reaction (named after the forward one), its fluxes as net and exchange."""
+    reversible reaction (named after the forward one), its fluxes as net and exchange.
+    Succinate and fumarate are symmetric here, unlike in the published atom maps."""
     rxns = toya_reactions(rows)
     by_id = {r[0]: r for r in rxns}
     partner = {}
@@ -904,7 +906,8 @@ def toya_network(rows):
     for rid, subs, prods, flux, is_fixed in rxns:
         if rid in partner and int(partner[rid][1:]) < int(rid[1:]):
             continue
-        term = lambda side: [(1.0, n, [a] if a else []) for n, a in side]
+        term = lambda side: [(1.0, n, [a, a[::-1]] if a and n in TOYA_SYMMETRIC else [a] if a
+                              else []) for n, a in side]
         rev = rid in partner
         network.append(lc.reaction(rid, lc.equation_text(term(subs), term(prods), rev), rev))
         if rev:
@@ -995,7 +998,8 @@ def toya2010():
                "ms": ms}
         notes = (f"Network, atom maps, fixed fluxes and initial fluxes: Maeda et al. 2016 sheet "
                  f"{sheet} (Toya 2010's model and fluxes). Forward/backward pairs merged into "
-                 f"reversible reactions: {', '.join(pairs)}. MIDs and SDs: Garcia Martin et al. "
+                 f"reversible reactions: {', '.join(pairs)}. Succinate and fumarate are made symmetric "
+                 f"(the published atom maps keep one orientation). MIDs and SDs: Garcia Martin et al. "
                  f"2015 S1 Code, GAMSfiles/{ds} (Toya's CE-TOF-MS MIDs of free intracellular "
                  f"metabolites, natural-abundance corrected: fitted without natural isotopes "
                  f"and without G-values). SD: the published SD of each isotopologue (0.001-0.021). Tracer purity 1, as "

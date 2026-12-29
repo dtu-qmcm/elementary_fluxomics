@@ -64,17 +64,17 @@
    },
    {
     "id": "r17",
-    "equation": "aKG (abcde) -> Suc (bcde) + CO2in (a)",
+    "equation": "aKG (abcde) -> Suc (bcde|edcb) + CO2in (a)",
     "reversible": false
    },
    {
     "id": "r18",
-    "equation": "Suc (abcd) <-> Fum (abcd)",
+    "equation": "Suc (abcd|dcba) <-> Fum (abcd|dcba)",
     "reversible": true
    },
    {
     "id": "r20",
-    "equation": "Fum (abcd) <-> Mal (abcd)",
+    "equation": "Fum (abcd|dcba) <-> Mal (abcd)",
     "reversible": true
    },
    {
@@ -321,17 +321,17 @@
    },
    {
     "id": "r17",
-    "equation": "aKG (abcde) -> Suc (bcde) + CO2in (a)",
+    "equation": "aKG (abcde) -> Suc (bcde|edcb) + CO2in (a)",
     "reversible": false
    },
    {
     "id": "r18",
-    "equation": "Suc (abcd) <-> Fum (abcd)",
+    "equation": "Suc (abcd|dcba) <-> Fum (abcd|dcba)",
     "reversible": true
    },
    {
     "id": "r20",
-    "equation": "Fum (abcd) <-> Mal (abcd)",
+    "equation": "Fum (abcd|dcba) <-> Mal (abcd)",
     "reversible": true
    },
    {
@@ -1263,7 +1263,7 @@
   "ssr": null,
   "source": "Maeda 2016 S1D"
  },
- "notes": "Network, atom maps, fixed fluxes and initial fluxes: Maeda et al. 2016 sheet S1D (Toya 2010's model and fluxes). Forward/backward pairs merged into reversible reactions: r2/r3, r5/r6, r7/r8, r9/r10, r11/r12, r18/r19, r20/r21, r22/r23, r25/r26, r30/r31, r32/r33, r34/r35, r36/r37, r38/r39, r42/r43. MIDs and SDs: Garcia Martin et al. 2015 S1 Code, GAMSfiles/pyk6h (Toya's CE-TOF-MS MIDs of free intracellular metabolites, natural-abundance corrected: fitted without natural isotopes and without G-values). SD: the published SD of each isotopologue (0.001-0.021). Tracer purity 1, as in the GAMS inputs. Drains fixed at the strain's published values for every time point. The published fluxes, used as initial values, do not balance exactly (imbalances {'PGA': -1.0, 'CO2in': -70.0, 'Ru5P': -1.0, 'Xu5P': 1.0, 'THFin': -2.3455}); INCA projects them onto the steady state.",
+ "notes": "Network, atom maps, fixed fluxes and initial fluxes: Maeda et al. 2016 sheet S1D (Toya 2010's model and fluxes). Forward/backward pairs merged into reversible reactions: r2/r3, r5/r6, r7/r8, r9/r10, r11/r12, r18/r19, r20/r21, r22/r23, r25/r26, r30/r31, r32/r33, r34/r35, r36/r37, r38/r39, r42/r43. Succinate and fumarate are made symmetric (the published atom maps keep one orientation). MIDs and SDs: Garcia Martin et al. 2015 S1 Code, GAMSfiles/pyk6h (Toya's CE-TOF-MS MIDs of free intracellular metabolites, natural-abundance corrected: fitted without natural isotopes and without G-values). SD: the published SD of each isotopologue (0.001-0.021). Tracer purity 1, as in the GAMS inputs. Drains fixed at the strain's published values for every time point. The published fluxes, used as initial values, do not balance exactly (imbalances {'PGA': -1.0, 'CO2in': -70.0, 'Ru5P': -1.0, 'Xu5P': 1.0, 'THFin': -2.3455}); INCA projects them onto the steady state.",
  "g_values": false,
  "natural_abundance_corrected": true
 }

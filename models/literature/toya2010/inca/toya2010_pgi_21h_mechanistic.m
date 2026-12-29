@@ -153,6 +153,8 @@ x = [x{:}];
 
 % model
 m = model(r, 'expts', x);
+m.mets{'Suc'}.sym = list('rotate180', atommap('1:4 2:3 3:2 4:1'));
+m.mets{'Fum'}.sym = list('rotate180', atommap('1:4 2:3 3:2 4:1'));
 m.options.sim_ss = true;
 m.options.sim_na = false;     % the MIDs are corrected for natural isotopes
 m.options.sim_more = false;
