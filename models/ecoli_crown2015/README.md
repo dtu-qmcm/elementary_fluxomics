@@ -1,5 +1,7 @@
 # E. coli Crown et al. 2015 Model
 
+`other_scripts/` and `results/other_scripts/` named below were removed from `main`; commit `f74124e` still has them.
+
 ## Source
 
 **Paper**: "Integrated 13C-metabolic flux analysis of 14 parallel labeling experiments in Escherichia coli"

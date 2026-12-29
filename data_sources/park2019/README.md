@@ -71,7 +71,7 @@ Quirks of the published files, recorded but not fixed:
 1. **Variances.** The paper replaced zero variances by 0.01² and clipped every variance to
    [max(p25, 0.004²), min(p75, 0.035²)] ("account for low variance to avoid overfitting").
    **`sd` = these SDs** since 2026-12-28, and the INCA fits use them. The saved freeflux fits
-   (`results/paper_scripts/park2019_fit/`) and `results/other_scripts/park2019_inca_sd_floor/`
+   (`results/paper_scripts/park2019_fit/`) and `results/other_scripts/park2019_inca_sd_floor/` (commit `f74124e`)
    used max(replicate SD, 0.004).
    - Without a minimum, near-zero isotopologues with replicate SDs down to ~1e-8 dominated every fit.
    - Examples: Clostridia DHAP M+3, and the E. coli P/O-shift FBP M+6, which [1,2-¹³C₂]glucose cannot produce.

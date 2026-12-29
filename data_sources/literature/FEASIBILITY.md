@@ -23,7 +23,7 @@ open-access papers that republish its data. Closed articles were not obtained.
 | Peng et al. 2004 | not obtainable (closed) | ? | ? | ? | **not feasible**: nothing can be verified |
 | Li et al. 2006 | not obtainable (closed) | ? | ? | ? | **not feasible**: nothing can be verified |
 | Toya et al. 2010 | yes, pyk and pgi only (Maeda et al. 2016, S1C/S1D) | yes | yes (Garcia Martin et al. 2015 S1 Code) | drains fixed as in Maeda S1 | **feasible from secondary sources**, pyk and pgi (wild type: no network/drains published) |
-| Crown et al. 2015 | yes | yes | yes | yes | done earlier: `other_scripts/crown2015_*` |
+| Crown et al. 2015 | yes | yes | yes | yes | done earlier: `model_fits/fluxomics/crown2015_*` |
 | Leighty & Antoniewicz 2013 | yes (Table S1) | yes, purities | yes (Table S4, raw) | glucose, acetate | **built**: `leighty2013/complete_mfa` |
 | Leighty & Antoniewicz 2012 | Leighty 2013 network + CO2 exchange (Table 2B) | [U-¹³C] fractions | yes (Table 1, raw) | acetate inferred | **built**: `leighty2012/combined_u13c` |
 | Gonzalez et al. 2017 | yes (mmc5, per condition) | yes, purities | yes (mmc4, raw) | yes (Table 1 yields) | **built**: 4 conditions |

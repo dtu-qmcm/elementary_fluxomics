@@ -16,8 +16,11 @@ Scripts are split into two folders, and their outputs follow the same split unde
 
 - `paper_scripts/` holds the scripts behind the paper, one subfolder per analysis, with
   results in `results/paper_scripts/<set>/`. See [`paper_scripts/README.md`](paper_scripts/README.md).
-- `other_scripts/` holds exploratory, superseded and supplementary scripts, with results in
-  `results/other_scripts/`.
+- `model_fits/` holds the fits of published ¹³C data with aggregated and mechanistic networks and
+  the comparison between them, with results in `results/model_fits/`. See
+  [`model_fits/README.md`](model_fits/README.md).
+
+Earlier exploratory scripts (`other_scripts/`) were removed; commit `f74124e` is the last one with them.
 
 Run scripts from the repository root, e.g. `uv run python paper_scripts/gibbs_landscape/gibbs_landscape_2d.py --mode ne`.
 The top-level `figures/` holds the hand-assembled (Inkscape) paper figures; figures
@@ -44,23 +47,6 @@ written by scripts go to a `figures/` subfolder of their results folder.
 | `parameter_identifiability/` | `fisher_information.py` | Fisher information matrix identifiability analysis |
 | `standard_ne_fit/` | `gibbs_high_oxppp_fit_ne.py` | Aggregated vs mechanistic freeflux fits on the standard near-equilibrium flux map |
 | `standard_ne_fit/` | `gibbs_high_oxppp_comparison_ne.py` | Simulation setup imported by the fit; run alone, compares MIDs on the high-oxPPP map |
-
-### Other scripts (`other_scripts/`)
-
-| Script | Description |
-|--------|-------------|
-| `enzyme_simulation_random_instationary.py` | Random uni-bi enzyme mechanism with instationary isotope labeling |
-| `enzyme_utils_random.py` | Shared constants and functions for random mechanism |
-| `psis_loo_comparison.py` | PSIS-LOO cross-validation comparing ordered vs random enzyme mechanisms |
-| `gibbs_comparison_1d.py` | Compare mechanistic vs non-mechanistic model as FBA dG varies |
-| `gibbs_comparison_fba1_fixed.py` | 1D scan of FBA2 with FBA1 fixed at -3.0 kJ/mol, with timecourse |
-| `gibbs_comparison_fba2_fixed.py` | 1D scan of FBA1 with FBA2 fixed at -2.0 kJ/mol, with timecourse |
-| `gibbs_timecourse_chisquared.py` | Timecourse chi-squared analysis where FBA1 + FBA2 = -5 kJ/mol |
-| `fit_mechanistic_vs_aggregated.py` | Earlier SS/INST fits of aggregated and mechanistic models across FBA partitions |
-| `compare_gibbs_energies.py` | Gibbs energies recovered by the fits of `fit_mechanistic_vs_aggregated.py` |
-| `plot_flux_error_heatmaps.py` | Forward/reverse flux error heatmaps for those fits |
-| `plot_pairplot.py` | Posterior pairplot of the 11-parameter MCMC fits |
-| `plot_transition_state_diagram.py` | Free-energy profiles from the 7- and 11-parameter MCMC fits |
 
 ## Tests
 

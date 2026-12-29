@@ -135,7 +135,7 @@ formula is not given, so it is left out. pgm: no G6P fragments, as in the paper.
 (pgi) and S1D (pyk). Forward/backward pairs are merged into reversible reactions. MIDs and
 SDs: Garcia Martin 2015 S1 Code. Succinate and fumarate are symmetric here (INCA `sym`), while
 the published atom maps keep one orientation (user decision 2026-12-29). The fits with the
-published maps are kept in `results/other_scripts/toya2010_inca_no_symmetry/`. Tracer purity 1,
+published maps are in commit `f74124e`, `results/other_scripts/toya2010_inca_no_symmetry/`. Tracer purity 1,
 as in those files. Each time point is fitted
 on its own, with the strain's drains from Maeda.
 

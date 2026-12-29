@@ -11,7 +11,7 @@ This repository contains ¹³C metabolic flux analysis (¹³C-MFA) simulations u
 
 ## Repository Layout
 
-Three script folders, each with its results in `results/<folder>/`:
+Two script folders, each with its results in `results/<folder>/`:
 
 - `model_fits/`: the fits of published data and the comparison between the aggregated and the
   mechanistic models, i.e. what the user works with (see `model_fits/README.md`):
@@ -19,14 +19,16 @@ Three script folders, each with its results in `results/<folder>/`:
   Park 2016) and `model_comparison/`. Shared code is in `common/` (`inca_writer.py`, MATLAB package
   `+incafit`) and `model_comparison/+powertest`. Results: `results/model_fits/<name>/`.
 - `paper_scripts/`: the eight sets behind the paper (map: `paper_scripts/README.md`).
-- `other_scripts/`: everything else, flat.
+
+The former `other_scripts/` and `results/other_scripts/` were removed from `main` on 2026-12-30;
+commit `f74124e` is the last one with them.
 
 Figures a script writes go to a `figures/` subfolder next to its results. The top-level `figures/`
 holds only the hand-assembled (Inkscape) paper figures.
 
 | `paper_scripts/` set | Scripts | Results (`results/paper_scripts/...`) |
 |---|---|---|
-| `common/` | `style.py`, `emu_jax.py`, `enzyme_utils.py` (shared; also used by `other_scripts/` and `tests/`) | — |
+| `common/` | `style.py`, `emu_jax.py`, `enzyme_utils.py` (shared; also used by `model_fits/` and `tests/`) | — |
 | `forward_simulations/` | `gibbs_fba_split_comparison.py` (FFE), `gibbs_fba_split_comparison_ne.py` (NE), `plot_ffe_ne_comparison.py` | `forward_simulations/` |
 | `confidence_contours/` | `gibbs_confidence_contours.py` | `confidence_contours/` |
 | `mcmc_7_params/` | `enzyme_simulation{,_instationary,_no_labeling}.py` (7 identifiable rate parameters), `plot_parameter_comparison_identifiable.py` | `mcmc_7_params/` |
@@ -39,7 +41,7 @@ holds only the hand-assembled (Inkscape) paper figures.
 Scripts import across folders by inserting the folder into `sys.path`
 (e.g. `gibbs_confidence_contours.py` adds `paper_scripts/gibbs_landscape`, and every set
 adds `paper_scripts/common`). Paper scripts sit two levels below the repo root
-(`PROJECT_DIR = SCRIPT_DIR.parent.parent`); `other_scripts/` is flat, one level below.
+(`PROJECT_DIR = SCRIPT_DIR.parent.parent`), as do those of `model_fits/`.
 
 ## Commands
 
@@ -51,9 +53,6 @@ uv sync
 ### Run Gibbs energy analysis (most commonly used)
 ```bash
 uv run python paper_scripts/gibbs_landscape/gibbs_landscape_2d.py          # 2D FBA1/FBA2 landscape
-uv run python other_scripts/gibbs_comparison_1d.py         # Mechanistic vs non-mechanistic
-uv run python other_scripts/gibbs_comparison_fba1_fixed.py # FBA1 fixed, FBA2 varies
-uv run python other_scripts/gibbs_comparison_fba2_fixed.py # FBA2 fixed, FBA1 varies
 ```
 
 ### Run enzyme simulation
@@ -155,8 +154,7 @@ flux** and, for thermodynamic consistency (`ΔG = −RT·ln(v_f/v_b)`), a **posi
   The lumped ΔG is split evenly in magnitude, so each half reaction gets ±0.5 kJ/mol
   (far-from-equilibrium) or ±0.25 kJ/mol (near-equilibrium).
 - `freeflux` applies `set_flux_bounds` to **net** fluxes, so any fitting code must
-  allow negative bounds for these three reactions. See `NEGATIVE_NET_RXNS` in
-  `other_scripts/fit_mechanistic_vs_aggregated.py`.
+  allow negative bounds for these three reactions.
 
 `EC2`/`EC3` are enzyme-bound, so scripts that give `FBA_dhap` a small pool give them
 the same (see `ENZYME_BOUND_METABOLITES`).
@@ -166,9 +164,7 @@ the same (see `ENZYME_BOUND_METABOLITES`).
 The flux distributions in both `glycolysis_fluxes.toml` files close **exactly** for
 every internal metabolite. The independent fluxes are `glc_uptake` (100.0043),
 `G6PDH2r_PGL` (17.4529), `r5p_drain` (1.0), `GLY3PDH` (5.0) and `LDH` (100.0); the
-rest follow from stoichiometry. `INITIAL_FLUXES_MMOL`
-(`other_scripts/fit_mechanistic_vs_aggregated.py`) and `TRUE_NET_FLUXES_MMOL`
-(`other_scripts/plot_flux_error_heatmaps.py`) duplicate these values and must stay in sync.
+rest follow from stoichiometry.
 
 #### High-oxPPP Flux Map (PFK/oxPPP split 50/50)
 
@@ -200,35 +196,12 @@ Scripts for analyzing how Gibbs energy parameters affect isotope labeling patter
 |--------|-------------|-------------------|
 | `gibbs_landscape_2d.py` | 2D scan of FBA1 vs FBA2 Gibbs energies (30x30 grid) | `results/paper_scripts/gibbs_landscape/gibbs_landscape_2d_{ffe,ne}/` |
 | `gibbs_confidence_contours.py` | Likelihood-ratio confidence contours via rotating-ray + optimistix root-finding (parallelized) | `results/paper_scripts/confidence_contours/gibbs_confidence_contours/` |
-| `gibbs_timecourse_chisquared.py` | Chi-squared evolution over time for different FBA1/FBA2 combinations | `results/other_scripts/gibbs_timecourse/` |
 | `gibbs_high_oxppp_comparison_ne.py` | Mechanistic (20:80 FBA1:FBA2 dG split) vs aggregated MID differences on the high-oxPPP flux map, NE thermodynamics, INST + SS. It uses **1,2-¹³C glucose** (`"110000"`, `LABELING_PATTERN`, also used by `gibbs_high_oxppp_fit_ne.py`) and, unlike the other scripts, also measures **fdp** (`fdp_123456`) | `results/paper_scripts/standard_ne_fit/gibbs_high_oxppp_ne/` |
 | `gibbs_high_oxppp_fit_ne.py` | freeflux SS + INST fits of the mechanistic MIDs on the standard flux map with the mechanistic (self-fit) and aggregated models, for 5 FBA1:FBA2 ΔG splits; χ², flux and ΔG recovery | `results/paper_scripts/standard_ne_fit/gibbs_standard_fit_ne/` |
-| `gibbs_comparison_1d.py` | Compare mechanistic vs non-mechanistic models (batlow colors, separate final plot) | `results/other_scripts/gibbs_comparison_1d/` |
-| `gibbs_comparison_fba1_fixed.py` | 1D scan: FBA1 fixed at -3.0, FBA2 varies -5 to -1 (with timecourse) | `results/other_scripts/gibbs_comparison_fba1_fixed/` |
-| `gibbs_comparison_fba2_fixed.py` | 1D scan: FBA2 fixed at -2.0, FBA1 varies -5 to -1 (with timecourse) | `results/other_scripts/gibbs_comparison_fba2_fixed/` |
 
 ### Output Files
 
 Paths below are relative to `results/`.
-
-**other_scripts/gibbs_comparison_1d/** (mechanistic vs non-mechanistic):
-- `gibbs_comparison_1d.csv` - SSR vs non-mechanistic FBA dG
-- `gibbs_comparison_1d.png` - Timecourse SSR plot (batlow colormap)
-- `gibbs_comparison_1d_final.png` - Final timepoint (1000s) SSR plot
-
-**other_scripts/gibbs_comparison_fba1_fixed/** (FBA1=-3.0 fixed):
-- `gibbs_comparison_fba1_fixed.csv` - SSR vs FBA2 parameter
-- `gibbs_comparison_fba1_fixed.png` - 1D SSR plot
-- `timecourse_chisquared.csv` - Chi-squared at each timepoint per condition
-- `timecourse_aggregated.png` - Total chi-squared vs time for each FBA2 value
-- `timecourse_per_metabolite.png` - Per-metabolite chi-squared subplots
-
-**other_scripts/gibbs_comparison_fba2_fixed/** (FBA2=-2.0 fixed):
-- `gibbs_comparison_fba2_fixed.csv` - SSR vs FBA1 parameter
-- `gibbs_comparison_fba2_fixed.png` - 1D SSR plot
-- `timecourse_chisquared.csv` - Chi-squared at each timepoint per condition
-- `timecourse_aggregated.png` - Total chi-squared vs time for each FBA1 value
-- `timecourse_per_metabolite.png` - Per-metabolite chi-squared subplots
 
 **paper_scripts/confidence_contours/gibbs_confidence_contours/** (likelihood-ratio confidence regions):
 - `confidence_contours.csv` - Per (equilibrium, sim_mode, angle, alpha) crossing distance `d` and the FBA1/FBA2 ΔG coordinates where the LR statistic crosses the chi-squared threshold (plus `converged`/`unbounded` flags)
@@ -336,7 +309,7 @@ parallel [1,2-¹³C₂]- and [5-²H₁]glucose experiments.
   - Only the INCA fits were rerun with them (user decision). **The saved freeflux fits in
     `results/paper_scripts/park2019_fit/` still use max(replicate SD, 0.004)**; rerunning
     `fit_park2019.py` would use the paper's SDs.
-  - The INCA fits with max(replicate SD, 0.004) are kept in `results/other_scripts/park2019_inca_sd_floor/`.
+  - The INCA fits with max(replicate SD, 0.004) are in commit `f74124e` (`results/other_scripts/park2019_inca_sd_floor/`).
   - The INCA analysis uses only the 7 E. coli conditions (user decision 2026-12-28). The iBMK and
     Clostridia folders in `results/model_fits/park2019_inca/` are not in its summary tables.
   - Pure replicate SDs reach ~1e-8 for near-zero isotopologues and dominate the fits.
@@ -398,8 +371,8 @@ assumption.
   published SDs, the rest 0.4 mol%), with no floor (user decision; unlike Park 2019).
   Toya's MIDs are corrected and have no G-values.
 - **Toya 2010's succinate and fumarate are symmetric** (`TOYA_SYMMETRIC`), unlike in the published
-  atom maps (user decision 2026-12-29). The fits with the published maps are kept in
-  `results/other_scripts/toya2010_inca_no_symmetry/`.
+  atom maps (user decision 2026-12-29). The fits with the published maps are in
+  commit `f74124e` (`results/other_scripts/toya2010_inca_no_symmetry/`).
 - **INCA quirks (important).**
   - The per-MID scaling factors INCA lists in `f.par` do not always belong to the MID of the
     same name, so the fit script re-simulates (`incafit.simulated_mids`) and uses
@@ -501,10 +474,6 @@ uv run python paper_scripts/confidence_contours/gibbs_confidence_contours.py --s
 ```bash
 uv run python paper_scripts/gibbs_landscape/gibbs_landscape_2d.py        # ~15-20 min (900 simulations)
 uv run python paper_scripts/confidence_contours/gibbs_confidence_contours.py # parallelized; ~2 hrs for --angles 200 --eq ne
-uv run python other_scripts/gibbs_timecourse_chisquared.py
-uv run python other_scripts/gibbs_comparison_1d.py
-uv run python other_scripts/gibbs_comparison_fba1_fixed.py
-uv run python other_scripts/gibbs_comparison_fba2_fixed.py
 uv run python paper_scripts/standard_ne_fit/gibbs_high_oxppp_comparison_ne.py  # ~15 s (4 simulations)
 ```
 
@@ -537,15 +506,12 @@ Scripts for simulating enzyme-catalyzed reactions with isotope labeling using th
 |------|-------------|
 | `models/simple_network/reactions.tsv` | Reaction network with atom mappings for enzyme mechanism |
 | `paper_scripts/common/enzyme_utils.py` | Shared constants, ODE, and utilities for ordered mechanism |
-| `other_scripts/enzyme_utils_random.py` | Shared constants, ODE, and utilities for random mechanism |
 | `paper_scripts/common/emu_jax.py` | JAX-compatible EMU simulation (builds network at runtime from freeflux) |
 | `paper_scripts/mcmc_11_params/enzyme_simulation.py` | Main simulation with steady-state EMU labeling + MCMC |
 | `paper_scripts/mcmc_11_params/enzyme_simulation_instationary.py` | Instationary (time-course) EMU labeling |
 | `paper_scripts/mcmc_11_params/enzyme_simulation_no_labeling.py` | Enzyme kinetics without isotope labeling |
 | `paper_scripts/mcmc_7_params/enzyme_simulation{,_instationary,_no_labeling}.py` | The same three designs sampling only the 7 identifiable rate parameters (k3f, k3r, k4f, k4r fixed) |
 | `paper_scripts/parameter_identifiability/fisher_information.py` | Fisher information matrix identifiability analysis of the rate parameters |
-| `other_scripts/enzyme_simulation_random_instationary.py` | Random mechanism with instationary labeling |
-| `other_scripts/psis_loo_comparison.py` | PSIS-LOO model comparison (ordered vs random) |
 | `tests/test_validate_exchange_model.py` | Validation: external pool exchange kinetics |
 
 ### Enzyme Kinetics Model
