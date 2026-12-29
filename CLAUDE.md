@@ -413,6 +413,25 @@ matlab -batch "addpath('other_scripts'); literature_inca_fit"  # results/other_s
 uv run python other_scripts/literature_inca_compare.py             # model_comparison.csv, dG_comparison.csv, flux_comparison{,_summary}.csv (fitted vs published net fluxes and 95% intervals), figures/model_comparison.png, figures/flux_comparison.png
 ```
 
+### Power of the Literature Fits (`other_scripts/literature_power*`)
+
+Simulates data with the FBA/ICDH/malic-enzyme steps in each of the 30 literature fits without a gain
+and fits the lumped network (INCA). 29 of 30 could not have shown steps of Crown's strength. The
+signal, Crown's included, comes only from malic enzyme (MaeA); the FBA steps are invisible in these
+data. Crown's INCA refits agree: MaeA in two steps alone gives the full gain (SSR 573.2 to 523.8), a
+reversible single-step malic enzyme almost none (568.7). Results: `results/other_scripts/literature_power/`; discussion in `models/literature/README.md`.
+
+- Shared code: `power_common.m`. Reverse ICDH/malic-enzyme steps written as their own reactions take
+  CO2 from `CO2.int`, so changing them must also scale its supply (`co2_supply`); every simulated
+  truth is checked for balance.
+
+```bash
+matlab -batch "addpath('other_scripts'); literature_power_screen"   # noise-free signal (~40 min, 12 workers)
+matlab -batch "addpath('other_scripts'); literature_power_noise"    # noisy data for six cases
+matlab -batch "addpath('other_scripts'); literature_power_enzymes"  # one enzyme at a time
+uv run python other_scripts/literature_power.py                     # power.csv, noise_summary.csv
+```
+
 ### CODE-MFA of Park 2016 (`other_scripts/code_mfa.py`, `park2016_code_mfa.py`)
 
 A Python version of CODE-MFA (Stern et al. 2023, doi:10.1038/s41467-023-42824-z) for one
@@ -438,12 +457,20 @@ models of Park 2016's E. coli data (`VARIANTS` in `park2016_setup.py`): `aggrega
   are for 298.15 K, pH 7.7, I = 0.25 M.
 - The EMU simulator matches INCA's MIDs to < 1e-7 at INCA's fluxes.
 - Reactions without ΔG'° use v_f − v_b = net, v_f·v_b = xch² (smooth at net = 0).
+- **Robustness** (`park2016_robustness.py`): the half reactions are robust (SSR drop 184; at most 40 in
+  simulated data without them). The FBA steps are not: their drop (32) rests on FBP's two-replicate
+  SDs and shrinks to 5 with pooled SDs. ICDH and ME steps add nothing. Releasing DHAP first
+  (`fba_only_dhap_first`) gives no improvement. The profile intervals are too narrow and the χ² bound
+  does not apply (SDs from 2-4 replicates); use the bootstrap ranges in the README.
+- `best_x.csv` is only valid with the linear algebra setup that wrote it: reload fits with
+  `ps.load_fit`. `P.set_data` swaps data and SDs without recompiling (SD inf = left out).
 - Results: `results/other_scripts/park2016_code_mfa/`; discussion in `models/literature/README.md`.
 
 ```bash
 uv run python data_sources/literature/park2016_concentrations.py  # thermo/concentrations.csv
 uv run python other_scripts/park2016_code_mfa.py       # three models, 95% intervals, sensitivities (~10 min, 12 workers)
 uv run python other_scripts/park2016_code_mfa_plot.py  # figures/
+uv run python other_scripts/park2016_robustness.py     # single mechanisms, leave-one-out, SDs, bootstrap (~12 min, 12 workers)
 uv run pytest tests/test_code_mfa.py tests/test_code_mfa_isotopomers.py  # ~1 min; the second checks the EMU simulator against a brute-force isotopomer balance
 ```
 

@@ -36,18 +36,19 @@ function crown2015_inca_fit()
 % which the INCA GUI opens.
 %
 % Run from the repository root: matlab -batch "addpath('other_scripts'); crown2015_inca_fit"
-% With REFIT = false the tables are rebuilt from the saved inca_fit.mat and
-% start_objectives.csv, without fitting.
+% A model with a saved inca_fit.mat is not refitted unless REFIT is true; its tables are rebuilt
+% from the saved fit. reversible_me and maea_steps lie between lumped and elementary: lumped with
+% reversible single-step malic enzymes, and lumped with only MaeA in two steps.
 
 INCA_DIR = fullfile(getenv('HOME'), 'matlab_programs', 'inca2.5');
-MODELS = {'lumped', 'elementary'};
+MODELS = {'lumped', 'elementary', 'reversible_me', 'maea_steps'};
 N_STARTS = 20;
 N_WORKERS = 12;
 RNG_SEED = 2015;
 RT = 8.314e-3 * 310.15;          % kJ/mol, 37 C
 NEST_XCH = 1e4;                  % exchange flux of the release steps in the nested start
 CONFIDENCE = 0.95;
-REFIT = true;                    % false: rebuild the tables from the saved fits
+REFIT = false;                   % true: refit models that already have a saved fit
 
 script_dir = fileparts(mfilename('fullpath'));
 project = fileparts(script_dir);
@@ -58,7 +59,8 @@ addpath(model_dir);
 addpath(script_dir);
 if ~exist(out_root, 'dir'), mkdir(out_root); end
 
-if REFIT
+saved = @(name) isfile(fullfile(out_root, name, 'inca_fit.mat'));
+if REFIT || ~all(cellfun(saved, MODELS))
     pool = gcp('nocreate');
     if ~isempty(pool) && pool.NumWorkers ~= N_WORKERS, delete(pool); pool = []; end
     if isempty(pool), pool = parpool('Processes', N_WORKERS); end
@@ -73,7 +75,7 @@ for i = 1:numel(MODELS)
     if ~exist(out, 'dir'), mkdir(out); end
     m = feval(['crown2015_' name]);
     save(fullfile(model_dir, ['crown2015_' name '.mat']), 'm');
-    if ~REFIT
+    if ~REFIT && saved(name)
         load(fullfile(out, 'inca_fit.mat'), 'mfit', 'f');
         so = readtable(fullfile(out, 'start_objectives.csv'));
         starts = so.start'; origin = so.origin'; ssr = so.SSR'; secs = so.seconds';
@@ -94,7 +96,7 @@ for i = 1:numel(MODELS)
     starts = 1:N_STARTS;
 
     % nested start for the elementary model
-    if strcmp(name, 'elementary') && ~isempty(lumped_fit)
+    if ~strcmp(name, 'lumped') && ~isempty(lumped_fit)
         tic;
         fits{end + 1} = run_start(nested_start(m, lumped_fit, NEST_XCH), false, RNG_SEED);
         secs(end + 1) = toc;
@@ -110,7 +112,6 @@ for i = 1:numel(MODELS)
     final_secs = toc;
     if f.chi2 > ssr(best), f = fits{best}; end
     mfit = fit2mod(m, f);
-    if strcmp(name, 'lumped'), lumped_fit = mfit; end
     fprintf('%s: best SSR %.4f (start %d, %s), final %.4f\n', name, ssr(best), ...
             starts(best), origin{best}, f.chi2);
 
@@ -118,6 +119,7 @@ for i = 1:numel(MODELS)
                {'start', 'origin', 'SSR', 'seconds'}), fullfile(out, 'start_objectives.csv'));
     save(fullfile(out, 'inca_fit.mat'), 'mfit', 'f');
     end
+    if strcmp(name, 'lumped'), lumped_fit = mfit; end
 
     [fluxes, gvals, params] = parameter_tables(f, RT);
     writetable(fluxes, fullfile(out, 'fitted_fluxes.csv'));
@@ -181,6 +183,8 @@ for k = 1:numel(ids)
         back = src_val(strcmp(src_ids, [base '.b']));
         if ~isempty(back), net = net - back; end
         if strcmp(dir, '.f'), val(k) = xch + max(net, 0); else, val(k) = xch + max(-net, 0); end
+    elseif any(strcmp(src_ids, [rxn '.f']))
+        val(k) = 0;                                    % irreversible in the lumped model
     else
         error('no lumped flux for %s', ids{k});
     end

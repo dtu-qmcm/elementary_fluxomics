@@ -110,6 +110,8 @@ Citrate synthase (v21) and 2-oxoglutarate dehydrogenase (v24) stay lumped. Each 
 - Net fluxes shift too: the glyoxylate shunt (v29/v30) goes from 2.3 to 0, and ICDH/AKGD go up by 3.5–3.8.
 - Not separated here: how much of the gain needs the split, and how much only needs a reversible malic enzyme. Crown's v31/v32 are irreversible in the lumped fit.
 
+**Which step matters** (`crown2015_inca_fit.m`, 14 experiments). `reactions_reversible_me.tsv` (both malic enzymes reversible, single step) reaches SSR 568.7 and `reactions_maea_steps.tsv` (only MaeA in two steps) 523.8, against 573.2 lumped and 523.8 for the full elementary network. The MaeA steps alone give the whole gain; reversibility does not explain it.
+
 **Which experiments make the fits differ** (`other_scripts/crown2015_experiment_influence.m`, then `.py`; results in `results/other_scripts/crown2015_experiment_influence/`). The INCA fits to all 14 experiments (`crown2015_inca_fit.m`: SSR lumped 573.2, elementary 523.8) show the same shift. Splitting aldolase too left every INCA SSR here unchanged (largest change 0.17), and only added a parameter. Both networks were refitted with each experiment left out, with each experiment alone, and with groups of experiments. Each fit had 10 random starts, both full-data best fits as starts and, for the elementary network, the same subset's lumped best fit.
 - **No single experiment is needed.** With any one left out, ΔSSR (lumped − elementary) stays 33–54 (95% χ²(6) threshold 12.6). The flux shift also stays: isocitrate lyase −1.7 to −2.8, ICDH and AKGDH +2.6 to +4.4.
   - Leaving out [2,3]Glc or [5]Glc lowers ΔSSR most (to 33 and 34), then [2,3,4,5,6]Glc (38) and [6]Glc (41).

@@ -210,6 +210,40 @@ cofactor balances. Known differences:
   are 5-8% lower. INCA's per-MID scaling factors are a likely cause: at the fit, the SSR
   without them, with BPG and SBP left out, is 1896, above the authors' 1846.
 
+## Power: could these experiments show the elementary steps?
+
+The 30 fits of Gonzalez, Leighty, Long 2016 and Long 2019 show no gain from the FBA, ICDH and
+malic-enzyme steps. `other_scripts/literature_power_screen.m` simulates data with these steps from
+each study's own fluxes, tracers, fragments and SDs, and fits the published (lumped) network; the
+SSR it cannot remove, lambda, is the signal of the mechanism. Transketolase and transaldolase are
+half reactions in both networks. Step energies: `crown` (Crown 2015's INCA fit: FBA -1.0/-3.0, ICDH
+irreversible/-0.84, MaeB irreversible/-3.5, MaeA -0.81/irreversible), `weak` (three times further
+from equilibrium), `strong` (-0.5 each). `literature_power.py` gives `power.csv`:
+
+| Step energies | Power < 20% | Power > 80% | with the actual, smaller noise: < 20% / > 80% |
+|---|---|---|---|
+| crown | 29 of 30 | 0 | 29 / 1 |
+| weak | 30 of 30 | 0 | 29 / 0 |
+| strong | 28 of 30 | 2 | 23 / 2 |
+
+- **Controls.** Crown with 14 tracers: lambda 43 (real SSR drop 49); each tracer alone 0-2.7 (real
+  0-2.2). With the release steps at equilibrium lambda is 0.
+- **The null results are uninformative**, except Long 2019 `tpia`: lambda 9.4, and in noisy
+  simulations (`noise_summary.csv`) 88% power. Its real drop, 0.74, is below all 60 simulated data
+  sets with the mechanism. Gonzalez's aerobic xylose excludes only the strong case (lambda 19.8).
+- **All of the signal is malic enzyme** (`enzymes.csv`, one enzyme at a time): in Crown MaeA gives
+  43.1 of 43.1; FBA and ICDH give 0.000, even in the strong case. The FBA steps cannot be seen in
+  these data at any strength tested, so **Crown 2015 is not evidence for the FBA steps**.
+- **Crown's gain needs the MaeA steps, not just a reversible malic enzyme** (INCA fits,
+  `results/other_scripts/crown2015_inca/summary.csv`): lumped 573.2; both malic enzymes reversible
+  in one step 568.7 (2 more parameters, p = 0.11); only MaeA in two steps 523.8 (2 more, p = 2e-11,
+  dBIC 35.8 in favour); all steps 523.8 (6 more). MaeA's first step is close to equilibrium (-0.8)
+  and pyruvate release irreversible: malate exchanges its C4 with CO2 without taking up free pyruvate.
+- Net fluxes are those of each lumped fit. Many have malic enzyme near 0, which leaves nothing to
+  see. With Crown's fluxes, the six single-carbon tracers of Leighty 2013 give lambda 2.8.
+- The chi2(dk) threshold is far too strict: 5% of data sets without the mechanism exceed 1.9-4.3,
+  not 11-12.6.
+
 ## CODE-MFA of Park 2016 (E. coli)
 
 `other_scripts/park2016_code_mfa.py`; method and assumptions in `other_scripts/code_mfa.py`, the
@@ -258,6 +292,48 @@ Sensitivity (`sensitivity.csv`): SSR, and FBA ΔG of `mechanistic`.
 | multiTFA covariance as a Gaussian prior | 1417.8 | 1358.8 | 1176.2 | −3.27 |
 | independent 95% bounds (original CODE-MFA) | 1381.2 | 1351.3 | 1167.1 | −2.95 |
 | ellipsoid, M+0 included | 2072.9 | 1928.0 | 1683.4 | −3.39 |
+
+### Robustness (`other_scripts/park2016_robustness.py`, `robustness/*.csv`)
+
+One mechanism at a time (`mechanisms.csv`; SSR of `aggregated` 1383.5):
+
+| Mechanism | SSR drop | Parameters |
+|---|---|---|
+| FBA in two steps, GAP released first (the model used) | 31.8 | 1 |
+| FBA in two steps, DHAP released first | 0.0 | 1 |
+| ICDH / ME in two steps | 0.0 / 0.4 | 1 / 1 |
+| transketolase / transaldolase half reactions alone | 154.4 / 73.5 | 1 / 1 |
+| both | 193.2 | 2 |
+| both + FBA, GAP first / DHAP first | 215.6 / 193.2 | 3 / 3 |
+
+GAP first is also the order expected of the E. coli class II enzyme: in the condensation direction
+DHAP is activated before GAP adds (Plater et al. 1999, doi:10.1006/jmbi.1998.2376). Random-order
+release was not tested.
+
+| Test | Half reactions | FBA steps (+ ICDH, ME) |
+|---|---|---|
+| SSR drop, real data | 184.2 | 32.3 |
+| Largest drop in 50 data sets simulated without the mechanism, replicate noise | 12.3 | 25.7 |
+| Same, with systematic errors as large as the misfit | 39.7 | 54.2 (p = 0.04) |
+| Smallest drop when one metabolite is left out | 102.1 (S7P) | 1.0 (FBP) |
+| Drop without the 10 worst-fitted metabolites | 149.7 | 42.0 |
+| Drop with pooled SDs / pooled SDs / sqrt(n) | 59.3 / 168.7 | 5.0 / 9.4 |
+
+- **The half reactions are robust; the FBA steps are not.** The FBA evidence comes from FBP, whose
+  decisive isotopologues have SDs of 0.006-0.007 from two replicates, against about 0.03 for other
+  isotopologues of similar abundance.
+- The profile-likelihood intervals are too narrow. Refits of data simulated from `mechanistic`
+  with replicate noise give 95% ranges of FBA -4.71 to -2.06, TKT1 -3.82 to -2.08, TKT2 -1.36 to
+  -0.32 and TAL -4.35 to -2.58; the aggregated FBA range is -2.12 to -1.43.
+- The chi2 bound (~630) does not apply, because the SDs are themselves estimated from 2-4
+  replicates. A correct model would give an SSR of 457-723 (median 575). The real 1167 is still
+  beyond every simulation.
+- The misfit is concentrated: Tyr, R5P and Met exceed every simulation (excess SSR 113, 80, 71),
+  Tyr mostly through M+4 of [1,2]glucose (0.282 measured, 0.228 fitted). Without the 10
+  worst-fitted metabolites the mechanistic SSR is 465 for 382 degrees of freedom (chi2 bound 438),
+  with FBA -3.10, TKT1 -3.90, TAL -3.59. Its cause is not known.
+- PGA and PSer, which every model predicts to be equal, differ by more than the replicate noise
+  (`equal_pools.csv`), so part of the misfit is not a matter of the flux model.
 
 Validation:
 - The EMU simulator agrees with a brute-force isotopomer balance that shares no code with it (all

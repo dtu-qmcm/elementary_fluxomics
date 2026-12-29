@@ -5,6 +5,8 @@ demo/ecoli/ecoli.m.
 
   models/ecoli_crown2015/reactions.tsv            -> models/ecoli_crown2015/inca/crown2015_lumped.m
   models/ecoli_crown2015/reactions_elementary.tsv -> models/ecoli_crown2015/inca/crown2015_elementary.m
+  models/ecoli_crown2015/reactions_reversible_me.tsv, reactions_maea_steps.tsv: the lumped network
+  with both malic enzymes as reversible single reactions, or with only MaeA (v32) in two steps
 
 Each file defines a function m = crown2015_<model>() that returns an INCA model with the
 set-up of other_scripts/crown2015_fit.py (Crown's COMPLETE-MFA):
@@ -57,7 +59,8 @@ PROJECT_DIR = SCRIPT_DIR.parent
 MODEL_DIR = PROJECT_DIR / "models" / "ecoli_crown2015"
 OUT_DIR = MODEL_DIR / "inca"
 
-MODELS = {"lumped": "reactions.tsv", "elementary": "reactions_elementary.tsv"}
+MODELS = {"lumped": "reactions.tsv", "elementary": "reactions_elementary.tsv",
+          "reversible_me": "reactions_reversible_me.tsv", "maea_steps": "reactions_maea_steps.tsv"}
 CROWN_FIT = "complete_mfa"
 GLUCOSE = ("v1", 100.0)                  # fixed, as Crown
 MEASURED_FLUXES = [("v65", 70.0, 5.0)]   # acetate, mol per 100 mol glucose
@@ -208,7 +211,9 @@ def initial_fluxes(reactions):
     for rid, rev, _, _ in reactions:
         base = rid.split("_")[0] if rid.startswith(("v4_", "v23_", "v31_", "v32_")) else rid
         row = s1.loc[base]
-        if base == rid or row.reversible:
+        if base == rid and rev and not row.reversible:     # made reversible (reversible_me)
+            put(rid, rev, row.net, row.net + 1.0, 1.0)
+        elif base == rid or row.reversible:
             put(rid, rev, row.net, row.forward, row.backward)
         elif rid.endswith("_1"):   # malic enzyme: Crown's irreversible reaction as two steps
             put(rid, rev, row.net, row.net + 0.1, 0.1)
